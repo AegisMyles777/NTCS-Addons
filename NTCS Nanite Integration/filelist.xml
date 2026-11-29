@@ -1,7 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="NTCS Nanite Integration" corepackage="false" modversion="2.1.5" gameversion="1.11.5.0" steamworkshopid="3816472416">
+<contentpackage name="NTCS Nanite Integration" corepackage="false" modversion="2.1.7" gameversion="1.11.5.0" steamworkshopid="3816472416">
 
   <Dependency identifier="neurotrauma" name="Neurotrauma CS" ids="3744761298" order="Below" />
+  <Dependency identifier="ntcscybernetics" name="NTCS Cybernetics" ids="3816467889" order="Below" isoptional="true" />
 
   <Item file="%ModDir%/XML/items.xml" />
   <Afflictions file="%ModDir%/XML/afflictions.xml" />
@@ -9,6 +10,12 @@
   <Other file="%ModDir%/Images/itemAtlas.png" />
   <Other file="%ModDir%/Images/naniteBatteryImplant.png" />
   <Other file="%ModDir%/Images/emergencyEnergyInjection.png" />
+
+  <FileGroup>
+    <Conditional dependencies="ntcscybernetics" operator="and" />
+    <Item file="%ModDir%/XML/itemcyber.xml" />
+    <Other file="%ModDir%/Images/makinis.png" />
+  </FileGroup>
   
   <!-- Localization -->
   <Text file="%ModDir%/Localization/English.xml" />
