@@ -1,0 +1,112 @@
+Keep the organs the way they are, might need new icons
+Tier 1 organs get 1 module slot, tier 2 organs get 2 slots.
+
+**Subdermal Armor**
+Add a subdermal armor implant. It can be grafted on the torso.
+It transforms a certain amount of gunshot wound into blunt force trauma and reduces the amount of bleeding.
+It stops foreign body from appearing on the torso.
+The armor gets slowly damaged until it is gone. It then need to be reinserted. Might also add a repair surgery with ballistic fiber.
+The armor needs to be removed to do surgery inside the torso.
+Has 1 module slot.
+
+**Spinal Hydraulic System**
+Add a Spinal Hydraulic System implant. It can be grafted on the torso.
+Greatly reduces the chances of broken spine or neck.
+Has 1 module slot.
+
+=======================================
+
+Might need to change whats following depending on what the DLC adds.
+
+Add a simple cyberarm and cyberleg. Does not give any buff but uses Cybernetics afflictions. Has no module slot. Does not cost much
+For balance reason we might need to make those limbs less resistant than before.
+
+Add a modular cyberarm and cyberleg. Has multiple module slots that can change or improve the cyberlimb.
+
+=======================================
+
+**Modules**
+Any cyberlimb:
+ - Fortified plating: makes the limb more resistant to damage but gives debuffs (lower attack speed on arms, lower move speed on legs)
+ - Upgraded servomotors: higher attack speed on arms, higher move speed on legs
+ 
+ 
+Cyberarm specific:
+ - Microgenerators: The first attack every X seconds stuns enemies in a radius.
+ - Gyroscopic stabilizer: Greatly reduces weapon inacurracy.
+ - Alien blades: Add a usable blade inside the arms. Make damage types interesting to justify usage.
+
+ 
+Cyberleg specific:
+ - Micro propellers: More Water move speed.
+ - Extensible pistons: Adds a dash or jump ability, low cooldown.
+ 
+ 
+Subdermal Armor specific:
+ - Ribs Imobilizer: Greatly reduces the chances of a broken ribs.
+ - Death Acidifier: Destroys the organs, cyberware and armor on death. (Useful for bots in case we wanna add special bots to the stations to avoid players getting broken equipment at the start)
+ - Honkmother's blessing (needs 100 rep with clowns): GIVE THE CLOWN THEIR PRESSURE IMMUNITY BACK
+ - Coalition's special (needs 50 rep with Coalition): 100% resistance to zapped and 20% resistance from electric damage
+ 
+
+Spinal Hydraulic System specific:
+ - Separatist Projectile System (needs 100 reputation with separatists): Add a usable spine mounted railgun. 
+ - Logistical Container: Add a 4 slots container for two handed things (weapons, crates, ammunitions...)
+ - Shield Pack (needs 100 rep with Descendants or smth like that): Gives a protective bubble.
+ 
+
+Any Organ:
+ - Cellular regenerator: Gives more organ regeneration.
+ - Husk Symbiosis (needs 80 rep with church): stop husk at 90% doesn't give the debuff blah blah blah
+ 
+ 
+Heart Specific:
+ - Eye of Europa Gateway (very rare, not craftable): Gives a very powerful, very long cooldown ability that creates an very wide shockwave of various types of damages. Also knocks back enemies.
+ - Auxiliary pump: Blood keeps pumping even in case of cardiac arrest.
+ 
+
+Lungs specific:
+ - Oxygen Recycler: Reduces oxygen usage
+ - Electrolyzer: Make breathing underwater possible.
+ - Emergency Nitrogen Expulsor: Greatly increases the time it takes to be crushed by water pressure.
+ 
+ 
+Liver specific:
+ - Emergency blood bag: When blood loss is high, gives a shot of blood 
+ - Bandits' Code of conduct (needs 20? rep with bandits): Ethanol no longer gives liver damage, smoking no longer gives lung damage.
+ 
+
+Kidneys specific:
+ - Limb Coagulator: Long cooldown, when you get a traumatic amputation, automatically fixes the arterial cut and bleeding
+ 
+ 
+Brain specific:
+ - X (skill) Booster: Gives 20 in a specific skill.
+ - Intracranial Resonator: Boost the radio to be map wide.
+ - AI override: Automatically completes repair minigame.
+ - Indenpendant Oxygen Supply (very expensive): Moves the inconsciouss neurotrauma threshold from 100 to 180 and lowers neurotrauma gain.
+ 
+ 
+=================================
+
+**Afflictions**
+
+Subdermal Armor:
+ - Dislodged Subdermal Plate
+	Causes: High impact hit or fall
+	Effects: Reduces effiency of the plate by 80%
+	Solution: Use a wrench like item on the torso
+	
+ - Shattered Subdermal Plate
+	Causes: Ran out of durability, high damage single impact (railgun shell for example)
+	Effects: No longer do anything
+	Solution: Surgically remove the plate or Subdermal Plate Repair surgery
+	
+	
+	
+=================================
+
+**Surgery**
+
+ Subdermal Plate Repair: open, ballistic fibers, close
+
