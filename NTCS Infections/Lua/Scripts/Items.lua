@@ -192,7 +192,7 @@ Timer.Wait(function()
                 local healedamount = math.min(affAmount,healamount)
                 NTCS.HF.AddAfflictionLimb(targetCharacter,identifier,limbtype,-healamount,usingCharacter)
                 
-                if NTCS_SurgeryPlus ~= nil and NTCS.Config.Get("NTSP_enableSurgerySkill",true) then 
+                if NTCS_SurgeryPlus ~= nil and NTCS.Config.Get("NTCS_SurgeryPlus_enableSurgerySkill",true) then 
                     NTCS.HF.GiveSkillScaled(usingCharacter,"surgery",healedamount*skillgain)
                 else 
                     NTCS.HF.GiveSkillScaled(usingCharacter,"medical",healedamount*skillgain/2)
