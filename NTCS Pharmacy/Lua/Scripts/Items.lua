@@ -1,10 +1,22 @@
 local itemLoader = NTCS.ItemFunctionLoader("NTCS_Pharmacy")
 NTCS_Pharmacy.ActiveChemCraftalls = {}
 
-local function GetPillDescription(item)
-    local prop = item.SerializableProperties[Identifier("OriginalOutpost")]
-    if prop == nil then return "" end
-    return prop.GetValue(item) or ""
+local function GetPillDescription(item, textBoxIndex)
+    local custominterface = nil
+    
+    -- itme.GetComponentString didnt work so this shit goes
+    for c in item.Components do
+        if c.Name == "CustomInterface" then custominterface = c break end
+    end
+    if custominterface == nil then return "" end
+    
+    local i = 0
+    for element in custominterface.customInterfaceElementList do
+        i = i + 1
+        if i == textBoxIndex then return element.Signal or "" end
+    end
+
+    return ""
 end
 
 Timer.Wait(function() 
@@ -79,9 +91,9 @@ function NTCS_Pharmacy.TryCraftPills(chemmaster,user,dontreporterrors)
 
     -- determine config
     local descriptionOverride = nil
-    local label = GetPillDescription(chemmaster)
+    local label = GetPillDescription(chemmaster, 3)
     if label ~= "" then
-        descriptionOverride = label
+        descriptionOverride = NTCS.HF.ReplaceString(label, ",", "")
     end
 
     local config = NTCS_Pharmacy.PillConfigFromItems(ingredientArray,NTCS.HF.GetSkillLevel(user,"medical"),descriptionOverride,user)
@@ -333,15 +345,15 @@ Hook.Add("NTCS_Pharmacy.Chemalyzer.rename", "NTCS_Pharmacy.Chemalyzer.rename", f
 
     Timer.Wait(function()
         local NewDescription = nil
-        local label = GetPillDescription(item)
+        local label = GetPillDescription(item, 4)
         if label ~= "" then
             NewDescription = label
         end
 
         local config = NTCS_Pharmacy.PillConfigFromPill(containedItem)
+        NewDescription = NTCS.HF.ReplaceString(NewDescription, ",", "")
+        config.description = NewDescription or ""
 
-        config.description = NewDescription and NTCS.HF.ReplaceString(NewDescription, ",", "") or ""
-        
         NTCS_Pharmacy.SetPillFromConfig(containedItem,config)
         NTCS_Pharmacy.RefreshPillDescription(containedItem)
         containedItem.Condition = 100
