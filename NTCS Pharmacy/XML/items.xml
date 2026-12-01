@@ -29,6 +29,10 @@
         <StatusEffect type="OnSpawn" target="This" delay="0.5" stackable="false">
           <LuaHook name="NTCS_Pharmacy.OnPillSpawned" />
         </StatusEffect>
+
+        <StatusEffect type="Always" target="This" delay="20" stackable="false">
+          <LuaHook name="NTCS_Pharmacy.RefreshDescription" />
+        </StatusEffect>
       </Holdable>
     </Item>
 
@@ -133,7 +137,7 @@
           </StatusEffect>
         </Button>
 
-        <TextBox text="label.cm_description" propertyname="OriginalOutpost" maxtextlength="64" />
+        <TextBox text="label.cm_description" propertyname="CMDescription" maxtextlength="64" />
       </CustomInterface>
     </Item>
 
@@ -162,7 +166,7 @@
       <Body width="40" height="22" density="20" />
       <Holdable selectkey="Action" pickkey="Use" slots="Any,RightHand,LeftHand" aimpos="35,-10" handle1="0,0" />
 
-      <ItemContainer canbeselected="true" capacity="1" maxstacksize="1">
+      <ItemContainer canbeselected="true" capacity="1" maxstacksize="32">
         <GuiFrame relativesize="0.2,0.25" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI" />
         <Containable items="pill" />
       </ItemContainer>
@@ -187,7 +191,7 @@
           </StatusEffect>
         </Button>
 
-        <TextBox text="label.cm_description" propertyname="OriginalOutpost" maxtextlength="64" />
+        <TextBox text="label.cm_description" propertyname="CMDescription" maxtextlength="64" />
       </CustomInterface>
     </Item>
 

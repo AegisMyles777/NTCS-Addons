@@ -36,7 +36,7 @@ function NTCS_SurgeryPlus.PreUpdateHuman(character)
 	end
 
 	-- sterility during surgery
-	if NTCS.Config.Get("NTSP_enableSurgicalInfection", false) and NTCS.HF.HasAffliction(character, "surgeryincision") then
+	if NTCS.Config.Get("NTCS_SurgeryPlus_enableSurgicalInfection", false) and NTCS.HF.HasAffliction(character, "surgeryincision") then
 		local sterility = 50
 
 		local wearsdrape = NTCS.HF.GetItemInOuterWearIdentifier(character) == "surgicaldrapes"

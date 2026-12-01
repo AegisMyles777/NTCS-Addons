@@ -1002,8 +1002,12 @@ Hook.Add("NTCS_Pharmacy.OnPillSpawned", "NTCS_Pharmacy.OnPillSpawned", function 
         return
     end
 
+    
+
     if item.HasTag("init") then return end
     -- the item still exists and hasnt been initiated, randomize!
+
+    NTCS_Pharmacy.RefreshPillDescription(pillItem)
 
     local config = GetRandomPillConfig()
 
@@ -1031,24 +1035,40 @@ Hook.Add("roundStart", "NTCS_Pharmacy.RoundStart", function()
     
 end)
 
+Hook.Add("NTCS_Pharmacy.RefreshDescription", "NTCS_Pharmacy.RefreshDescription", function(effect, deltaTime, item, targets, worldPosition)
+    
+    if item == nil then return end
+
+    local config = NTCS_Pharmacy.TagsToPillconfig(NTCS.HF.SplitString(item.Tags,","))
+
+    if config.description == nil then return end
+
+    item.Description = config.description
+    
+end)
+
 function NTCS_Pharmacy.RefreshAllPills()
     -- descriptions dont get serialized, so i have to respawn
     -- every pill item every round to keep their descriptions (big oof)
 
-    -- fetch pill items
-    --local pillItems = {}
-    --for item in Item.ItemList do
-    --    if HF.StartsWith(item.Prefab.Identifier.Value,"custompill") then
-    --        table.insert(pillItems,item)
-    --    end
-    --end
-    ---- refresh pill items
-    --for pillItem in pillItems do
-    --    NTCS_Pharmacy.RefreshPillDescription(pillItem)
-    --end
+    -- print("Pharmacy: refreshing pill items...")
+
+    -- -- fetch pill items
+    -- local pillItems = {}
+    -- for item in Item.ItemList do
+    --     if NTCS.HF.StartsWith(item.Prefab.Identifier.Value,"custompill") then
+    --         table.insert(pillItems,item)
+    --     end
+
+    -- end
+    -- -- refresh pill items
+    -- for pillItem in pillItems do
+    --     NTCS_Pharmacy.RefreshPillDescription(pillItem)
+    -- end
 
     -- clear chem craft alls
     NTCS_Pharmacy.ActiveChemCraftalls = {}
+    
 end
 
 Timer.Wait(function()

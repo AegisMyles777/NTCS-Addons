@@ -32,7 +32,7 @@
     <Description tag="talentdescription.unlockrecipe">
       <Replace tag="[itemname]" value="Alien Cell Incubator" color="gui.orange" />
     </Description>
-    <AddedRecipe itemidentifier="alienIncubator" />
+    <AddedRecipe itemidentifier="AlienIncubator" />
   </Talent>
 
   <Talent identifier="tolerantdna">
