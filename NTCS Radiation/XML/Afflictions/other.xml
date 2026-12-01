@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Override>
+<Afflictions>
+    <Affliction 
+        identifier="radiationexposure"
+        isbuff="false"
+        limbspecific="false"
+        indicatorlimb="Torso"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showiconthreshold="101"
+        showicontoothersthreshold="101"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        <Effect
+            minstrength="0"
+            maxstrength="100"
+            minscreendistort="0"
+            maxscreendistort="1"
+            minscreenblur="0"
+            maxscreenblur="1"
+            minradialdistort="0"
+            maxradialdistort="1"
+            MultiplyByMaxVitality="true"
+            minvitalitydecrease="0"
+            maxvitalitydecrease="0.1">
+        </Effect>
+    </Affliction>
+</Afflictions>
+</Override>

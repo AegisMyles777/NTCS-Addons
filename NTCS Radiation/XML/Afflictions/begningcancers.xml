@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Override>
+<Afflictions>
+    <Affliction 
+        identifier="begcancerarm"
+        isbuff="false"
+        limbspecific="true"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+    <Affliction 
+        identifier="begcancerleg"
+        isbuff="false"
+        limbspecific="true"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+    
+    <Affliction 
+        identifier="begcancerheart"
+        isbuff="false"
+        limbspecific="false"
+        indicatorlimb="Torso"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+    <Affliction 
+        identifier="begcancerlung"
+        isbuff="false"
+        limbspecific="false"
+        indicatorlimb="Torso"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+    <Affliction 
+        identifier="begcancerliver"
+        isbuff="false"
+        limbspecific="false"
+        indicatorlimb="Torso"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+    <Affliction 
+        identifier="begcancerbrain"
+        isbuff="false"
+        limbspecific="false"
+        indicatorlimb="Head"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+</Afflictions>
+</Override>
