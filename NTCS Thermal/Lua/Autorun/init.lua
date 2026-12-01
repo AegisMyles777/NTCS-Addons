@@ -2,7 +2,7 @@
 -- Set up dictonary
 NTCS_Thermal = {}
 NTCS_Thermal.Name = "Thermal"
-NTCS_Thermal.Version = "1.0.3h1"
+NTCS_Thermal.Version = "1.0.3h3"
 NTCS_Thermal.VersionNum = 01000031
 NTCS_Thermal.MinNTVersion = "2.0.0"
 NTCS_Thermal.MinNTVersionNum = 02000000
@@ -98,3 +98,7 @@ end
 Timer.Wait(function()
 	dofile(NTCS_Thermal.Path .. "/Lua/Scripts/Shared/ConfigData.lua") 	    --Config.
 end, 1)
+
+if (CLIENT) then
+	dofile(NTCS_Thermal.Path .. "/Lua/Scripts/Client/Patches.lua")   -- Setup THERM functions.
+end

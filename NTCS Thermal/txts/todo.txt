@@ -20,11 +20,7 @@ Bugs to fix:
 
     - Integrate better EH patch.
 
-    - Fix EK patch (kill me).
-
     - IMPORTANT
-
-    - Extend EK patch functionality.
 
     - Make baroverhaul classic patch.
 
@@ -59,5 +55,9 @@ Things to Do:
     - Cybernetics Compat, cyber limbs can have their own afflictions, like melting metal, frozen bolts.
 
     - Make a better workshp page.
+
+    - Redo heater system and have it dynamically add a heater to every suit!
+
+    - Make hot rooms have a orange hue
 
 Ideas:

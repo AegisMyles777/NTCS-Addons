@@ -111,28 +111,25 @@
     <npcdialogsym.sym_numb>Nie potrafię… zbyt wiele czuć.</npcdialogsym.sym_numb>
     <npcdialogsym.sym_hot>Zaczynam się pocić.</npcdialogsym.sym_hot>
     <npcdialogsym.heat_cramp>Mam… skurcze!.</npcdialogsym.heat_cramp>
-	</Override>
-	 <!-- /// Tips /// -->
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Temperatura staje się śmiertelna tylko w ekstremalnych wartościach.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Szok termiczny to rzadka dolegliwość spowodowana gwałtowną zmianą temperatury ciała pacjenta.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Chociaż długotrwała hipertermia jest niebezpieczna, temperatura powyżej 43,8°C może zabić infekcję Husk.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Alteplaza i furosemid mogą zostać wykorzystane jako alternatywa dla nitroprusydku sodu.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Ciepło z ognia będzie się przenosić z pokoju do pokoju. Dlatego należy pamiętać o zamykaniu drzwi.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Cyberkończyny są wrażliwe na zmiany temperatury.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Hipotermia może stanowić alternatywę dla środków przeciwbólowych, jednak stan zdrowia pacjenta może budzić obawy.</loadingscreentip>
-    
-    <!-- /// Thermometer /// -->
-    
-    <thermometer.readout>Odczyt temperatury </thermometer.readout>
-    <thermometer.hypothermic>Hipotermiczny</thermometer.hypothermic>
-    <thermometer.hyperthermic>Hipertermiczny</thermometer.hyperthermic>
-    <thermometer.normal_temperature_range>Normalny zakres temperatury</thermometer.normal_temperature_range>
-    <thermometer.body>Ciało</thermometer.body>
-    <thermometer.limbs_to_check.torso>Tors</thermometer.limbs_to_check.torso>
-    <thermometer.limbs_to_check.head>Głowa</thermometer.limbs_to_check.head>
-    <thermometer.limbs_to_check.leftarm>Lew Ramię</thermometer.limbs_to_check.leftarm>
-    <thermometer.limbs_to_check.rightarm>Prawe Ramię</thermometer.limbs_to_check.rightarm>
-    <thermometer.limbs_to_check.leftleg>Lewa Noga</thermometer.limbs_to_check.leftleg>
-    <thermometer.limbs_to_check.rightleg>Prawa Noga</thermometer.limbs_to_check.rightleg>
-
+  </Override>
+  <!-- /// Tips /// -->
+  <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Temperatura staje się śmiertelna tylko w ekstremalnych wartościach.</loadingscreentip>
+  <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Szok termiczny to rzadka dolegliwość spowodowana gwałtowną zmianą temperatury ciała pacjenta.</loadingscreentip>
+  <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Chociaż długotrwała hipertermia jest niebezpieczna, temperatura powyżej 43,8°C może zabić infekcję Husk.</loadingscreentip>
+  <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Alteplaza i furosemid mogą zostać wykorzystane jako alternatywa dla nitroprusydku sodu.</loadingscreentip>
+  <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Ciepło z ognia będzie się przenosić z pokoju do pokoju. Dlatego należy pamiętać o zamykaniu drzwi.</loadingscreentip>
+  <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Cyberkończyny są wrażliwe na zmiany temperatury.</loadingscreentip>
+  <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Hipotermia może stanowić alternatywę dla środków przeciwbólowych, jednak stan zdrowia pacjenta może budzić obawy.</loadingscreentip>
+  <!-- /// Thermometer /// -->
+  <thermometer.readout>Odczyt temperatury </thermometer.readout>
+  <thermometer.hypothermic>Hipotermiczny</thermometer.hypothermic>
+  <thermometer.hyperthermic>Hipertermiczny</thermometer.hyperthermic>
+  <thermometer.normal_temperature_range>Normalny zakres temperatury</thermometer.normal_temperature_range>
+  <thermometer.body>Ciało</thermometer.body>
+  <thermometer.limbs_to_check.torso>Tors</thermometer.limbs_to_check.torso>
+  <thermometer.limbs_to_check.head>Głowa</thermometer.limbs_to_check.head>
+  <thermometer.limbs_to_check.leftarm>Lew Ramię</thermometer.limbs_to_check.leftarm>
+  <thermometer.limbs_to_check.rightarm>Prawe Ramię</thermometer.limbs_to_check.rightarm>
+  <thermometer.limbs_to_check.leftleg>Lewa Noga</thermometer.limbs_to_check.leftleg>
+  <thermometer.limbs_to_check.rightleg>Prawa Noga</thermometer.limbs_to_check.rightleg>
 </infotexts>

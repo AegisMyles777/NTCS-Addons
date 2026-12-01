@@ -15,6 +15,8 @@ NTCS_Thermal.LowHyperthermiaScaling = 1
 local Limbs = {LimbType.RightArm,LimbType.LeftArm,LimbType.LeftLeg,LimbType.RightLeg}
 -- Function used to take two limbs and apply the heat difference to both.
 local function ApplyHeatDifference(character, ToLimbTemp, ToLimbType, FromLimbTemp, FromLimbType)
+	if character == nil then return end
+
 	local ClampedArteriesResistance = 1
 	if NTCS.HF.GetAfflictionStrengthLimb(character, FromLimbType, "arteriesclamp", 0) > 0 or NTCS.HF.GetAfflictionStrengthLimb(character, ToLimbType, "arteriesclamp", 0) > 0 then
 		-- Drastically reduces the amount of heat transferred when having clamped arteries.
@@ -61,6 +63,8 @@ end
 
 -- Function used to transfer heat between limbs and torso.
 local function TransferBodyHeat(character, TorsoTemp)
+	if character == nil then return end
+
 	local limbTemp = nil
 	local TempDifference = nil
 	local TotalTorsoTempDiff = 0
@@ -79,6 +83,8 @@ end
 
 -- Used for the passive temp increase from the environment.
 local function GetRoomTempAddition(character,limb)
+	if character == nil then return end
+
 	local WetTemp = 0
 	local WetStrength = NTCS.HF.GetAfflictionStrengthLimb(character, limb, "wet", FetchConfigStats().NormalBodyTemp)
 	local RoomTemp = 1
@@ -94,6 +100,8 @@ end
 
 -- Used to set arm swelling or leg swelling from a limb type.
 local function LimbToSwelling(ntHuman,limb,duration)
+	if ntHuman == nil then return end
+
 	duration = duration or 2
 	local Symptom = nil
 	if NTCS.HF.NormalizeLimbType(limb) == LimbType.LeftArm or NTCS.HF.NormalizeLimbType(limb) == LimbType.RightArm then
@@ -109,6 +117,8 @@ end
 
 -- Used for a more varied blood clotting simulator.
 local function CalculateBloodClots(character,limb,special,deltaTime)
+	if character == nil then return end
+
 	special = special or 0
 	local BloodClottedLimbs = function ()
 		local TotalClottedValue = 0
@@ -153,6 +163,8 @@ end
 
 -- Used to determine if a limb will receive chilblains for a more varied experience.
 local function CalculateChilblains(limb,character)
+	if character == nil then return end
+
 	local DefaultChance = 1
 	local Chance = (NTCS.HF.GetAfflictionStrengthLimb(character, limb, "wet", 0)/50)
 	+ (NTCS.HF.GetAfflictionStrength(character, "bloodpressure", 100)/100)
@@ -165,6 +177,8 @@ end
 
 -- Used to determine if the limb will heat cramp
 local function CalculateHeatCramp(limb,character)
+	if character == nil then return end
+
 	local DefaultChance = 5
 	local ElectrolyteGameplay = NTCS.HF.GetAfflictionStrength(character, "afsaline", 100)/50
 	if math.random(0,10) > DefaultChance + ElectrolyteGameplay then

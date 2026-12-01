@@ -183,7 +183,6 @@ Hook.Add("item.removed", "THERMCompat.ItemRemoved", function (item)
     THERMCompat.RemoveItem(item)
 end)
 
-
 -- Hit a lick and lifted this from the Human update.
 Hook.Add("think", "THERMCompat.updateEH", function()
     if NTCS.Config.Get("ReactorsGiveTemperature", true) or NTCS_Thermal.UsingEnhancedReactors and not NTCS.Config.Get("TurnOffEHReactors", true) then

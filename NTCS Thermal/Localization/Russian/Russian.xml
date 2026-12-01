@@ -1,6 +1,6 @@
-﻿<infotexts language="Russian" nowhitespace="false" translatedname="Русский">
-<Override>
-
+﻿<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Russian" nowhitespace="false" translatedname="Русский">
+  <Override>
     <!--  Here  -->
     <afflictionname.panicking>Паника</afflictionname.panicking>
     <afflictiondescription.panicking>Вы паникуете и не можете нормально стрелять из-за боли.</afflictiondescription.panicking>
@@ -20,9 +20,7 @@
     <entitydescription.ntt_skin>Кожа, взятая у пациента. Будем надеяться, что добровольно. Может использоваться для пересадки кожи пациентам с ожогами.</entitydescription.ntt_skin>
     <entityname.hsh>Г.Н.С</entityname.hsh>
     <entitydescription.hsh>Гарнитура-нагреватель скафандра, используемая при отсутствии встроенного нагревателя. Для работы требуется батарея. Также работает как обычная гарнитура.</entitydescription.hsh>
-    
     <!--    /// Gear ///    -->
-    
     <entityname.heatpads>Грелки</entityname.heatpads>
     <entitydescription.heatpads>Компактные грелки для согревания холодных тканей.</entitydescription.heatpads>
     <entityname.handheld_thermometer>Ручной термометр</entityname.handheld_thermometer>
@@ -45,9 +43,7 @@
     <entitydescription.heatcrate>Ящик с подогревом для поддержания предметов в тёплом состоянии.</entitydescription.heatcrate>
     <entityname.esh>В.Н.С.</entityname.esh>
     <entitydescription.esh>Внешний нагреватель скафандра, используемый при отсутствии встроенного нагревателя. Собран из переделанного пояса инструментов неудачливого механика, для работы требуется батарея.</entitydescription.esh>
-    
     <!--   /// Afflictions ///   -->
-    
     <afflictionname.frostnip>Начальное обморожение</afflictionname.frostnip>
     <afflictiondescription.frostnip>Кожа слегка покраснела и стала холодной на ощупь.</afflictiondescription.frostnip>
     <afflictionname.d1_frostbite>Обморожение 1 степени</afflictionname.d1_frostbite>
@@ -110,27 +106,21 @@
     <afflictiondescription.warmth>Было применено согревание.</afflictiondescription.warmth>
     <afflictionname.aafn>A.A.F.N</afflictionname.aafn>
     <afflictiondescription.aafn>Введены наниты, специализирующиеся на удалении ледяных кристаллов.</afflictiondescription.aafn>
-    
     <!--   /// Tips ///   -->
-    
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Температура становится смертельно опасной только при экстремальных значениях.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Термический шок - редкое состояние, вызванное резким изменением температуры тела.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Хотя гипертермия опасна при длительном воздействии, температура выше 43,8°C может уничтожить хаск-инфекцию.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Альтеплаза и Фуросемид могут служить альтернативой нитропруссиду натрия.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Тепло от пожара распространяется между помещениями. Держите двери закрытыми.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Киберконечности плохо переносят перепады температуры.</loadingscreentip>
-    <loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Гипотермия может служить альтернативой анальгезии, однако это может негативно сказаться на состоянии пациента.</loadingscreentip>
-    
+    <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Температура становится смертельно опасной только при экстремальных значениях.</loadingscreentip>
+    <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Термический шок - редкое состояние, вызванное резким изменением температуры тела.</loadingscreentip>
+    <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Хотя гипертермия опасна при длительном воздействии, температура выше 43,8°C может уничтожить хаск-инфекцию.</loadingscreentip>
+    <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Альтеплаза и Фуросемид могут служить альтернативой нитропруссиду натрия.</loadingscreentip>
+    <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Тепло от пожара распространяется между помещениями. Держите двери закрытыми.</loadingscreentip>
+    <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Киберконечности плохо переносят перепады температуры.</loadingscreentip>
+    <loadingscreentip>‖color:gui.blue‖NTCS Thermal:‖end‖ Гипотермия может служить альтернативой анальгезии, однако это может негативно сказаться на состоянии пациента.</loadingscreentip>
     <!--   Dialog   -->
-
     <npcdialogsym.sym_cold>Мне становится немного холодно.</npcdialogsym.sym_cold>
     <npcdialogsym.sym_shivers>Слегка знобит.</npcdialogsym.sym_shivers>
     <npcdialogsym.sym_numb>Я... почти ничего не чувствую.</npcdialogsym.sym_numb>
     <npcdialogsym.sym_hot>Я начинаю потеть.</npcdialogsym.sym_hot>
     <npcdialogsym.heat_cramp>У меня начались судороги!</npcdialogsym.heat_cramp>
-    
     <!-- /// Thermometer /// -->
-
     <thermometer.readout>Температура тела </thermometer.readout>
     <thermometer.hypothermic>Гипотермия</thermometer.hypothermic>
     <thermometer.hyperthermic>Гипертермия</thermometer.hyperthermic>
@@ -142,6 +132,5 @@
     <thermometer.limbs_to_check.rightarm>Правая рука</thermometer.limbs_to_check.rightarm>
     <thermometer.limbs_to_check.leftleg>Левая нога</thermometer.limbs_to_check.leftleg>
     <thermometer.limbs_to_check.rightleg>Правая нога</thermometer.limbs_to_check.rightleg>
-
-</Override>
+  </Override>
 </infotexts>
