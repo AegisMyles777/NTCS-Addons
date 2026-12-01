@@ -337,26 +337,30 @@ Hook.Add("NTCS_Pharmacy.Chemalyzer.rename", "NTCS_Pharmacy.Chemalyzer.rename", f
     
     local inv = item.OwnInventory
     if inv == nil then return end
-    local containedItem = inv.GetItemAt(0)
-    if containedItem==nil then return end
-    if containedItem.Condition == 1 then return end
 
-    containedItem.Condition = 1
+    -- lock every pill not already being renamed to avoid fuckall
+    local pills = {}
+    for containedItem in inv.AllItems do
+        if containedItem.Condition ~= 1 then
+            containedItem.Condition = 1
+            table.insert(pills, containedItem)
+        end
+    end
+    if #pills == 0 then return end
+
+    local description = NTCS.HF.ReplaceString(GetPillDescription(item, 4), ",", "")
 
     Timer.Wait(function()
-        local NewDescription = nil
-        local label = GetPillDescription(item, 4)
-        if label ~= "" then
-            NewDescription = label
+        
+
+        for containedItem in pills do
+            local config = NTCS_Pharmacy.PillConfigFromPill(containedItem)
+            config.description = description
+
+            NTCS_Pharmacy.SetPillFromConfig(containedItem,config)
+            NTCS_Pharmacy.RefreshPillDescription(containedItem)
+            containedItem.Condition = 100
         end
-
-        local config = NTCS_Pharmacy.PillConfigFromPill(containedItem)
-        NewDescription = NTCS.HF.ReplaceString(NewDescription, ",", "")
-        config.description = NewDescription or ""
-
-        NTCS_Pharmacy.SetPillFromConfig(containedItem,config)
-        NTCS_Pharmacy.RefreshPillDescription(containedItem)
-        containedItem.Condition = 100
     end,250)
 end)
 
