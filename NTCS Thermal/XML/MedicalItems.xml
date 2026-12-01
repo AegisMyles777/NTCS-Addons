@@ -469,7 +469,7 @@
         <StatusEffect type="OnBroken" target="This">
           <LuaHook name="NT.RotOrgan" />
         </StatusEffect>
-                <StatusEffect type="OnUse" target="This" setvalue="true">
+        <StatusEffect type="OnUse" target="This" setvalue="true">
           <Sound file="Content/Items/Medical/Syringe.ogg" range="500" />
         </StatusEffect>
       </Throwable>

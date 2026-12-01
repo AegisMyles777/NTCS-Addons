@@ -9,58 +9,58 @@ local LimbsToCheck = {LimbType.Head,LimbType.Torso,LimbType.RightForearm,LimbTyp
 local WaterLimbValues = {"HeadV", "TorsoV", "RightArmV", "RightLegV"}
 Hook.Add("NTCS_Thermal.CustomInWater", "CustomInWater", function (effect, deltaTime, item, targets, worldPosition, element)
         local target = item -- Yeah this is weird.
-        if target ~= nil and target.IsHuman and target.IsDead ~= true and target.InWater ~= true and target.CurrentHull ~= nil then
-                local CharacterTable = THERM.GetCharacter(target.ID,target)
-                if not NTCS.Config.Get("SimpleWaterCalculation", true) then
-                        -- Fetch the player table once.
-                        if CharacterTable ~= nil  and not (NTCS.Config.Get("BotTempIgnoreMode", true) and target.IsBot) then
-                                -- Check to see if the last calculated water volume hull is different from the current water volume hull, if it is then calculate for the rat jacuzzi overlord. Or, if the y position is different.
-                                if (CharacterTable.LastHullWaterVolume ~= THERM.Round(target.CurrentHull.WaterVolume,-2))
-                                or (target.CurrentHull.WaterVolume > 0 and (math.floor(CharacterTable.LastStoredPlayerY) ~= math.floor(target.position.Y)))
-                                or CharacterTable.InCustomWater then
+        if target == nil or not target.IsHuman or target.IsDead or target.InWater or target.CurrentHull == nil then return end
 
-                                        for i, limb in ipairs(LimbsToCheck) do
-                                                local LimbKey = WaterLimbValues[i]
-                                                -- Parameters = 1: target character, 2: limb to check, 3: offset values corresponds to LimbsToCheck, 4: index of limb.
-                                                local Result = THERM.CalculateIsLimbInWater(target, limb, {100,200,200,150}, i) or 0
-                                                local WaterValues = CharacterTable.LimbWaterValues
-                                                -- Optimize algorithim by onlycomputing one limb of pairs and setting to both, less accurate but rat jacuzzi overlord is now happy.
-                                                if Result > 0 then
-                                                        CharacterTable.InCustomWater = true
-                                                else
-                                                        CharacterTable.InCustomWater = false
-                                                end
-                                                -- Optimize algorithim by onlycomputing one limb of pairs and setting to both, less accurate but rat jacuzzi overlord is now happy.
-                                                if LimbKey == "RightArmV" then
-                                                        WaterValues.RightArmV = Result
-                                                        WaterValues.LeftArmV = Result
-                                                elseif LimbKey == "RightLegV" then
-                                                        WaterValues.RightLegV = Result
-                                                        WaterValues.LeftLegV = Result
-                                                        -- This will run last, so set it in here.
-                                                        CharacterTable.LastHullWaterVolume = THERM.Round(target.CurrentHull.WaterVolume,-2)
-                                                        CharacterTable.LastStoredPlayerY = math.floor(target.position.Y)
-                                                -- Set the value
-                                                else
-                                                        WaterValues[LimbKey] = Result
-                                                end
-                                        end    
-                                -- Set to false
-                                elseif CharacterTable.InCustomWater == false then
-                                        THERM.GroupSetWet(CharacterTable,0)
-                                        THERM.RemoveWet(target)
-                                end
+        local CharacterTable = THERM.GetCharacter(target.ID,target)
+        if not NTCS.Config.Get("SimpleWaterCalculation", true) then
+                
+                if not CharacterTable or (NTCS.Config.Get("BotTempIgnoreMode", true) and target.IsBot) then return end
 
-                                -- Remove wetness due to a suit being put on.
-                                local DivingSuit = THERM.GetSuitSlot(target)
-                                if DivingSuit and THERM.IsDivingSuit(DivingSuit) then
-                                        THERM.RemoveWet(target)
+                -- Check to see if the last calculated water volume hull is different from the current water volume hull, if it is then calculate for the rat jacuzzi overlord. Or, if the y position is different.
+                if (CharacterTable.LastHullWaterVolume ~= THERM.Round(target.CurrentHull.WaterVolume,-2))
+                or (target.CurrentHull.WaterVolume > 0 and (math.floor(CharacterTable.LastStoredPlayerY) ~= math.floor(target.position.Y)))
+                or CharacterTable.InCustomWater then
+
+                        for i, limb in ipairs(LimbsToCheck) do
+                                local LimbKey = WaterLimbValues[i]
+                                -- Parameters = 1: target character, 2: limb to check, 3: offset values corresponds to LimbsToCheck, 4: index of limb.
+                                local Result = THERM.CalculateIsLimbInWater(target, limb, {100,200,200,150}, i) or 0
+                                local WaterValues = CharacterTable.LimbWaterValues
+                                -- Optimize algorithim by onlycomputing one limb of pairs and setting to both, less accurate but rat jacuzzi overlord is now happy.
+                                if Result > 0 then
+                                        CharacterTable.InCustomWater = true
+                                else
+                                        CharacterTable.InCustomWater = false
                                 end
-                        end
-                elseif NTCS.Config.Get("SimpleWaterCalculation", true) and CharacterTable ~= nil then
+                                -- Optimize algorithim by onlycomputing one limb of pairs and setting to both, less accurate but rat jacuzzi overlord is now happy.
+                                if LimbKey == "RightArmV" then
+                                        WaterValues.RightArmV = Result
+                                        WaterValues.LeftArmV = Result
+                                elseif LimbKey == "RightLegV" then
+                                        WaterValues.RightLegV = Result
+                                        WaterValues.LeftLegV = Result
+                                        -- This will run last, so set it in here.
+                                        CharacterTable.LastHullWaterVolume = THERM.Round(target.CurrentHull.WaterVolume,-2)
+                                        CharacterTable.LastStoredPlayerY = math.floor(target.position.Y)
+                                -- Set the value
+                                else
+                                        WaterValues[LimbKey] = Result
+                                end
+                        end    
+                -- Set to false
+                elseif CharacterTable.InCustomWater == false then
                         THERM.GroupSetWet(CharacterTable,0)
                         THERM.RemoveWet(target)
                 end
+
+                -- Remove wetness due to a suit being put on.
+                local DivingSuit = THERM.GetSuitSlot(target)
+                if DivingSuit and THERM.IsDivingSuit(DivingSuit) then
+                        THERM.RemoveWet(target)
+                end
+        elseif NTCS.Config.Get("SimpleWaterCalculation", true) and CharacterTable ~= nil then
+                THERM.GroupSetWet(CharacterTable,0)
+                THERM.RemoveWet(target)
         end
 end)
 

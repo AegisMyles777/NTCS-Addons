@@ -237,7 +237,7 @@ NTCS_Thermal.handheld_thermometer = function (itemPackage)
                                         .. "‖color:" 
                                         .. CurrentTempColor
                                         .. "‖" 
-                                        .. tostring(LimbTemp)
+                                        .. tostring(tostring(THERM.Round(LimbTemp,1)))
                                         .. "°C/"
                                         .. tostring(THERM.Round(((LimbTemp * 9/5)+32),1))
                                         .. "°F"
@@ -257,7 +257,7 @@ NTCS_Thermal.handheld_thermometer = function (itemPackage)
                                         .. "‖color:" 
                                         .. BodyTempColor
                                         .. "‖" 
-                                        .. tostring(BodyTemp)
+                                        .. tostring(THERM.Round(BodyTemp,1))
                                         .. " °C/"
                                         .. tostring(THERM.Round(((BodyTemp * 9/5)+32),1))
                                         .. "°F"

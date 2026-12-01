@@ -1,10 +1,22 @@
 local itemLoader = NTCS.ItemFunctionLoader("NTCS_Pharmacy")
 NTCS_Pharmacy.ActiveChemCraftalls = {}
 
-local function GetPillDescription(item)
-    local prop = item.SerializableProperties[Identifier("OriginalOutpost")]
-    if prop == nil then return "" end
-    return prop.GetValue(item) or ""
+local function GetPillDescription(item, textBoxIndex)
+    local custominterface = nil
+    
+    -- itme.GetComponentString didnt work so this shit goes
+    for c in item.Components do
+        if c.Name == "CustomInterface" then custominterface = c break end
+    end
+    if custominterface == nil then return "" end
+    
+    local i = 0
+    for element in custominterface.customInterfaceElementList do
+        i = i + 1
+        if i == textBoxIndex then return element.Signal or "" end
+    end
+
+    return ""
 end
 
 Timer.Wait(function() 
@@ -79,9 +91,9 @@ function NTCS_Pharmacy.TryCraftPills(chemmaster,user,dontreporterrors)
 
     -- determine config
     local descriptionOverride = nil
-    local label = GetPillDescription(chemmaster)
+    local label = GetPillDescription(chemmaster, 3)
     if label ~= "" then
-        descriptionOverride = label
+        descriptionOverride = NTCS.HF.ReplaceString(label, ",", "")
     end
 
     local config = NTCS_Pharmacy.PillConfigFromItems(ingredientArray,NTCS.HF.GetSkillLevel(user,"medical"),descriptionOverride,user)
@@ -325,26 +337,30 @@ Hook.Add("NTCS_Pharmacy.Chemalyzer.rename", "NTCS_Pharmacy.Chemalyzer.rename", f
     
     local inv = item.OwnInventory
     if inv == nil then return end
-    local containedItem = inv.GetItemAt(0)
-    if containedItem==nil then return end
-    if containedItem.Condition == 1 then return end
 
-    containedItem.Condition = 1
+    -- lock every pill not already being renamed to avoid fuckall
+    local pills = {}
+    for containedItem in inv.AllItems do
+        if containedItem.Condition ~= 1 then
+            containedItem.Condition = 1
+            table.insert(pills, containedItem)
+        end
+    end
+    if #pills == 0 then return end
+
+    local description = NTCS.HF.ReplaceString(GetPillDescription(item, 4), ",", "")
 
     Timer.Wait(function()
-        local NewDescription = nil
-        local label = GetPillDescription(item)
-        if label ~= "" then
-            NewDescription = label
-        end
-
-        local config = NTCS_Pharmacy.PillConfigFromPill(containedItem)
-
-        config.description = NewDescription and NTCS.HF.ReplaceString(NewDescription, ",", "") or ""
         
-        NTCS_Pharmacy.SetPillFromConfig(containedItem,config)
-        NTCS_Pharmacy.RefreshPillDescription(containedItem)
-        containedItem.Condition = 100
+
+        for containedItem in pills do
+            local config = NTCS_Pharmacy.PillConfigFromPill(containedItem)
+            config.description = description
+
+            NTCS_Pharmacy.SetPillFromConfig(containedItem,config)
+            NTCS_Pharmacy.RefreshPillDescription(containedItem)
+            containedItem.Condition = 100
+        end
     end,250)
 end)
 

@@ -43,6 +43,8 @@ local LimbsToCheck = {LimbType.Head,LimbType.Torso,LimbType.RightArm,LimbType.Le
 ---@param CharacterTable table
 ---@param character Character
 THERM.SetCharacterTablePressure = function (character,CharacterTable)
+        if character == nil then return end
+
         if character.IsProtectedFromPressure and (character.InPressure or not character.InPressure) then
                 CharacterTable.PressureStrength = 1  
         elseif not character.IsProtectedFromPressure and character.InPressure then
@@ -58,6 +60,8 @@ end
 ---@param Character Character
 ---@return number
 THERM.ClothResistance = function (limb,Character)
+        if Character == nil then return 0 end
+
         -- Calulate head resistance.
         -- Note, using BoolToNum kept breaking the script, so I didn't use it, enjoy these magic numbers for the rat jacuzzi overlord.
         -- 1 = false and 2 = true
@@ -119,7 +123,7 @@ end
 ---Function to get general idea of if limb is in water.
 ---@param target Character
 ---@param LimbTypeToCheck LimbType
----@param offset number
+---@param offset table
 ---@param index integer
 ---@return number
 THERM.CalculateIsLimbInWater = function (target, LimbTypeToCheck, offset, index)
@@ -161,6 +165,8 @@ local LimbData = {[LimbType.LeftLeg] = {StartPoint = LimbType.LeftThigh, EndPoin
 ---@param WaterY number
 ---@return number
 THERM.CalculateLimbWaterExposure = function (animcontrol, limb, WaterY)
+        if limb == nil then return 0 end
+
         local NewLimbData = LimbData[limb.type] or nil
         if not NewLimbData then
                 return 0
@@ -198,6 +204,8 @@ end
 ---@param limb LimbType
 ---@return number
 THERM.FreezingWaterAmount = function (target, limb)
+        if target == nil or limb == nil then return 0 end
+
         local ActualLimb = target.AnimController.GetLimb(limb, true, false, false)
         local LimbHull = ActualLimb.hull
         local ScalingAmount = 1.25
@@ -240,6 +248,8 @@ THERM.BurnReductionFactor = function(item)
 ---@param limb LimbType
 ---@return number
 THERM.CalculateTemperature = function (limbwet,target,limb,dT)
+        if target == nil or limb == nil then return 0 end
+
         local CharacterTable = THERM.GetCharacter(target.ID)
         -- Slight error handling.
         if CharacterTable == nil then
@@ -347,6 +357,8 @@ end
 ---@param limb LimbType
 ---@param alreadychecked boolean
 THERM.MakeLimbWet = function (character, limb, watervalue, alreadychecked)
+        if character == nil or limb == nil then return end
+
         if not alreadychecked 
                 and not THERM.IsDivingSuit(THERM.GetSuitSlot(character))
                 and not THERM.ImmersiveDivingGearEquipped(THERM.GetSuitSlot(character),THERM.GetInnerSlot(character)) then
@@ -368,6 +380,8 @@ end
 ---@param character Character
 ---@param watervalue number
 THERM.MakeWet = function (character, watervalue)
+        if character == nil then return end
+
         if not THERM.IsDivingSuit(THERM.GetSuitSlot(character))
                 and not THERM.ImmersiveDivingGearEquipped(THERM.GetSuitSlot(character),THERM.GetInnerSlot(character)) then
                 for i, limb in pairs(LimbsToCheck) do
@@ -380,6 +394,8 @@ end
 ---Used to remove wetness from player.
 ---@param character Character
 THERM.RemoveWet = function (character)
+        if character == nil then return end
+
         for index, limb in pairs(LimbsToCheck) do
             if not NTCS.HF.LimbIsAmputated(character, limb) then 
                 NTCS.HF.AddAfflictionLimb(character, "wet", limb, -.05, character)
@@ -393,6 +409,8 @@ end
 ---@param character Character
 ---@return boolean
 THERM.IsLimbCyber = function (character,limb)
+        if character == nil or limb == nil then return false end
+
         local newlimb = NTCS.HF.NormalizeLimbType(limb)
 
         if NTCS.HF.LimbIsAmputated(charactern, newlimb) then
@@ -419,6 +437,8 @@ end
 ---Sets up the thermal stats.
 ---@param CreatedCharacter  Character
 THERM.IntiateCharacterTemp = function(CreatedCharacter)
+    if CreatedCharacter == nil then return end
+
     -- Register character in thermal table.
     local new_character =  
                         {
@@ -497,7 +517,7 @@ end
 ---@param character Character
 ---@return boolean
 THERM.IsRobot = function(character)
-    -- return true
+    if character == nil then return false end
     return not character.IsFemale and not character.IsMale
 end
 
@@ -622,7 +642,7 @@ end
 
 ---Converts a patches Instance into a user.
 ---@param Instance HookInstance
----@return User
+---@return User?
 THERM.InstanceToUser = function (Instance)
         if not Instance then 
                 return nil 
@@ -642,6 +662,8 @@ end
 ---@param Amount number
 ---@param Limb LimbType
 THERM.GiveTemperatureClamp = function (Character,Amount,Limb)
+        if Character == nil then return end
+
         local MinTemp = 1
         local MaxTemp = 101
         local CurrentTemp = NTCS.HF.GetAfflictionStrengthLimb(Character, Limb, "ntt_temperature", NTCS.Config.Get("NormalBodyTemp", 38))
@@ -654,6 +676,8 @@ end
 ---@param Character Character
 ---@param Amount number
 THERM.RaiseTemperature = function (Character, Amount)
+        if Character == nil then return end
+
         for limb in LimbsToCheck do
             if not NTCS.HF.LimbIsAmputated(Character, limb) then
                 NTCS.HF.AddAfflictionLimb(Character, "ntt_temperature", limb, Amount, Character) 
@@ -697,6 +721,7 @@ end
 ---@param limb LimbType
 ---@param usingCharacter Character
 THERM.ReduceBurns = function (targetCharacter, limb, usingCharacter)
+        if targetCharacter == nil or usingCharacter == nil then return end
 
         if limb == nil then return end
         for Identifier in {"thirddegreeburn","seconddegreeburn","firstdegreeburn","burn"} do
@@ -708,6 +733,8 @@ end
 ---@param Character Character
 ---@return number
 THERM.AverageBodyTemp = function (Character)
+        if Character == nil then return 0 end
+
         AverageTemp = 0
         for index, limb in pairs(LimbsToCheck) do
                 AverageTemp = AverageTemp + NTCS.HF.Round(NTCS.HF.GetAfflictionStrengthLimb(Character, limb, "ntt_temperature", NTCS.Config.Get("NormalBodyTemp", 38)) - 1, 1)
@@ -719,6 +746,8 @@ end
 ---@param Item Item
 ---@return boolean
 THERM.IsBatteryCell = function (Item)
+        if Item == nil then return false end
+
         if Item.HasTag("mobilebattery") or Item.HasTag("batterycell") or Item.HasTag("battery")then
                 return true
         end

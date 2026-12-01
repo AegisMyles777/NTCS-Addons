@@ -75,17 +75,17 @@
     </Affliction>
     <!--Elevated Core Temperature-->
     <Affliction name="Elevated Core Temperature" identifier="elevated_core_temperature" description="The body's temperature has been increased." limbspecific="false" indicatorlimb="Torso" showiconthreshold="1000" showinhealthscannerthreshold="1000" maxstrength="50" targets="human" type="gaze" isbuff="false" healableinmedicalclinic="false" iconcolors="255,144,80,255;255,144,80,255">
-      <Effect minstrength="0" maxstrength="50" strengthchange="-.4" interval="20" disabledeltatime="true"/>
+      <Effect minstrength="0" maxstrength="50" strengthchange="-.4" interval="20" disabledeltatime="true" />
       <icon texture="%ModDir%/Images/NTTHERM_Afflictions.png" sheetelementsize="128,128" origin="0,0" sourcerect="779,538,125,127" />
     </Affliction>
     <!-- Thrombolytics-->
     <Affliction name="Thrombolytics" identifier="thrombolytics" description="Thrombolytics have been inserted, helps to treat blood clots." limbspecific="false" indicatorlimb="Torso" showiconthreshold="1000" showinhealthscannerthreshold="1000" maxstrength="50" targets="human" type="gaze" isbuff="false" healableinmedicalclinic="false" iconcolors="255,144,80,255;255,144,80,255">
-      <Effect minstrength="0" maxstrength="20" strengthchange="-.5" interval="20" disabledeltatime="true"/>
+      <Effect minstrength="0" maxstrength="20" strengthchange="-.5" interval="20" disabledeltatime="true" />
       <icon texture="%ModDir%/Images/NTTHERM_Afflictions.png" sheetelementsize="128,128" origin="0,0" sourcerect="650,538,125,127" />
     </Affliction>
     <!-- Diuretics-->
     <Affliction name="Diuretics" identifier="diuretics" description="Diuretics have been inserted. Helps to treat Pulmonary Edema." limbspecific="false" indicatorlimb="Torso" showiconthreshold="1000" showinhealthscannerthreshold="1000" maxstrength="50" targets="human" type="gaze" isbuff="false" healableinmedicalclinic="false" iconcolors="255,144,80,255;255,144,80,255">
-      <Effect minstrength="0" maxstrength="20" strengthchange="-.5" interval="20" disabledeltatime="true"/>
+      <Effect minstrength="0" maxstrength="20" strengthchange="-.5" interval="20" disabledeltatime="true" />
       <icon texture="%ModDir%/Images/NTTHERM_Afflictions.png" sheetelementsize="128,128" origin="0,0" sourcerect="650,538,125,127" />
     </Affliction>
     <!-- Heated Diving Suit-->
@@ -195,12 +195,12 @@
     </Affliction>
     <!--A.A.F.N-->
     <Affliction name="A.A.F.N" identifier="aafn" description="Nanites that specalize in removing ice crystals have been inserted." limbspecific="true" showiconthreshold="1000" showinhealthscannerthreshold="1000" maxstrength="100" targets="human" type="gaze" isbuff="false" healableinmedicalclinic="false" iconcolors="80,82,87,255;107,80,82,255">
-      <Effect minstrength="0" maxstrength="100" strengthchange="-.4" interval="20" disabledeltatime="true"/>
+      <Effect minstrength="0" maxstrength="100" strengthchange="-.4" interval="20" disabledeltatime="true" />
       <icon texture="%ModDir%/Images/NTTHERM_Afflictions.png" sheetelementsize="128,128" origin="0,0" sourcerect="2,401,125,127" />
     </Affliction>
     <!-- Stasis Starter -->
     <Affliction name="Cryo Stasis-Starter" identifier="cryo_stasis_starter" description="" limbspecific="false" indicatorlimb="Torso" showiconthreshold="1000000" showinhealthscannerthreshold="100000000" maxstrength="100" targets="human" type="gaze" isbuff="false" healableinmedicalclinic="false" iconcolors="80,82,87,255;107,80,82,255">
-      <Effect minstrength="0" maxstrength="100" strengthchange="-.25" interval="20" disabledeltatime="true"/>
+      <Effect minstrength="0" maxstrength="100" strengthchange="-.25" interval="20" disabledeltatime="true" />
       <icon texture="%ModDir%/Images/NTTHERM_Afflictions.png" sheetelementsize="128,128" origin="0,0" sourcerect="2,401,125,127" />
     </Affliction>
     <!-- Surgery-->

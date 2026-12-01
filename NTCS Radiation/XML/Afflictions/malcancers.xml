@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Override>
+<Afflictions>
+    
+<Affliction 
+        identifier="malcancerarm"
+        isbuff="false"
+        limbspecific="true"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+    <Affliction 
+        identifier="malcancerleg"
+        isbuff="false"
+        limbspecific="true"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+    
+    <Affliction 
+        identifier="malcancerheart"
+        isbuff="false"
+        limbspecific="false"
+        indicatorlimb="Torso"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+    <Affliction 
+        identifier="malcancerlung"
+        isbuff="false"
+        limbspecific="false"
+        indicatorlimb="Torso"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+    <Affliction 
+        identifier="malcancerliver"
+        isbuff="false"
+        limbspecific="false"
+        indicatorlimb="Torso"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+    <Affliction 
+        identifier="malcancerbrain"
+        isbuff="false"
+        limbspecific="false"
+        indicatorlimb="Head"
+        maxstrength="100"
+        hideiconafterdelay="true"
+        activationthreshold="1"
+        showinhealthscannerthreshold="10"
+        showiconthreshold="999"
+        iconcolors="186,205,232,255;116,205,232,255;116,170,232,255">
+
+        
+    </Affliction>
+
+</Afflictions>
+</Override>
