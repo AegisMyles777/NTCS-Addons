@@ -4,7 +4,7 @@
     <damagemodifier armorsector="0,360" afflictiontypes="damage" damagemultiplier="1.0" />
     <damagemodifier armorsector="0,360" afflictiontypes="bleeding" damagemultiplier="1.0" />
     <damagemodifier armorsector="0,360" afflictiontypes="burn" damagemultiplier="1.0" />
-    <sprite texture="%ModDir:NT Grafting%/transplants/organs/fractalguardian/fractalGuardianEye.png" sourcerect="0,0,40,40" depth="0.049" origin="0.5,0.5" ignoretint="false" />
+    <sprite texture="%ModDir%/Images/Organs.png" sourcerect="536,188,48,58" depth="0.049" origin="0.5,0.5" ignoretint="false" />
   </limb>
   <joint name="Fractal Guardian Eye to Head" limb1="1" limb2="200" limb1anchor="10,2" limb2anchor="0,0" Upperlimit="0" Lowerlimit="0" weldjoint="True" canbesevered="False" limitenabled="True" />
 </huskappendage>

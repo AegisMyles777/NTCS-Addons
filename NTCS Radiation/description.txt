@@ -25,3 +25,31 @@ Husk infection (80+%) slows down the progress of cancer.
 Removal of limb/organ
 Cyber organs and limbs cannot get cancer.
 "Concentrated radiotoxin" slowly cures cancer but causes immediate damage.
+
+
+
+
+Brain cancer:
+Skill loss, seizures, psychosis
+
+Arm cancer:
+Attack speed and damage(?) reduction
+
+Leg cancer:
+Move speed and eventually paraplegia
+
+Heart cancer:
+Reduced normal blood pressure, random cardiac arrest at high values
+
+Bone cancer:
+Higher chance of fractures, lower blood production
+
+Liver cancer:
+Vomiting, slower alcohol dissipation
+
+Lung cancer:
+Slower move speed, attack speed, coughing
+
+Kidney cancer:
+
+
