@@ -103,7 +103,7 @@ local BloodPressureOverride = AfflictionBuilder:New("bloodpressure"):SetUpdateAc
 
         if C:GetAfflictionStrength("afstreptokinase") <= 0
             and C:GetAfflictionStrength("heartremoved") <= 0
-            and NTCS.HF.Chance(NTConfig.Get("NT_heartattackChance", 1) * excess) then
+            and NTCS.HF.Chance(NTCS.Config.Get("NT_heartattackChance", 1) * excess) then
             C:AddAffliction("heartattack", 50)
         end
 
@@ -188,7 +188,7 @@ local ForeignBodyOverride = AfflictionBuilder:New("foreignbody"):IsLimbSpecific(
     local strength = C:GetAfflictionStrengthLimb(Identifier, Limb)
 
     if strength < 15 then
-        C:SetAfflictionLimb(Identifier, Limb, (-0.05 * C:GetFloatStat("healingrate") * DeltaT))
+        C:AddAfflictionLimb(Identifier, Limb, (-0.05 * C:GetFloatStat("healingrate") * DeltaT))
     end
 
     -- check for arterial cut triggers and foreign body sepsis
@@ -199,7 +199,17 @@ local ForeignBodyOverride = AfflictionBuilder:New("foreignbody"):IsLimbSpecific(
     end
 
     -- infection chance
-    local infchance = math.min(C:GetAfflictionStrengthLimb("gangrene", Limb), 15, 0) / 400 + math.min(C:GetAfflictionStrengthLimb("infectedwound", Limb), 20) / 1000 + foreignbodycutchance
+
+    -- Fix cause math.min works diffrently
+    local g = 0
+    local gstr = C:GetAfflictionStrengthLimb("gangrene", Limb)
+    if gstr >= 15 then
+        g = gstr
+    else
+        g = 0
+    end
+
+    local infchance = g / 400 + math.min(C:GetAfflictionStrengthLimb("infectedwound", Limb), 20) / 1000 + foreignbodycutchance
 
     if (not NTCS_Infections.LimbIsInfected(C.Human, Limb) and NTCS.HF.Chance(infchance)) then
         NTCS_Infections.InfectCharacterRandom(C.Human, Limb)
@@ -212,7 +222,7 @@ AfflictionLoader:Override(ForeignBodyOverride)
 -- Override to how inflammation accumulates
 local InflammationOverride = AfflictionBuilder:New("inflammation"):IsLimbSpecific(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
 
-    local InflammationChange = NTCS.HF.Round(NTCS.HF.BoolToNum(NTCS_Infections.LimbIsInfected(C.Human, Limb), 0.75) + (1.25 * (C:GetAfflictionStrengthLimb(C.Human, Limb, "infectionlevel", 0) / 100)), 1) + 0.01
+    local InflammationChange = NTCS.HF.Round(NTCS.HF.BoolToNum(NTCS_Infections.LimbIsInfected(C.Human, Limb), 0.75) + (1.25 * (C:GetAfflictionStrengthLimb("infectionlevel", Limb, 0) / 100)), 1) + 0.01
     
     C:SetAfflictionLimb(Identifier, Limb, InflammationChange)
 
@@ -629,7 +639,7 @@ local NecFasc = AfflictionBuilder:New("necfasc"):IsLimbSpecific(true):SetUpdateA
                 * antibiotic
         end
 
-        C:AddAffliction(Identifier, increase)
+        C:AddAfflictionLimb(Identifier, Limb, increase)
 
         if not NTCS_Infections.HasSepsis(C.Human) then
             if NTCS.HF.Chance(((strength + increase) / 400) ^ 2) then

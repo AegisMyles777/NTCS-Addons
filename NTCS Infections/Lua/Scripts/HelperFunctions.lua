@@ -165,16 +165,12 @@ function NTCS_Infections.HasSepsis(character)
 end
 
 --decomposing the wound calculating stuff
-function NTCS_Infections.HasWound(c, limbaff, type)
-    local wound = limbaff.burn.strength +
-    limbaff.lacerations.strength +
-    limbaff.gunshotwound.strength +
-    limbaff.bitewounds.strength +
-    limbaff.explosiondamage.strength +
-    NTCS.HF.GetAfflictionStrengthLimb(c.Human, type, "suturedw", 0) +
-    NTCS.HF.GetAfflictionStrengthLimb(c.Human, type, "surgeryincision", 0)
+function NTCS_Infections.HasWound(character, limb)
+    for _, id in ipairs({"burn", "lacerations", "gunshotwound", "bitewounds", "explosiondamage", "suturedw", "surgeryincision"}) do
+        if NTCS.HF.GetAfflictionStrengthLimb(character, limb, id, 0) > 0 then return true end
+    end
 
-    return wound > 0
+    return false
 end
 
 --return a boolean if a limb is not the head (or torso if specified)
@@ -234,7 +230,7 @@ end
 function NTCS_Infections.DetermineDirtiestLimb(character)
     local choice = nil
 
-    for limb in limbtypes do
+    for _, limb in ipairs(limbtypes) do
         if not NTCS_Infections.LimbIsInfected(character, limb) and NTCS.HF.HasAfflictionLimb(character, "surgeryincision", limb) then
             if not NTCS.HF.HasAfflictionLimb(character, "ointmented", limb) then
                 choice = limb
@@ -257,7 +253,7 @@ function NTCS_Infections.FormBacteriaList(character)
     local list = {}
 
     for key, info in pairs(NTCS_Infections.Bacterias) do
-        for i = 1, (NTConfig.Get(info.prevalence, 1)) do
+        for i = 1, (NTCS.Config.Get(info.prevalence, 1)) do
             table.insert(list, 1, key)
         end
     end
@@ -307,11 +303,11 @@ end
 
 --returns the correct pus color depending on infection type
 function NTCS_Infections.GetPusColor(character, limb)
-    for bacteria in NTCS_Infections.pus_yellow_causes do
+    for _, bacteria in ipairs(NTCS_Infections.pus_yellow_causes) do
         if NTCS.HF.GetAfflictionStrengthLimb(character, limb, bacteria, 0) > 0 then return "pusyellow" end
     end
 
-    for bacteria in NTCS_Infections.pus_green_causes do
+    for _, bacteria in ipairs(NTCS_Infections.pus_green_causes) do
         if NTCS.HF.GetAfflictionStrengthLimb(character, limb, bacteria, 0) > 0 then return "pusgreen" end
     end
 
@@ -328,7 +324,7 @@ function NTCS_Infections.InfectCharacterBacteria(character, limb, bacteria, seve
     local truename = bacteria
 
     if mrrisk > 0 and mrname ~= "NONE" then
-        if NTCS.HF.Chance(NTConfig.Get("NTI_mrChance", 1) * (mrrisk / 100)) then
+        if NTCS.HF.Chance(NTCS.Config.Get("NTI_mrChance", 1) * (mrrisk / 100)) then
             truename = mrname
         end
     end
@@ -392,7 +388,7 @@ end
 function NTCS_Infections.LimbTotalInfectionLevel(character)
     local result = 0
 
-    for limb in limbtypes do
+    for _, limb in ipairs(limbtypes) do
         result = result + NTCS.HF.GetAfflictionStrengthLimb(character, limb, "infectionlevel", 0)
     end
 
@@ -444,7 +440,7 @@ end
 function NTCS_Infections.GetTotalNecValue(character)
     local result = 0
 
-    for limb in limbtypes do
+    for _, limb in ipairs(limbtypes) do
         result = result + NTCS.HF.GetAfflictionStrengthLimb(character, limb, "necfasc", 0)
     end
 
