@@ -19,7 +19,10 @@
 
 -- Checking if NT Eyes is present
 
-NTCS_Nanite.EYESENABLED = NTCS.Info.isAddonRegistered("NT Eyes")
+NTCS_Nanite.EYESENABLED = NTCS.Info.isAddonRegistered("Eyes")
+
+print("yoo")
+print(tostring(NTCS_Nanite.EYESENABLED))
 
 NTCS_Nanite.IRENABLED = false
 NTCS_Nanite.RSENABLE = false
@@ -289,7 +292,7 @@ affLoader:Register(
         C:AddAffliction("chemaddiction", 0.2 * -1 * dT)
 
         if NTCS_Nanite.RSENABLE then
-            C:AddAfflictionLimb("brainhemorrhage", LimbType.head ,2 * -1 * dT)
+            C:AddAfflictionLimb("brainhemorrhage", LimbType.Head, 2 * -1 * dT)
         end
 
     end)
