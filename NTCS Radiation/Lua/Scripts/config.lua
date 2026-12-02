@@ -36,6 +36,15 @@ NTCS_Radiation.ConfigData = {
         type = "float",
         group = true,
     },
+
+    NTCS_Radiation_cancerSpreadChanceMultiplier = {
+        name = "ntconfigname.cancerSpreadChanceMultiplier",
+        description = "ntconfigdescription.cancerSpreadChanceMultiplier",
+        default = 0.01,
+        range = { 0, 1 },
+        type = "float",
+        group = true,
+    },
 }
 
 NTCS.Config.AddConfigOptions(NTCS_Radiation)
