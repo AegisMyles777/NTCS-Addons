@@ -1,15 +1,14 @@
-if CLIENT or not Game.IsMultiplayer then
-	local ButtonData = LuaUserData.CreateStatic("Neurotrauma.ButtonData")
 
-	-- New sub-button under the organ scalpel
-	ButtonData.Add(
-		"surgery_eye", -- Button ID
-		"GUIButtonEye", -- Icon Style
-		"it_scalpel_eye", -- Item ID
-		"surgerykit", -- Required Item ID
-		"nt_huibutton_enabled_eyescalpel", -- ToolTip
-		"", -- Disabled ToolTip
-		"Head", -- RequiredLimb
-		"organscalpel" -- ParentIdentifier
-	)
-end
+local ButtonData = LuaUserData.CreateStatic("Neurotrauma.ButtonData")
+
+-- New sub-button under the organ scalpel
+ButtonData.Add(
+	"surgery_eye", -- Button ID
+	"GUIButtonEye", -- Icon Style
+	"it_scalpel_eye", -- Item ID
+	"surgerykit", -- Required Item ID
+	"nt_huibutton_enabled_eyescalpel", -- ToolTip
+	"", -- Disabled ToolTip
+	"Head", -- RequiredLimb
+	"organscalpel" -- ParentIdentifier
+)
