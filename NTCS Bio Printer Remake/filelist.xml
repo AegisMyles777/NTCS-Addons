@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="NTCS Real Sonar" modversion="1.0.0h0" corepackage="False" steamworkshopid="3673661844" gameversion="1.11.5.0">
+<Afflictions file="%ModDir%/XML/afflictions.xml" />
+<Afflictions file="%ModDir%/XML/sonarAfflictionsClient.xml" />
+<Afflictions file="%ModDir%/XML/sonarAfflictionsSever.xml" />
+</contentpackage>
