@@ -362,7 +362,7 @@ end
 
 --returns if the limb is cybernetic or amputated surgically
 function NTCS_Infections.LimbAmputatedOrCybernetic(character, limb)
-    if NTCS.HF.LimbIsSurgicallyAmputated(character, limb) then return true end
+    if NTCS.HF.LimbIsAmputated(character, limb) then return true end
     if NTCS_Cybernetics ~= nil and NTCS_Cybernetics.HF.LimbIsCyber(character, limb) then return true end
 
     return false
