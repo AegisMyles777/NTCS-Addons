@@ -1,5 +1,5 @@
 if CLIENT or not Game.IsMultiplayer then
-	local ButtonData = LuaUserData.CreateStatic("Neurotrauma.ClientSource.ButtonData")
+	local ButtonData = LuaUserData.CreateStatic("Neurotrauma.ButtonData")
 
 	-- New sub-button under the organ scalpel
 	ButtonData.Add(
