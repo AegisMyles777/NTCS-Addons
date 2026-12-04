@@ -138,6 +138,9 @@ Timer.Wait(function()
         local targetLimb = d.targetLimb
         
         if(NTCS.HF.GetSkillRequirementMet(usingCharacter,"medical",30)) then
+            -- Temp fix for amputations causing nil limbs            
+            if not targetLimb then return end
+
             local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
 
             if NTCS.HF.HasAfflictionLimb(targetCharacter,"bonecut",limbtype,1) then
