@@ -73,8 +73,10 @@ local function TransferBodyHeat(character, TorsoTemp)
 		for index, limb in pairs(FetchOtherStats().LimbsToCheck) do
 			limbTemp = NTCS.HF.GetAfflictionStrengthLimb(character, limb, "ntt_temperature", NTCS.Config.Get("NewNormalBodyTemp", 38))
 			TempDifference = ApplyHeatDifference(character,limbTemp,limb,TorsoTemp,LimbType.Torso)
+			if not TempDifference then goto continue end
 			TotalTorsoTempDiff = TotalTorsoTempDiff + TempDifference.FromLimbDiff
 			NTCS.HF.AddAfflictionLimb(character, "ntt_temperature", limb, TempDifference.ToLimbDiff, character)
+			::continue::
 		end
 		return TotalTorsoTempDiff
 	end 
@@ -754,7 +756,6 @@ affLoader:Register(
     :SetStrengths(0,25,0)
     :IsLimbSpecific(true)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -826,7 +827,6 @@ affLoader:Register(
     :SetStrengths(0,100,0)
     :IsLimbSpecific(true)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -863,7 +863,6 @@ affLoader:Register(
     :SetStrengths(0,100,0)
     :IsLimbSpecific(true)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -889,7 +888,6 @@ affLoader:Register(
     :SetStrengths(0,25,0)
     :IsLimbSpecific(true)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -918,7 +916,6 @@ affLoader:Register(
     :SetStrengths(0,20,0)
     :IsLimbSpecific(true)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -943,6 +940,7 @@ affLoader:Register(
 	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
+		-- pass --
 
 	end)
 	:Build()
@@ -954,7 +952,6 @@ affLoader:Register(
     :SetStrengths(0,10,0)
     :IsLimbSpecific(true)
     :SetPriority(NTCS.AfflictionsPriority.LOW)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -977,7 +974,6 @@ affLoader:Register(
     builder:New("pulmonary_embolism")
     :SetStrengths(0,100,0)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -1205,7 +1201,6 @@ affLoader:Register(
     builder:New("frozen_vessels")
     :SetStrengths(0,100,0)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -1241,7 +1236,6 @@ affLoader:Register(
     builder:New("cell_death")
     :SetStrengths(0,100,0)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -1397,7 +1391,6 @@ affLoader:Register(
     builder:New("heat_stroke")
     :SetStrengths(0,100,0)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -1431,7 +1424,6 @@ affLoader:Register(
     builder:New("panicking")
     :SetStrengths(0,100,0)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -1568,6 +1560,7 @@ affLoader:Register(
 		if THERM.IsDivingSuit(DivingSuit) and ExceptionsToNotUSE[DivingSuitIdentifier] == nil then -- Vanilla heating. (Not immersive diving gear.)
 
 			if OtherHeaters() then return end
+			if not DivingSuit then return end
 
 			-- Internal Heater
 			local HeatedSuitTable = HeatedSuits[DivingSuitIdentifier] -- Get our heated suit list version
@@ -1769,7 +1762,6 @@ affLoader:Register(
     builder:New("elevated_core_temperature")
     :SetStrengths(0,50,0)
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -1820,7 +1812,6 @@ affLoader:Register(
 affLoader:Register(
     builder:New("thrombolytics")
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -1840,7 +1831,6 @@ affLoader:Register(
 affLoader:Register(
     builder:New("diuretics")
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -1865,7 +1855,6 @@ affLoader:Register(
 affLoader:Register(
     builder:New("aafn")
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations
@@ -1895,7 +1884,6 @@ affLoader:Register(
 affLoader:Register(
     builder:New("cryo_stasis_starter")
     :SetPriority(NTCS.AfflictionsPriority.HIGH)
-	:IsConst(true)
     :SetUpdateAction(function(C, ID, Limb, dT)
 
 		if NTCS.Config.Get("SkipCalculations", false) then return end -- Skip if we turn off calculations

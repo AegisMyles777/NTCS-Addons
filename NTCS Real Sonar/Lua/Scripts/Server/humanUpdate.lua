@@ -1,126 +1,142 @@
 
-NTRSONAR.UpdateLimbAfflictions = {
 
-	--Nerve Damage
-	nervedamage = {
-		update = function(c, limbaff, i, type)
-			if limbaff[i].strength > 0 then
-			end
-		end,
-	},
+local affLoader = NTCS.AfflictionsLoader("NTCS Thermal")
+local builder = NTCS.AfflictionPrefabBuilder("NTCS Thermal")
 
-	--Muscle Damage
-	muscledamage = {
-		update = function(c, limbaff, i, type)
-			if limbaff[i].strength > 0 then
-			end
-		end,
-	}
 
-}
+--#region LimbAfflictions
 
-NTRSONAR.UpdateAfflictions = {
+-- nervedamage
+affLoader:Register(
+    builder:New("nervedamage")
+    :SetStrengths(0,100,0)
+    :IsLimbSpecific(true)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
 
-	-- Acoustic Trauma
-	acoustictrauma = {
-		max = 100,
-		update = function(c, i)
-			if c.afflictions[i].strength > 0 then
-			end
-		end,
-	},
+	end)
+	:Build()
+)
 
-	-- Vibration Damage
-	vibrationdamage = {
-		max = 100,
-		update = function(c, i)
-			if c.afflictions[i].strength > 0 then
-			end
-		end,
-	},
+-- nervedamage
+affLoader:Register(
+    builder:New("muscledamage")
+    :SetStrengths(0,100,0)
+    :IsLimbSpecific(true)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
 
-	-- Ruptured Lung
-	rupturedlung = {
-		max = 100,
-		update = function(c, i)
-			if c.afflictions[i].strength > 0 then
-				if c.afflictions[i].strength > 25 then
-					NTC.SetSymptomTrue(c.character, "triggersym_respiratoryarrest", 2)
-				end
-			end
-		end,
-	},
+	end)
+	:Build()
+)
 
-	-- Brain Hemmorrgagagdseegeg
-	brainhemorrhage = {
-		max = 100,
-		update = function(c, i)
-			if c.afflictions[i].strength > 0 then
-				c.afflictions.cerebralhypoxia.strength = c.afflictions.cerebralhypoxia.strength + (c.afflictions[i].strength/5) * NT.Deltatime
-			end
-		end,
-	},
+--#endregion
 
-	-- Photopsia
-	photopsia = {
-		max = 100,
-		update = function(c, i)
-			if c.afflictions[i].strength > 0 then
-			end
-		end,
-	},
 
-	-- Aphasia
-	aphasia = {
-		max = 100,
-		update = function(c, i)
-			if c.afflictions[i].strength > 0 then
-			end
-		end,
-	},
+--#region BloodAfflictions
 
-	-- Ataxia 
-	ataxia  = {
-		max = 100,
-		update = function(c, i)
-			if c.afflictions[i].strength > 0 then
-			end
-		end,
-	},
+-- mannainfluence
+affLoader:Register(
+    builder:New("mannainfluence")
+    :SetStrengths(0,100,0)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
 
-	-- Manna Overdose
-	mannaoverdose  = {
-		max = 100,
-		update = function(c, i)
-			if c.afflictions[i].strength > 0 then
-			end
-		end,
-	}
-}	
+	end)
+	:Build()
+)
 
--- Afflictions used for blood related stuff.
-NTRSONAR.UpdateBloodAfflictions = {
+--#endregion
 
-	-- Manna Influence
-	mannainfluence = {
-		update = function (c, i)
-			if c.afflictions[i].strength > 0 then
-			end
-		end
-	}
-}
 
--- Add to Neuro Limb Afflictions.
-for k, v in pairs(NTRSONAR.UpdateLimbAfflictions) do
-	NT.LimbAfflictions[k] = v
-end
+--#region Afflictions
 
--- Add to Neuro Afflictions.
-for k, v in pairs(NTRSONAR.UpdateAfflictions) do
-	NT.Afflictions[k] = v
-end
+-- acoustictrauma
+affLoader:Register(
+    builder:New("acoustictrauma")
+    :SetStrengths(0,100,0)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
 
--- Add to neuro afflictions
-for k, v in pairs(NTRSONAR.UpdateBloodAfflictions) do 
-	NT.Afflictions[k] = v
-end
+	end)
+	:Build()
+)
+
+-- vibrationdamage
+affLoader:Register(
+    builder:New("vibrationdamage")
+    :SetStrengths(0,100,0)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
+
+	end)
+	:Build()
+)
+
+-- rupturedlung
+affLoader:Register(
+    builder:New("rupturedlung")
+    :SetStrengths(0,100,0)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
+
+	end)
+	:Build()
+)
+
+-- brainhemorrhage
+affLoader:Register(
+    builder:New("brainhemorrhage")
+    :SetStrengths(0,100,0)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
+
+	end)
+	:Build()
+)
+
+-- photopsia
+affLoader:Register(
+    builder:New("photopsia")
+    :SetStrengths(0,100,0)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
+
+	end)
+	:Build()
+)
+
+-- aphasia
+affLoader:Register(
+    builder:New("aphasia")
+    :SetStrengths(0,100,0)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
+
+	end)
+	:Build()
+)
+
+-- ataxia
+affLoader:Register(
+    builder:New("ataxia")
+    :SetStrengths(0,100,0)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
+
+	end)
+	:Build()
+)
+
+-- mannaoverdose
+affLoader:Register(
+    builder:New("mannaoverdose")
+    :SetStrengths(0,100,0)
+    :SetPriority(NTCS.AfflictionsPriority.HIGH)
+    :SetUpdateAction(function(C, ID, Limb, dT)
+
+	end)
+	:Build()
+)
+
+--#endregion
