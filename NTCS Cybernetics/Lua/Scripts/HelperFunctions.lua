@@ -18,73 +18,78 @@ function NTCS_Cybernetics.UncyberifyLimb(character, limbtype)
 	NTCS.HF.SetAfflictionLimb(character, "ntc_damagedelectronics", limbtype, 0)
 	NTCS.HF.SetAfflictionLimb(character, "ntc_bentmetal", limbtype, 0)
 	NTCS.HF.SetAfflictionLimb(character, "ntc_materialloss", limbtype, 0)
-
-	if limbtype == LimbType.RightArm then
-		NTCS.HF.SetAffliction(character, "ra_cyber", 0)
-	elseif limbtype == LimbType.LeftArm then
-		NTCS.HF.SetAffliction(character, "la_cyber", 0)
-	elseif limbtype == LimbType.RightLeg then
-		NTCS.HF.SetAffliction(character, "rl_cyber", 0)
-	elseif limbtype == LimbType.LeftLeg then
-		NTCS.HF.SetAffliction(character, "ll_cyber", 0)
-	end
 end
 
-function NTCS_Cybernetics.CyberifyLimb(character, limbtype, iswaterproof)
-	if limbtype == LimbType.RightArm then
-		NTCS.HF.SetAffliction(character, "ra_cyber", 100)
-		NTCS.HF.SetAfflictionLimb(character, "ntc_cyberarm", limbtype, 100)
-		NTCS.HF.SetAfflictionLimb(character, "ntc_armspeed", limbtype, 100 * NTCS.Config.Get("NTCS_Cybernetics_cyberarmSpeed", 1))
-		if iswaterproof == true then NTCS.HF.SetAfflictionLimb(character, "ntc_waterproof", limbtype, 100) end
-	elseif limbtype == LimbType.LeftArm then
-		NTCS.HF.SetAffliction(character, "la_cyber", 100)
-		NTCS.HF.SetAfflictionLimb(character, "ntc_cyberarm", limbtype, 100)
-		NTCS.HF.SetAfflictionLimb(character, "ntc_armspeed", limbtype, 100 * NTCS.Config.Get("NTCS_Cybernetics_cyberarmSpeed", 1))
-		if iswaterproof == true then NTCS.HF.SetAfflictionLimb(character, "ntc_waterproof", limbtype, 100) end
-	elseif limbtype == LimbType.RightLeg then
-		NTCS.HF.SetAffliction(character, "rl_cyber", 100)
-		NTCS.HF.SetAfflictionLimb(character, "ntc_cyberleg", limbtype, 100)
-		NTCS.HF.SetAfflictionLimb(character, "ntc_legspeed", limbtype, 100 * NTCS.Config.Get("NTCS_Cybernetics_cyberlegSpeed", 1))
-		if iswaterproof == true then NTCS.HF.SetAfflictionLimb(character, "ntc_waterproof", limbtype, 100) end
-	elseif limbtype == LimbType.LeftLeg then
-		NTCS.HF.SetAffliction(character, "ll_cyber", 100)
-		NTCS.HF.SetAfflictionLimb(character, "ntc_cyberleg", limbtype, 100)
-		NTCS.HF.SetAfflictionLimb(character, "ntc_legspeed", limbtype, 100 * NTCS.Config.Get("NTCS_Cybernetics_cyberlegSpeed", 1))
-		if iswaterproof == true then NTCS.HF.SetAfflictionLimb(character, "ntc_waterproof", limbtype, 100) end
+-- Afflictions that only make sense while the matching cybernetic is equipped.
+local AugmentLimbAfflictions = { "ntc_cyberlimb", "ntc_cyberarm", "ntc_cyberleg", "ntc_armspeed", "ntc_legspeed", "ntc_waterproof"}
+
+-- Item identifiers allowed in each limb's prosthetic slot. Value = is this the waterproof variant?
+local ValidCyberItems = {
+	[LimbType.LeftArm]  = { cyberarm = false, waterproofcyberarm = true },
+	[LimbType.RightArm] = { cyberarm = false, waterproofcyberarm = true },
+	[LimbType.LeftLeg]  = { cyberleg = false, waterproofcyberleg = true },
+	[LimbType.RightLeg] = { cyberleg = false, waterproofcyberleg = true },
+}
+
+-- Returns:
+--   nil          limb has no prosthetic slot (Torso/Head)
+--   false        slot empty, or holds something that isn't a cybernetic for this limb
+--   true, wp     proper cybernetic equipped; wp = true if it is the waterproof variant
+function NTCS_Cybernetics.HF.HasProsthetic(character, limbtype)
+	limbtype = NTCS.HF.NormalizeLimbType(limbtype)
+
+	local slot = NTCS.HF.LimbToProstheticSlot(limbtype)
+	if slot == InvSlotType.None then return nil end
+	if character == nil or character.Inventory == nil then return false end
+
+	local item = character.Inventory.GetItemInLimbSlot(slot)
+	if item == nil then return false end
+
+	local valid = ValidCyberItems[limbtype]
+	if valid == nil then return false end
+
+	local waterproof = valid[item.Prefab.Identifier.Value]
+	if waterproof == nil then return false end -- some other prosthetic
+
+	return true, waterproof
+end
+
+function NTCS_Cybernetics.HF.RemoveCyberOnlyAfflictions(character, limbtype)
+	local equipped, waterproof = NTCS_Cybernetics.HF.HasProsthetic(character, limbtype)
+	if equipped == nil then return false end
+
+	local normalized = NTCS.HF.NormalizeLimbType(limbtype)
+
+	if equipped then
+		if not waterproof and NTCS.HF.HasAfflictionLimb(character, "ntc_waterproof", normalized, 0.1) then
+			NTCS.HF.SetAfflictionLimb(character, "ntc_waterproof", normalized, 0)
+		end
+		return false
 	end
 
-	-- get rid of all the flesh-only stuff
+	for _, id in ipairs(AugmentLimbAfflictions) do
+		if NTCS.HF.HasAfflictionLimb(character, id, normalized, 0.1) then
+			NTCS_Cybernetics.UncyberifyLimb(character, limbtype)
+			return true
+		end
+	end
 
-	NTCS.HF.ArteryCutLimb(character, limbtype, -1000)
-	NTCS.HF.BreakLimb(character, limbtype, -1000)
-	NTCS.HF.DislocateLimb(character, limbtype, -1000)
-	NTCS.HF.AmputateLimb(character, limbtype)
-
-	NTCS.HF.SetAfflictionLimb(character, "tourniqueted", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "surgeryincision", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "clampedbleeding", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "drilledbones", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "retractedskin", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "suturedi", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "suturedw", limbtype, 0)
-
-	NTCS.HF.SetAfflictionLimb(character, "internaldamage", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "burn", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "gunshotwound", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "bitewounds", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "explosiondamage", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "bleeding", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "lacerations", limbtype, 0)
-	NTCS.HF.SetAfflictionLimb(character, "blunttrauma", limbtype, 0)
-
-	NTCS.HF.SetAfflictionLimb(character, "sawedbones", limbtype, 0)
-
-	-- do the thing
-
-	NTCS.HF.SetAfflictionLimb(character, "ntc_cyberlimb", limbtype, 100)
-
-    NTCS.HF.RegenerateLimb(character, limbtype, character)
+	return false
 end
+
+function NTCS_Cybernetics.HF.RemoveProsthetic(character, limbtype)
+	local slot = NTCS.HF.LimbToProstheticSlot(NTCS.HF.NormalizeLimbType(limbtype))
+	if slot == InvSlotType.None then return false end
+	if character == nil or character.Inventory == nil then return false end
+
+	local item = character.Inventory.GetItemInLimbSlot(slot)
+	if item == nil then return false end
+
+	NTCS.HF.RemoveItem(item)
+	return true
+end
+
+-- ===================== Cyber damage =====================
 
 NTCS_Cybernetics.HF.GetAllCyberDamages = function(targetCharacter, limbtype)
 	return {
@@ -211,31 +216,6 @@ function NTCS_Cybernetics.ConvertDamageTypes(character, limbtype, IncomingDamage
 		NTCS.HF.BreakLimb(character, limbtype, -1000)
 		NTCS.HF.ArteryCutLimb(character, limbtype, -1000)
 
-		NTCS.HF.SetAfflictionLimb(character, "tourniqueted", limbtype, 0)
-		NTCS.HF.SetAfflictionLimb(character, "surgeryincision", limbtype, 0)
-		NTCS.HF.SetAfflictionLimb(character, "clampedbleeding", limbtype, 0)
-		NTCS.HF.SetAfflictionLimb(character, "drilledbones", limbtype, 0)
-		NTCS.HF.SetAfflictionLimb(character, "retractedskin", limbtype, 0)
-		NTCS.HF.SetAfflictionLimb(character, "suturedi", limbtype, 0)
 		NTCS.HF.SetAfflictionLimb(character, "suturedw", limbtype, 0)
-
-        -- TODO: Check if this works
-        NTCS.HF.SetAfflictionLimb(character, "amputation_nt", limbtype, 0)
-		-- if limbtype == LimbType.LeftLeg then
-		-- 	NTCS.HF.SetAffliction(character, "tll_amputation", 0)
-		-- 	NTCS.HF.SetAffliction(character, "sll_amputation", 0)
-		-- end
-		-- if limbtype == LimbType.RightLeg then
-		-- 	NTCS.HF.SetAffliction(character, "trl_amputation", 0)
-		-- 	NTCS.HF.SetAffliction(character, "srl_amputation", 0)
-		-- end
-		-- if limbtype == LimbType.LeftArm then
-		-- 	NTCS.HF.SetAffliction(character, "tla_amputation", 0)
-		-- 	NTCS.HF.SetAffliction(character, "sla_amputation", 0)
-		-- end
-		-- if limbtype == LimbType.RightArm then
-		-- 	NTCS.HF.SetAffliction(character, "tra_amputation", 0)
-		-- 	NTCS.HF.SetAffliction(character, "sra_amputation", 0)
-		-- end
 	end
 end

@@ -8,8 +8,8 @@
 
             <ItemComponent capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
                 <StatusEffect type="always" target="This" disabledeltatime="true" duration="1" stackable="false">
-                    <Sound file="%ModDir%/Sound/screwdriver1.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/screwdriver2.ogg" type="OnUse" range="500" />
+                    <Sound file="%ModDir%/Sound/screwdriver1.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/screwdriver2.ogg" range="500" />
                 </StatusEffect>
 
                 <StatusEffect type="always" target="This" disabledeltatime="true" delay="1" stackable="false">
@@ -25,17 +25,17 @@
             
             <ItemComponent capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
                 <StatusEffect type="always" target="This" disabledeltatime="true" duration="1" stackable="false">
-                    <Sound file="%ModDir%/Sound/cyberblunt1.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt2.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt3.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt4.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt5.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt6.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt7.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt8.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt9.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt10.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberblunt11.ogg" type="OnUse" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt1.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt2.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt3.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt4.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt5.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt6.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt7.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt8.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt9.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt10.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberblunt11.ogg" range="500" />
                 </StatusEffect>
 
                 <StatusEffect type="always" target="This" disabledeltatime="true" delay="1" stackable="false">
@@ -51,9 +51,9 @@
 
             <ItemComponent capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
                 <StatusEffect type="always" target="This" disabledeltatime="true" duration="1" stackable="false">
-                    <Sound file="%ModDir%/Sound/cyberbite1.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberbite2.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberbite3.ogg" type="OnUse" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberbite1.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberbite2.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberbite3.ogg" range="500" />
                 </StatusEffect>
 
                 <StatusEffect type="always" target="This" disabledeltatime="true" delay="1" stackable="false">
@@ -69,9 +69,9 @@
 
             <ItemComponent capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
                 <StatusEffect type="always" target="This" disabledeltatime="true" duration="1" stackable="false">
-                    <Sound file="%ModDir%/Sound/cyberdeath1.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberdeath2.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/cyberdeath3.ogg" type="OnUse" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberdeath1.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberdeath2.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/cyberdeath3.ogg" range="500" />
                 </StatusEffect>
 
                 <StatusEffect type="always" target="This" disabledeltatime="true" delay="1" stackable="false">
@@ -87,11 +87,11 @@
 
             <ItemComponent capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
                 <StatusEffect type="always" target="This" disabledeltatime="true" duration="1" stackable="false">
-                    <Sound file="%ModDir%/Sound/welding1.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/welding2.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/welding3.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/welding4.ogg" type="OnUse" range="500" />
-                    <Sound file="%ModDir%/Sound/welding5.ogg" type="OnUse" range="500" />
+                    <Sound file="%ModDir%/Sound/welding1.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/welding2.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/welding3.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/welding4.ogg" range="500" />
+                    <Sound file="%ModDir%/Sound/welding5.ogg" range="500" />
                 </StatusEffect>
 
                 <StatusEffect type="always" target="This" disabledeltatime="true" delay="1" stackable="false">
@@ -107,11 +107,11 @@
 
             <ItemComponent capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
                 <StatusEffect type="always" target="This" disabledeltatime="true" duration="1" stackable="false">
-                    <Sound file="Content/Items/Electricity/Zap1.ogg" type="OnUse" range="500" />
-                    <Sound file="Content/Items/Electricity/Zap2.ogg" type="OnUse" range="500" />
-                    <Sound file="Content/Items/Electricity/Zap3.ogg" type="OnUse" range="500" />
-                    <Sound file="Content/Items/Electricity/Zap4.ogg" type="OnUse" range="500" />
-                    <Sound file="Content/Items/Electricity/Zap5.ogg" type="OnUse" range="500" />
+                    <Sound file="Content/Items/Electricity/Zap1.ogg" range="500" />
+                    <Sound file="Content/Items/Electricity/Zap2.ogg" range="500" />
+                    <Sound file="Content/Items/Electricity/Zap3.ogg" range="500" />
+                    <Sound file="Content/Items/Electricity/Zap4.ogg" range="500" />
+                    <Sound file="Content/Items/Electricity/Zap5.ogg" range="500" />
                     
                     <Explosion range="50.0" stun="0" force="5.0" smoke="false" flash="true" flames="false" shockwave="false" sparks="true" underwaterbubble="false" />
                     <ParticleEmitter particle="spark" particleburstamount="5" anglemin="0" anglemax="359" velocitymin="100" velocitymax="500" scalemin="0.5" scalemax="1" />

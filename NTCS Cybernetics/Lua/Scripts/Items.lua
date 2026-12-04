@@ -186,73 +186,6 @@ NTCS_Cybernetics.RepairBentMetal = function(item, usingCharacter, targetCharacte
 end
 
 -- ========================================== ITEM INITIALIZATION ==========================================
--- ==================== Tool Usage ====================
--- Crowbar
-local Crowbar = function (d)
-    
-    local item = d.item
-    local usingCharacter = d.user.Human
-    local targetCharacter = d.target.Human
-    local targetLimb = d.targetLimb
-
-    -- Cyberlimb Check
-    local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
-	if not NTCS_Cybernetics.HF.LimbIsCyber(targetCharacter, limbtype) then return end
-
-    -- Condition Check
-	local isWaterproof = NTCS.HF.HasAfflictionLimb(targetCharacter, "ntc_waterproof", limbtype, 99)
-	local isGoodCondition = not NTCS.HF.HasAfflictionLimb(targetCharacter, "ntc_materialloss", limbtype, 20)
-		and not NTCS.HF.HasAfflictionLimb(targetCharacter, "ntc_damagedelectronics", limbtype, 20)
-		and not NTCS.HF.HasAfflictionLimb(targetCharacter, "ntc_bentmetal", limbtype, 20)
-
-	if
-		isGoodCondition
-		and (
-			NTCS.HF.GetSkillRequirementMet(usingCharacter, "mechanical", 50)
-			or NTCS.HF.GetSkillRequirementMet(usingCharacter, "medical", 70)
-		)
-	then
-		NTCS_Cybernetics.UncyberifyLimb(targetCharacter, limbtype)
-		NTCS.HF.GiveItem(targetCharacter, "ntcsfx_cyberdeath")
-		if not NTCS.HF.GetSkillRequirementMet(usingCharacter, "medical", 50) then
-			NTCS.HF.AddAfflictionLimb(targetCharacter, "bleeding", LimbType.Torso, NTCS.HF.RandomRange(10, 40))
-			NTCS.HF.GiveItem(targetCharacter, "ntsfx_slash")
-		else
-			NTCS.HF.AddAfflictionLimb(targetCharacter, "bleeding", LimbType.Torso, NTCS.HF.RandomRange(5, 10))
-		end
-
-		NTCS.HF.AmputateLimb(targetCharacter, limbtype)
-		local limbItem
-		if limbtype == LimbType.LeftLeg or limbtype == LimbType.RightLeg then
-			if isWaterproof then
-				limbItem = "waterproofcyberleg"
-			else
-				limbItem = "cyberleg"
-			end
-		elseif limbtype == LimbType.LeftArm or limbtype == LimbType.RightArm then
-			if isWaterproof then
-				limbItem = "waterproofcyberarm"
-			else
-				limbItem = "cyberarm"
-			end
-		end
-		if limbItem ~= nil then
-			NTCS.HF.GiveItem(usingCharacter, limbItem)
-			NTCS.HF.GiveSkillScaled(usingCharacter, "mechanical", 200)
-		end
-	elseif NTCS.HF.GetSkillRequirementMet(usingCharacter, "weapons", 50) then
-		NTCS.HF.AddAfflictionLimb(targetCharacter, "ntc_materialloss", limbtype, 20)
-	else
-		NTCS.HF.AddAfflictionLimb(targetCharacter, "ntc_materialloss", limbtype, 10)
-	end
-
-	forceSyncAfflictions(targetCharacter)
-
-	NTCS.HF.GiveItem(targetCharacter, "ntcsfx_cyberblunt")
-end
-
-itemLoader:Register("crowbar", Crowbar)
-
 -- Screwdriver
 local Screwdriver = function (d)
     
@@ -284,7 +217,7 @@ local Screwdriver = function (d)
 			if NTCS.HF.GetSurgerySkillRequirementMet(usingCharacter, 50) then
 				NTCS.HF.GiveSurgerySkill(usingCharacter, 0.25)
 			else
-				NTCS.HF.AddAfflictionLimb(targetCharacter, "internalbleeding", limbtype, HF.RandomRange(0, 10))
+				NTCS.HF.AddAfflictionLimb(targetCharacter, "internalbleeding", limbtype, NTCS.HF.RandomRange(0, 10))
 				NTCS.HF.GiveItem(targetCharacter, "ntsfx_slash")
 			end
 			return -- one organ at a time
@@ -330,7 +263,6 @@ end
 
 itemLoader:Override("fpgacircuit", function (d)
 	itemLoader:CallPrevious("fpgacircuit", d)
-    print("running fpgacircuit")
 	FPGACircuit(d)
 end)
 
@@ -428,170 +360,6 @@ itemLoader:Register("weldingstinger", WeldingTool)
 
 -- Halligan Tool
 itemLoader:Register("halligantool", Crowbar)
-
--- ==================== CyberLimbs ====================
--- CyberArm
-local CyberArm = function (d)
-    
-    local item = d.item
-    local usingCharacter = d.user.Human
-    local targetCharacter = d.target.Human
-    local targetLimb = d.targetLimb
-
-    local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
-
-    -- Can't make a limb cybernetic if it already is!
-	if NTCS_Cybernetics.HF.LimbIsCyber(targetCharacter, limbtype) then return end
-	
-    print(not (NTCS.HF.LimbIsAmputated(targetCharacter, limbtype) or NTCS.HF.HasAfflictionLimb(targetCharacter, "sawedbones", limbtype, 99))
-		or NTCS.HF.HasAfflictionLimb(targetCharacter, "bleeding", limbtype, 0))
-
-    -- Surgery check
-    if
-		not (NTCS.HF.LimbIsAmputated(targetCharacter, limbtype) or NTCS.HF.HasAfflictionLimb(targetCharacter, "sawedbones", limbtype, 99))
-		or NTCS.HF.HasAfflictionLimb(targetCharacter, "bleeding", limbtype, 0)
-	then
-		return
-	end
-
-    -- Only attaches to arms
-	if limbtype ~= LimbType.LeftArm and limbtype ~= LimbType.RightArm then return end
-
-    -- Skill check
-	if NTCS.HF.GetSkillRequirementMet(usingCharacter, "mechanical", 70) then
-		if not NTCS.HF.LimbIsAmputated(targetCharacter, limbtype) then
-			NTCS.HF.AmputateLimbAndGenerateItem(usingCharacter, limbtype, targetCharacter)
-		end
-		NTCS_Cybernetics.CyberifyLimb(targetCharacter, limbtype, false)
-		NTCS.HF.RemoveItem(item)
-		NTCS.HF.GiveItem(targetCharacter, "ntsfx_drill")
-	else
-		NTCS.HF.AddAfflictionLimb(targetCharacter, "bleeding", limbtype, NTCS.HF.RandomRange(15, 50))
-		NTCS.HF.GiveItem(targetCharacter, "ntsfx_slash")
-	end
-end
-
-itemLoader:Register("cyberarm", CyberArm)
-
--- Waterproof CyberArm
-local CyberArmWaterproof = function (d)
-    
-    local item = d.item
-    local usingCharacter = d.user.Human
-    local targetCharacter = d.target.Human
-    local targetLimb = d.targetLimb
-
-        local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
-
-    -- Can't make a limb cybernetic if it already is!
-	if NTCS_Cybernetics.HF.LimbIsCyber(targetCharacter, limbtype) then return end
-	
-    -- Surgery check
-    if
-		not (NTCS.HF.LimbIsAmputated(targetCharacter, limbtype) or NTCS.HF.HasAfflictionLimb(targetCharacter, "sawedbones", limbtype, 99))
-		or NTCS.HF.HasAfflictionLimb(targetCharacter, "bleeding", limbtype, 0)
-	then
-		return
-	end
-
-    -- Only attaches to arms
-	if limbtype ~= LimbType.LeftArm and limbtype ~= LimbType.RightArm then return end
-
-    -- Skill check
-	if NTCS.HF.GetSkillRequirementMet(usingCharacter, "mechanical", 70) then
-		if not NTCS.HF.LimbIsAmputated(targetCharacter, limbtype) then
-			NTCS.HF.AmputateLimbAndGenerateItem(usingCharacter, limbtype, targetCharacter)
-		end
-		NTCS_Cybernetics.CyberifyLimb(targetCharacter, limbtype, true)
-		NTCS.HF.RemoveItem(item)
-		NTCS.HF.GiveItem(targetCharacter, "ntsfx_drill")
-	else
-		NTCS.HF.AddAfflictionLimb(targetCharacter, "bleeding", limbtype, NTCS.HF.RandomRange(15, 50))
-		NTCS.HF.GiveItem(targetCharacter, "ntsfx_slash")
-	end
-end
-
-itemLoader:Register("waterproofcyberarm", CyberArmWaterproof)
-
--- CyberLeg
-local CyberLeg = function (d)
-    
-    local item = d.item
-    local usingCharacter = d.user.Human
-    local targetCharacter = d.target.Human
-    local targetLimb = d.targetLimb
-
-    local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
-
-    -- Can't make a limb cybernetic if it already is!
-	if NTCS_Cybernetics.HF.LimbIsCyber(targetCharacter, limbtype) then return end
-	
-    -- Surgery check
-    if
-		not (NTCS.HF.LimbIsAmputated(targetCharacter, limbtype) or NTCS.HF.HasAfflictionLimb(targetCharacter, "sawedbones", limbtype, 99))
-		or NTCS.HF.HasAfflictionLimb(targetCharacter, "bleeding", limbtype, 0)
-	then
-		return
-	end
-
-    -- Only attaches to legs
-	if limbtype ~= LimbType.LeftLeg and limbtype ~= LimbType.RightLeg then return end
-
-    -- Skill check
-	if NTCS.HF.GetSkillRequirementMet(usingCharacter, "mechanical", 70) then
-		if not NTCS.HF.LimbIsAmputated(targetCharacter, limbtype) then
-			NTCS.HF.AmputateLimbAndGenerateItem(usingCharacter, limbtype, targetCharacter)
-		end
-		NTCS_Cybernetics.CyberifyLimb(targetCharacter, limbtype, false)
-		NTCS.HF.RemoveItem(item)
-		NTCS.HF.GiveItem(targetCharacter, "ntsfx_drill")
-	else
-		NTCS.HF.AddAfflictionLimb(targetCharacter, "bleeding", limbtype, NTCS.HF.RandomRange(15, 50))
-		NTCS.HF.GiveItem(targetCharacter, "ntsfx_slash")
-	end
-end
-
-itemLoader:Register("cyberleg", CyberLeg)
-
--- Waterproof CyberLeg
-local CyberLegWaterproof = function (d)
-    
-    local item = d.item
-    local usingCharacter = d.user.Human
-    local targetCharacter = d.target.Human
-    local targetLimb = d.targetLimb
-
-    local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
-
-    -- Can't make a limb cybernetic if it already is!
-	if NTCS_Cybernetics.HF.LimbIsCyber(targetCharacter, limbtype) then return end
-	
-    -- Surgery check
-    if
-		not (NTCS.HF.LimbIsAmputated(targetCharacter, limbtype) or NTCS.HF.HasAfflictionLimb(targetCharacter, "sawedbones", limbtype, 99))
-		or NTCS.HF.HasAfflictionLimb(targetCharacter, "bleeding", limbtype, 0)
-	then
-		return
-	end
-
-    -- Only attaches to legs
-	if limbtype ~= LimbType.LeftLeg and limbtype ~= LimbType.RightLeg then return end
-
-    -- Skill check
-	if NTCS.HF.GetSkillRequirementMet(usingCharacter, "mechanical", 70) then
-		if not NTCS.HF.LimbIsAmputated(targetCharacter, limbtype) then
-			NTCS.HF.AmputateLimbAndGenerateItem(usingCharacter, limbtype, targetCharacter)
-		end
-		NTCS_Cybernetics.CyberifyLimb(targetCharacter, limbtype, true)
-		NTCS.HF.RemoveItem(item)
-		NTCS.HF.GiveItem(targetCharacter, "ntsfx_drill")
-	else
-		NTCS.HF.AddAfflictionLimb(targetCharacter, "bleeding", limbtype, NTCS.HF.RandomRange(15, 50))
-		NTCS.HF.GiveItem(targetCharacter, "ntsfx_slash")
-	end
-end
-
-itemLoader:Register("waterproofcyberleg", CyberLegWaterproof)
 
 -- ==================== CyberOrgans ====================
 -- Helper functions for implantOrgan
@@ -1030,9 +798,48 @@ NTCS.NTC.AddHematologyAffliction("immunosuppressantinhaler")
 
 -- ==================== Surgery ====================
 
--- TO DO
--- RE-ADD POST-MORTEM SURGERY
--- TO DO
+itemLoader:Override("advscalpel", function (d)
+    local targetCharacter = d.target.Human
+
+    if not targetCharacter.IsDead then
+        itemLoader:CallPrevious("advscalpel", d)
+        return
+    end
+
+    local usingCharacter = d.user.Human
+    local limbtype = d.targetLimb.type
+
+    NTCS.HF.AddAfflictionLimb(targetCharacter, "surgeryincision", limbtype, 100, usingCharacter)
+    NTCS.HF.GiveItem(targetCharacter, "ntsfx_slash")
+    forceSyncAfflictions(targetCharacter)
+end)
+
+itemLoader:Override("advhemostat", function (d)
+    itemLoader:CallPrevious("advhemostat", d)
+
+    local targetCharacter = d.target.Human
+    if targetCharacter.IsDead then forceSyncAfflictions(targetCharacter) end
+end)
+
+itemLoader:Override("advretractors", function (d)
+    local targetCharacter = d.target.Human
+
+    if not targetCharacter.IsDead then
+        itemLoader:CallPrevious("advretractors", d)
+        return
+    end
+
+    local usingCharacter = d.user.Human
+    local limbtype = d.targetLimb.type
+
+    local incised = NTCS.HF.HasAfflictionLimb(targetCharacter, "surgeryincision", limbtype, 99)
+        or NTCS.HF.HasAfflictionLimb(targetCharacter, "clampedbleeders", limbtype, 99)
+
+    if incised and not NTCS.HF.HasAfflictionLimb(targetCharacter, "retractedskin", limbtype, 1) then
+        NTCS.HF.AddAfflictionLimb(targetCharacter, "retractedskin", limbtype, 100, usingCharacter)
+        forceSyncAfflictions(targetCharacter)
+    end
+end)
 
 local function RemoveCyberOrgan(d, organConfig, baseId)
     local item = d.item

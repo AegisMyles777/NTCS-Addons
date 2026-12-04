@@ -24,6 +24,9 @@ function NTCS_Cybernetics.UpdateHuman(character, deltatime)
 	end
 
 	local function UpdateLimb(character, limbtype)
+        -- Nuke cyberaffs if they shouldn't be here
+        if NTCS_Cybernetics.HF.RemoveCyberOnlyAfflictions(character, limbtype) then return end
+
 		if not NTCS_Cybernetics.HF.LimbIsCyber(character, limbtype) then return end
 
 		NTCS_Cybernetics.ConvertDamageTypes(character, limbtype)
@@ -85,14 +88,14 @@ function NTCS_Cybernetics.UpdateHuman(character, deltatime)
 		end
 
 		-- losing the limb
-		if materialloss >= 99 then
-			NTCS_Cybernetics.UncyberifyLimb(character, limbtype)
-			NTCS.HF.TraumamputateLimb(character, limbtype)
-			NTCS.HF.GiveItem(character, "ntcsfx_cyberdeath")
-			NTCS.HF.AddAfflictionLimb(character, "internaldamage", limbtype, NTCS.HF.RandomRange(30, 60))
-			NTCS.HF.AddAfflictionLimb(character, "foreignbody", limbtype, NTCS.HF.RandomRange(10, 25))
-			return
-		end
+        if materialloss >= 99 then
+            NTCS_Cybernetics.HF.RemoveProsthetic(character, limbtype)
+            NTCS_Cybernetics.UncyberifyLimb(character, limbtype)
+            NTCS.HF.GiveItem(character, "ntcsfx_cyberdeath")
+            NTCS.HF.AddAfflictionLimb(character, "internaldamage", limbtype, NTCS.HF.RandomRange(30, 60))
+            NTCS.HF.AddAfflictionLimb(character, "foreignbody", limbtype, NTCS.HF.RandomRange(10, 25))
+            return
+        end
 
 		-- limb malfunction due to damaged electronics
 		local malfunction = (damagedelectronics > 20 and NTCS.HF.Chance((damagedelectronics / 120) ^ 4))

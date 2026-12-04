@@ -2,7 +2,7 @@
 <Override>
     <Items>
         <!-- Cybernetic Arm (Normal) -->
-        <!-- <Item name="" description="" identifier="cyberarm" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,surgery" useinhealthinterface="True" scale="0.4">
+        <Item name="" description="" identifier="cyberarm" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,surgery" useinhealthinterface="True" scale="0.4">
             <Price baseprice="1500" soldbydefault="false">
                 <Price storeidentifier="merchantresearch" sold="true" minavailable="1" />
             </Price>
@@ -38,11 +38,35 @@
                 </Attack>
             </MeleeWeapon>
 
-            <SkillRequirementHint identifier="mechanical" level="70" />
-        </Item> -->
+            <Wearable limbtype="RightForearm" prostheticsLimbTypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect">
+                <sprite name="NT CyberLimb RightForearm" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="RightForearm" sourcerect="290,598,29,64" origin="0.5,0.5" depth="0.122" scale="1.0" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" hideotherwearables="false" />
+                <sprite name="NT CyberLimb RightHand" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="RightHand" sourcerect="287,663,32,40" origin="0.48,0.55" depth="0.0123" scale="0.5" hidelimb="true" hideotherwearables="false" />
+                <Sound file="%ModDir%/Sound/welding1.ogg" range="500" type="OnEquippedAsProsthetic" />
+                <StatValue stattype="SwimmingSpeed" value="0.25" />
+                <StatValue stattype="MeleeAttackMultiplier" value="0.5" />
+
+                <StatusEffect type="OnWearing" target="Character" targetlimbs="RightArm" interval="1" stackable="false" disabledeltatime="true">
+                    <Affliction identifier="ntc_cyberlimb" strength="999" />
+                    <Affliction identifier="ntc_cyberarm" strength="999" />
+                </StatusEffect>
+            </Wearable>
+
+            <Wearable limbtype="LeftForearm" prostheticsLimbTypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect">
+                <sprite name="NT CyberLimb LeftForearm" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="LeftForearm" sourcerect="354,598,29,64" origin="0.49747068,0.50006324" depth="0.2" scale="1.0" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" hideotherwearables="false" />
+                <sprite name="NT CyberLimb RightForearm" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="LeftHand" sourcerect="351,664,32,40" origin="0.48,0.55" depth="0.3" scale="0.5" hidelimb="true" hideotherwearables="false" />
+                <Sound file="%ModDir%/Sound/welding1.ogg" range="500" type="OnEquippedAsProsthetic" />
+                <StatValue stattype="SwimmingSpeed" value="0.25" />
+                <StatValue stattype="MeleeAttackMultiplier" value="0.5" />
+
+                <StatusEffect type="OnWearing" target="Character" targetlimbs="LeftArm" interval="1" stackable="false" disabledeltatime="true">
+                    <Affliction identifier="ntc_cyberlimb" strength="999" />
+                    <Affliction identifier="ntc_cyberarm" strength="999" />
+                </StatusEffect>
+            </Wearable>
+        </Item>
 
         <!-- Cybernetic Arm (Waterproof) -->
-        <!-- <Item name="" description="" identifier="waterproofcyberarm" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,surgery" useinhealthinterface="True" scale="0.4">
+        <Item name="" description="" identifier="waterproofcyberarm" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,surgery" useinhealthinterface="True" scale="0.4">
             <Price baseprice="2500" soldbydefault="false" minleveldifficulty="15">
                 <Price storeidentifier="merchantresearch" sold="true" minavailable="1" />
             </Price>
@@ -80,11 +104,37 @@
                 </Attack>
             </MeleeWeapon>
 
-            <SkillRequirementHint identifier="mechanical" level="70" />
-        </Item> -->
+            <Wearable limbtype="RightForearm" prostheticsLimbTypes="RightForearm,RightHand" slots="Any,RightHandProsthetic" msg="ItemMsgPickUpSelect">
+              <sprite name="NT CyberLimb RightForearm" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="RightForearm" sourcerect="290,598,29,64" origin="0.5,0.5" depth="0.122" scale="1.0" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" hideotherwearables="false" />
+              <sprite name="NT CyberLimb RightHand" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="RightHand" sourcerect="287,663,32,40" origin="0.48,0.55" depth="0.0123" scale="0.5" hidelimb="true" hideotherwearables="false" />
+              <Sound file="%ModDir%/Sound/welding1.ogg" range="500" type="OnEquippedAsProsthetic" />
+              <StatValue stattype="SwimmingSpeed" value="0.25" />
+              <StatValue stattype="MeleeAttackMultiplier" value="0.5" />
+
+              <StatusEffect type="OnWearing" target="Character" targetlimbs="RightArm" interval="1" stackable="false" disabledeltatime="true">
+                  <Affliction identifier="ntc_cyberlimb" strength="999" />
+                  <Affliction identifier="ntc_cyberarm" strength="999" />
+                  <Affliction identifier="ntc_waterproof" strength="999" />
+              </StatusEffect>
+            </Wearable>
+
+            <Wearable limbtype="LeftForearm" prostheticsLimbTypes="LeftForearm,LeftHand" slots="Any,LeftHandProsthetic" msg="ItemMsgPickUpSelect">
+              <sprite name="NT CyberLimb LeftForearm" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="LeftForearm" sourcerect="354,598,29,64" origin="0.49747068,0.50006324" depth="0.2" scale="1.0" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" hideotherwearables="false" />
+              <sprite name="NT CyberLimb RightForearm" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="LeftHand" sourcerect="351,664,32,40" origin="0.48,0.55" depth="0.3" scale="0.5" hidelimb="true" hideotherwearables="false" />
+              <Sound file="%ModDir%/Sound/welding1.ogg" range="500" type="OnEquippedAsProsthetic" />
+              <StatValue stattype="SwimmingSpeed" value="0.25" />
+              <StatValue stattype="MeleeAttackMultiplier" value="0.5" />
+
+              <StatusEffect type="OnWearing" target="Character" targetlimbs="LeftArm" interval="1" stackable="false" disabledeltatime="true">
+                  <Affliction identifier="ntc_cyberlimb" strength="999" />
+                  <Affliction identifier="ntc_cyberarm" strength="999" />
+                  <Affliction identifier="ntc_waterproof" strength="999" />
+              </StatusEffect>
+            </Wearable>
+        </Item>
 
         <!-- Cybernetic Leg (Normal) -->
-        <!-- <Item name="" description="" identifier="cyberleg" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,surgery" useinhealthinterface="True" scale="0.4">
+        <Item name="" description="" identifier="cyberleg" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,surgery" useinhealthinterface="True" scale="0.4">
             <Price baseprice="1500" soldbydefault="false">
                 <Price storeidentifier="merchantresearch" sold="true" minavailable="1" />
             </Price>
@@ -120,11 +170,33 @@
                 </Attack>
             </MeleeWeapon>
 
-            <SkillRequirementHint identifier="mechanical" level="70" />
-        </Item> -->
+            <Wearable limbtype="RightLeg" prostheticsLimbTypes="RightLeg,RightFoot" slots="Any,RightLegProsthetic" msg="ItemMsgPickUpSelect">
+                <sprite name="NT CyberLimb RightLeg" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="RightLeg" sourcerect="23,638,34,112" origin="0.5,0.5" depth="0.122" scale="1.0" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" hideotherwearables="false" />
+                <sprite name="NT CyberLimb RightFoot" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="RightFoot" sourcerect="277,720,54,35" origin="0.48,0.55" depth="0.0123" scale="0.5" hidelimb="true" hideotherwearables="false" />
+                <Sound file="%ModDir%/Sound/welding1.ogg" range="500" type="OnEquippedAsProsthetic" />
+                <Statvalue stattype="WalkingSpeed" value="0.25" />
+
+                <StatusEffect type="OnWearing" target="Character" targetlimbs="RightLeg" interval="1" stackable="false" disabledeltatime="true">
+                <Affliction identifier="ntc_cyberlimb" strength="999" />
+                <Affliction identifier="ntc_cyberleg" strength="999" />
+                </StatusEffect>
+            </Wearable>
+
+            <Wearable limbtype="LeftLeg" prostheticsLimbTypes="LeftLeg,LeftFoot" slots="Any,LeftLegProsthetic" msg="ItemMsgPickUpSelect">
+                <sprite name="NT CyberLimb LeftLeg" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="LeftLeg" sourcerect="104,638,34,112" origin="0.5,0.5" depth="0.2" scale="1.0" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" hideotherwearables="false" />
+                <sprite name="NT CyberLimb LeftFoot" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="LeftFoot" sourcerect="341,720,54,35" origin="0.48,0.55" depth="0.3" scale="0.5" hidelimb="true" hideotherwearables="false" />
+                <Sound file="%ModDir%/Sound/welding1.ogg" range="500" type="OnEquippedAsProsthetic" />
+                <Statvalue stattype="WalkingSpeed" value="0.25" />
+
+                <StatusEffect type="OnWearing" target="Character" targetlimbs="LeftLeg" interval="1" stackable="false" disabledeltatime="true">
+                <Affliction identifier="ntc_cyberlimb" strength="999" />
+                <Affliction identifier="ntc_cyberleg" strength="999" />
+                </StatusEffect>
+            </Wearable>
+        </Item>
 
         <!-- Cybernetic Leg (Waterproof) -->
-        <!-- <Item name="" description="" identifier="waterproofcyberleg" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,surgery" useinhealthinterface="True" scale="0.4">
+        <Item name="" description="" identifier="waterproofcyberleg" category="Equipment" cargocontaineridentifier="mediccrate" Tags="smallitem,medical,surgery" useinhealthinterface="True" scale="0.4">
             <Price baseprice="2500" soldbydefault="false" minleveldifficulty="15">
                 <Price storeidentifier="merchantresearch" sold="true" minavailable="1" />
             </Price>
@@ -154,16 +226,32 @@
             <InventoryIcon texture="%ModDir%/Images//InventoryItemIconAtlas.png" sourcerect="128,0,128,128" origin="0.5,0.5" />
             <Body width="30" height="115" density="50" />
             
-            <MeleeWeapon slots="RightHand+LeftHand,Any" controlpose="true" aimpos="45,10" handle1="-10,0" handle2="0,5" holdangle="330" reload="1" range="100" combatpriority="20" msg="ItemMsgPickUpSelect">
-                <Attack structuredamage="10" itemdamage="5" targetimpulse="10">
-                    <Affliction identifier="blunttrauma" strength="10" />
-                    <Affliction identifier="stun" strength="0.5" />
-                    <Sound file="Content/Items/Weapons/Smack2.ogg" range="800" />
-                </Attack>
-            </MeleeWeapon>
+            <Wearable limbtype="RightLeg" prostheticsLimbTypes="RightLeg,RightFoot" slots="Any,RightLegProsthetic" msg="ItemMsgPickUpSelect">
+              <sprite name="NT CyberLimb RightLeg" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="RightLeg" sourcerect="23,638,34,112" origin="0.5,0.5" depth="0.122" scale="1.0" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" hideotherwearables="false" />
+              <sprite name="NT CyberLimb RightFoot" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="RightFoot" sourcerect="277,720,54,35" origin="0.48,0.55" depth="0.0123" scale="0.5" hidelimb="true" hideotherwearables="false" />
+              <Sound file="%ModDir%/Sound/welding1.ogg" range="500" type="OnEquippedAsProsthetic" />
+              <Statvalue stattype="WalkingSpeed" value="0.25" />
 
-            <SkillRequirementHint identifier="mechanical" level="70" />
-        </Item> -->
+              <StatusEffect type="OnWearing" target="Character" targetlimbs="RightLeg" interval="1" stackable="false" disabledeltatime="true">
+                <Affliction identifier="ntc_cyberlimb" strength="999" />
+                <Affliction identifier="ntc_cyberleg" strength="999" />
+                <Affliction identifier="ntc_waterproof" strength="999" />
+              </StatusEffect>
+            </Wearable>
+
+            <Wearable limbtype="LeftLeg" prostheticsLimbTypes="LeftLeg,LeftFoot" slots="Any,LeftLegProsthetic" msg="ItemMsgPickUpSelect">
+              <sprite name="NT CyberLimb LeftLeg" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="LeftLeg" sourcerect="104,638,34,112" origin="0.5,0.5" depth="0.2" scale="1.0" hidelimb="true" inheritlimbdepth="true" inheritscale="true" ignorelimbscale="true" hideotherwearables="false" />
+              <sprite name="NT CyberLimb LeftFoot" texture="%ModDir:3744761298%/Images/Human/Human_female.png" limb="LeftFoot" sourcerect="341,720,54,35" origin="0.48,0.55" depth="0.3" scale="0.5" hidelimb="true" hideotherwearables="false" />
+              <Sound file="%ModDir%/Sound/welding1.ogg" range="500" type="OnEquippedAsProsthetic" />
+              <Statvalue stattype="WalkingSpeed" value="0.25" />
+              
+              <StatusEffect type="OnWearing" target="Character" targetlimbs="LeftLeg" interval="1" stackable="false" disabledeltatime="true">
+                <Affliction identifier="ntc_cyberlimb" strength="999" />
+                <Affliction identifier="ntc_cyberleg" strength="999" />
+                <Affliction identifier="ntc_waterproof" strength="999" />
+              </StatusEffect>
+            </Wearable>
+        </Item>
 
         <!-- Augmented Liver (T1) -->
         <Item name=""  description="" identifier="augmentedliver" category="Medical" scale="0.4" useinhealthinterface="True" impactsoundtag="impact_soft" cargocontaineridentifier="organcrate" impacttolerance="5.5" Tags="smallitem,organ" spritecolor="160,255,255,255" inventoryiconcolor="160,255,255,255">

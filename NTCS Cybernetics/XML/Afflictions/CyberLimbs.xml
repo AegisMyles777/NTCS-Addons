@@ -22,34 +22,8 @@
       
       <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="5,0" sheetelementsize="128,128" origin="0,0" />
       
-      <Effect minstrength="0" maxstrength="100" strengthchange="-999">
+      <Effect minstrength="0" maxstrength="100" strengthchange="0">
         <StatValue stattype="RangedSpreadReduction" value="0.3" />
-      </Effect>
-    </Affliction>
-
-    <!-- Arm Speed: Invisible. Applies bonuses from having one or both CyberArms. -->
-    <Affliction 
-      name="Arm Speed" 
-      description="" 
-      identifier="ntc_armspeed" 
-
-      healableinmedicalclinic="false" 
-      targets="human" 
-      type="resistance" 
-      isbuff="true" 
-      limbspecific="true" 
-
-      showinhealthscannerthreshold="999" 
-      showiconthreshold="999" 
-      maxstrength="200" 
-      
-      iconcolors="76,102,145,255;76,102,145,255">
-
-      <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0" />
-      
-      <Effect minstrength="0" maxstrength="200"  strengthchange="-999" >
-        <StatValue stattype="SwimmingSpeed" minvalue="0" maxvalue="0.5" />
-        <StatValue stattype="MeleeAttackMultiplier" minvalue="0" maxvalue="1" />
       </Effect>
     </Affliction>
 
@@ -74,32 +48,7 @@
       
       <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="6,0" sheetelementsize="128,128" origin="0,0" />
 
-      <Effect minstrength="0" maxstrength="100"  strengthchange="-999" />
-    </Affliction>
-
-    <!-- Leg Speed: Invisible. Applies bonuses from having one or both CyberLegs. -->
-    <Affliction 
-      name="Leg Speed"
-      description=""
-      identifier="ntc_legspeed"
-
-      healableinmedicalclinic="false"
-      limbspecific="true" 
-      targets="human" 
-      type="resistance" 
-      isbuff="true" 
-      
-      showinhealthscannerthreshold="999"
-      showiconthreshold="999" 
-      maxstrength="200" 
-
-      iconcolors="76,102,145,255;76,102,145,255">
-      
-      <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="7,0" sheetelementsize="128,128" origin="0,0" />
-      
-      <Effect minstrength="0" maxstrength="200" strengthchange="-999">
-        <Statvalue stattype="WalkingSpeed" minvalue="0" maxvalue="0.5" />
-      </Effect>
+      <Effect minstrength="0" maxstrength="100"  strengthchange="0" />
     </Affliction>
 
     <!-- Artificial Limb: Invisible. Affliction that converts all regular damage taken into Cybernetic Specific afflictions. -->
@@ -119,7 +68,7 @@
 
       iconcolors="76,102,145,255;76,102,145,255">
 
-      <Effect minstrength="0" maxstrength="100"  strengthchange="-999" />
+      <Effect minstrength="0" maxstrength="100"  strengthchange="0" />
 
       <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="0,0" sheetelementsize="128,128" origin="0,0" />
     </Affliction>
@@ -143,7 +92,7 @@
 
       iconcolors="76,102,145,255;76,102,145,255">
 
-      <Effect minstrength="0" maxstrength="100"  strengthchange="-999" />
+      <Effect minstrength="0" maxstrength="100"  strengthchange="0" />
       
       <icon texture="%ModDir%/Images/AfflictionIcons.png" sheetindex="2,4" sheetelementsize="128,128" origin="0,0" />
     </Affliction>
