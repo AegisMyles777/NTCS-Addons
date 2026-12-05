@@ -34,6 +34,12 @@ Timer.Wait(function()
 
         if containedItem ~= nil then
             local function postSpawnFunc(args)
+
+                -- TODO: Figure out why this is needed, honestly not a clue from me
+                if not args or not args.item or not args.item.Condition or not args.condition then
+                    return
+                end
+
                 args.item.Condition = args.condition
             end
 
