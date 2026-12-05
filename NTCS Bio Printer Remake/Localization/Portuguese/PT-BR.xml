@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- By PomboEspadachim -->
+<infotexts language="Brazilian Portuguese" nowhitespace="false" translatedname="Português (Brasil)">
+<Override>
+
+<!-- /// Gear /// -->
+<entityname.heatpads>Adesivo de gel quente</entityname.heatpads>
+<entitydescription.heatpads>Um adesivo fácil de armazenar usado para aquecer tecidos frios.</entitydescription.heatpads>
+
+<entityname.handheld_thermometer>Termômetro Digital</entityname.handheld_thermometer>
+<entitydescription.handheld_thermometer>Um aparelho portátil para medir a temperatura corporal do paciente. Precisa de pilhas para funcionar.</entitydescription.handheld_thermometer>
+
+<entityname.alteplase>Alteplase</entityname.alteplase>
+<entitydescription.alteplase>Um agente trombolítico usado para dissolver coágulos sanguíneos no organismo. Essencial para tratar embolia pulmonar.</entitydescription.alteplase>
+
+<entityname.furosemide>Furosemida</entityname.furosemide>
+<entitydescription.furosemide>Diurético usado para tratar edema pulmonar e baixar a pressão arterial.</entitydescription.furosemide>
+
+<entityname.aafn>A.A.F.N.</entityname.aafn>
+<entitydescription.aafn>Uma solução altamente experimental à base de nanorrobôs para descongelar vasos sanguíneos. Altamente explosiva se misturada com álcool.</entitydescription.aafn>
+
+<entityname.towel>Toalha</entityname.towel>
+<entitydescription.towel>Uma toalha usada para secar um paciente.</entitydescription.towel>
+
+<entityname.warm_rag>Pano Morno</entityname.warm_rag>
+<entitydescription.warm_rag>Um pano úmido e quentinho, bom para aquecer tecidos frios. Precisa ser guardado em um recipiente térmico para não esfriar.</entitydescription.warm_rag>
+
+<entityname.warm_iv_bag>Bolsa de Soro Morna</entityname.warm_iv_bag>
+<entitydescription.warm_iv_bag>Uma bolsa de fluido intravenoso aquecida, perfeita para elevar a temperatura interna do paciente. Deve ser armazenada em um recipiente térmico.</entitydescription.warm_iv_bag>
+
+<entityname.heatcontainer>Recipiente Térmico</entityname.heatcontainer>
+<entitydescription.heatcontainer>Um recipiente com aquecimento usado para manter os itens médicos bem quentinhos.</entitydescription.heatcontainer>
+
+<entityname.heatcrate>Caixa Térmica</entityname.heatcrate>
+<entitydescription.heatcrate>Uma caixa com aquecimento usada para manter suprimentos bem quentinhos.</entitydescription.heatcrate>
+
+<entityname.esh>A.E.T.</entityname.esh>
+<entitydescription.esh>Aquecedor Externo de Traje, usado quando não há opção de aquecimento interno. Feito com o cinto de ferramentas reaproveitado de um pobre mecânico. Requer uma bateria.</entitydescription.esh>
+
+<!-- /// Afflictions /// -->
+<afflictionname.frostnip>Congelamento Leve</afflictionname.frostnip>
+<afflictiondescription.frostnip>A pele está ligeiramente avermelhada e fria.</afflictiondescription.frostnip>
+
+<afflictionname.d1_frostbite>Congelamento de 1º Grau</afflictionname.d1_frostbite>
+<afflictiondescription.d1_frostbite>A pele apresenta coloração branca, aspecto ceroso e perda de sensibilidade.</afflictiondescription.d1_frostbite>
+
+<afflictionname.d2_frostbite>Congelamento de 2º Grau</afflictionname.d2_frostbite>
+<afflictiondescription.d2_frostbite>A pele apresenta coloração branca, aspecto ceroso e perda de sensibilidade. Bolhas dolorosas surgem na pele.</afflictiondescription.d2_frostbite>
+
+<afflictionname.d3_frostbite>Congelamento de 3º Grau</afflictionname.d3_frostbite>
+<afflictiondescription.d3_frostbite>A pele adquiriu uma coloração roxa e pútrida. É necessária a amputação para preservar o tecido restante.</afflictiondescription.d3_frostbite>
+
+<afflictionname.chilblains>Frieiras</afflictionname.chilblains>
+<afflictiondescription.chilblains>Formaram-se bolhas devido ao frio extremo, suscetíveis a infecções. Faça um curativo e mantenha longe da água.</afflictiondescription.chilblains>
+
+<afflictionname.hypothermia>Hipotermia</afflictionname.hypothermia>
+<afflictiondescription.hypothermia>A temperatura do corpo caiu para níveis perigosos.</afflictiondescription.hypothermia>
+
+<afflictionname.hyperthermia>Hipertermia</afflictionname.hyperthermia>
+<afflictiondescription.hyperthermia>O corpo está perigosamente superaquecido.</afflictiondescription.hyperthermia>
+
+<afflictionname.aafn_overdose>Overdose de A.A.F.N.</afflictionname.aafn_overdose>
+<afflictiondescription.aafn_overdose>O corpo está se decompondo rapidamente devido ao excesso de nanorrobôs devorando tudo.</afflictiondescription.aafn_overdose>
+
+<afflictionname.reperfusion_injury>Lesão de Reperfusão</afflictionname.reperfusion_injury>
+<afflictiondescription.reperfusion_injury>O tecido sofreu danos por ter sido reaquecido rápido demais.</afflictiondescription.reperfusion_injury>
+
+<afflictionname.cell_death>Necrose Celular</afflictionname.cell_death>
+<afflictiondescription.cell_death>As células morreram por não terem sido descongeladas corretamente.</afflictiondescription.cell_death>
+
+<afflictionname.pulmonary_edema>Edema Pulmonar</afflictionname.pulmonary_edema>
+<afflictiondescription.pulmonary_edema>Há acúmulo de líquido nos pulmões, dificultando a respiração.</afflictiondescription.pulmonary_edema>
+
+<afflictionname.pulmonary_embolism>Embolia Pulmonar</afflictionname.pulmonary_embolism>
+<afflictiondescription.pulmonary_embolism>Coágulos vindos dos membros bloquearam o fluxo sanguíneo nos pulmões.</afflictiondescription.pulmonary_embolism>
+
+<afflictionname.frozen_vessels>Vasos Sanguíneos Congelados</afflictionname.frozen_vessels>
+<afflictiondescription.frozen_vessels>O sangue nos vasos cristalizou, uma condição fatal se não for tratada adequadamente.</afflictiondescription.frozen_vessels>
+
+<afflictionname.bloodclot>Trombose</afflictionname.bloodclot>
+<afflictiondescription.bloodclot>O sangue coagulou e formou um trombo obstruindo a passagem.</afflictiondescription.bloodclot>
+
+<afflictionname.elevated_core_temperature>Temperatura Corporal Elevada</afflictionname.elevated_core_temperature>
+<afflictiondescription.elevated_core_temperature>A temperatura interna do corpo subiu.</afflictiondescription.elevated_core_temperature>
+
+<afflictionname.thrombolytics>Trombolíticos</afflictionname.thrombolytics>
+<afflictiondescription.thrombolytics>Trombolíticos foram administrados. Ajudam a dissolver coágulos sanguíneos.</afflictiondescription.thrombolytics>
+
+<afflictionname.diuretics>Diuréticos</afflictionname.diuretics>
+<afflictiondescription.diuretics>Diuréticos foram administrados. Ajudam a drenar líquidos e tratar o edema pulmonar.</afflictiondescription.diuretics>
+
+<afflictionname.heated_diving_suit>Traje de Mergulho Aquecido</afflictionname.heated_diving_suit>
+<afflictiondescription.heated_diving_suit>O traje está aquecido; o frio congelante lá fora mal faz cócegas.</afflictiondescription.heated_diving_suit>
+
+<afflictionname.heat_cramp>Cãibras por Calor</afflictionname.heat_cramp>
+<afflictiondescription.heat_cramp>O calor excessivo está causando espasmos e cãibras musculares.</afflictiondescription.heat_cramp>
+
+<afflictionname.thermal_shock>Choque Térmico</afflictionname.thermal_shock>
+<afflictiondescription.thermal_shock>A mudança brusca de temperatura fez o paciente entrar em choque térmico.</afflictiondescription.thermal_shock>
+
+<afflictionname.wet>Molhado</afflictionname.wet>
+<afflictiondescription.wet>Água escorre pela pele, acelerando a perda de calor.</afflictiondescription.wet>
+
+<afflictionname.heat_stroke>Insolação</afflictionname.heat_stroke>
+<afflictiondescription.heat_stroke>O paciente desmaiou devido ao superaquecimento extremo.</afflictiondescription.heat_stroke>
+
+<afflictionname.sym_cold>Frio</afflictionname.sym_cold>
+<afflictiondescription.sym_cold>A pele do paciente está fria ao toque.</afflictiondescription.sym_cold>
+
+<afflictionname.sym_shivers>Calafrios</afflictionname.sym_shivers>
+<afflictiondescription.sym_shivers>O corpo do paciente treme involuntariamente para tentar gerar calor.</afflictiondescription.sym_shivers>
+
+<afflictionname.sym_numb>Dormência</afflictionname.sym_numb>
+<afflictiondescription.sym_numb>O paciente perdeu a sensibilidade no local.</afflictiondescription.sym_numb>
+
+<afflictionname.sym_runny_nose>Coriza</afflictionname.sym_runny_nose>
+<afflictiondescription.sym_runny_nose>O nariz do paciente está escorrendo.</afflictiondescription.sym_runny_nose>
+
+<afflictionname.sym_pins_needles>Formigamento</afflictionname.sym_pins_needles>
+<afflictiondescription.sym_pins_needles>O paciente relata sensação de agulhadas e formigamento (parestesia).</afflictiondescription.sym_pins_needles>
+
+<afflictionname.sym_hot>Calor</afflictionname.sym_hot>
+<afflictiondescription.sym_hot>A pele do paciente está quente ao toque.</afflictiondescription.sym_hot>
+
+<afflictionname.sym_armswelling>Edema no Braço</afflictionname.sym_armswelling>
+<afflictiondescription.sym_armswelling>O braço está anormalmente inchado.</afflictiondescription.sym_armswelling>
+
+<afflictionname.warmth>Aquecimento</afflictionname.warmth>
+<afflictiondescription.warmth>Fonte de calor aplicada ao paciente.</afflictiondescription.warmth>
+
+<afflictionname.aafn>A.A.F.N.</afflictionname.aafn>
+<afflictiondescription.aafn>Nanorrobôs especializados em remover cristais de gelo estão circulando no organismo.</afflictiondescription.aafn>
+
+<!-- /// Tips /// -->
+<loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ A temperatura só se torna fatal em níveis extremos.</loadingscreentip>
+
+<loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ O Choque Térmico é uma condição rara causada pela alteração rápida na temperatura do paciente.</loadingscreentip>
+
+<loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Embora a hipertermia seja perigosa por longos períodos, temperaturas acima de 43,8°C podem matar a infecção Husk.</loadingscreentip>
+
+<loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Alteplase e Furosemida podem ser reaproveitados como alternativa ao Nitroprussiato de Sódio.</loadingscreentip>
+
+<loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ O calor dos incêndios se propaga de sala em sala. Certifique-se de manter as portas fechadas.</loadingscreentip>
+
+<loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ Membros cibernéticos são suscetíveis a variações de temperatura.</loadingscreentip>
+
+<loadingscreentip>‖color:gui.blue‖NT Thermal:‖end‖ A hipotermia pode ser usada como alternativa à analgesia, embora a saúde do seu paciente possa ficar comprometida.</loadingscreentip>
+
+</Override>
+</infotexts>

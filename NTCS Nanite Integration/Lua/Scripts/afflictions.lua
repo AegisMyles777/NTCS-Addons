@@ -34,6 +34,39 @@ end
 local affLoader = NTCS.AfflictionsLoader(NTCS_Nanite.Name)
 local builder = NTCS.AfflictionPrefabBuilder()
 
+local allNanites = {
+    "vigorbuffnanite",
+    "hyperbuffnanite",
+    "reconstructornanite",
+    "bonefixnanite",
+    "deepfixnanite",
+    "oxybloodnanite",
+    "antitoxnanite",
+    "neuralnanite",
+    "visionbuffnanite",
+    "husknanite",
+    "mechfixnanite"
+}
+
+affLoader:Register(
+    builder:New("naniteremover")
+    :SetStrengths(0,2,0)
+    :SetUpdateAction(function(C, ID, Limb, dT)
+
+        if C:GetBoolStat("stasis", false) then return end
+
+        for _,aff in pairs(allNanites) do
+            if C:HasAffliction(aff) then
+                C:SetAffliction(aff, 0)
+            end
+        end
+
+        C:SetAffliction("naniteremover", 0)
+
+    end)
+    :Build()
+)
+
 affLoader:Register(
     builder:New("vigorbuffnanite")
     :SetStrengths(0,2,0)
