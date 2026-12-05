@@ -446,7 +446,7 @@
       <Body width="65" height="45" density="50" />
       <Throwable characterusable="true" canbecombined="true" removeoncombined="true" slots="Any,RightHand,LeftHand" throwforce="4.0" aimpos="35,-10" msg="ItemMsgPickUpSelect">
         <StatusEffect target="Character" type="OnSpawn">
-          <Sound file="%ModDir:3190189044%/Sound/severed.ogg" range="500" />
+          <Sound file="%ModDir:3744761298%/Sounds/ItemApplication/Surgical/severed.ogg" range="500" />
         </StatusEffect>
         <StatusEffect type="OnImpact" target="This" condition="-1.0">
           <Explosion range="0.0" structuredamage="0" itemdamage="0" force="0.0" severlimbsprobability="0.0" decal="fruitsplatter_red" decalsize="0.7" />

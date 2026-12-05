@@ -24,6 +24,13 @@ namespace CompleteDarkness
     public Harmony harmony;
     public void Initialize()
     {
+    
+    // Skip Sub "I'm gonna ruin your day" Editor
+      if (SubEditorScreen.IsSubEditor())
+        {
+            return;
+        }
+
       harmony = new Harmony("nohalo.mod");
 
       harmony.Patch(
@@ -36,6 +43,12 @@ namespace CompleteDarkness
 
     public void Dispose()
     {
+
+      if (harmony == null)
+        {
+            return;
+        }
+
       harmony.UnpatchSelf();
       harmony = null;
     }
