@@ -3,4 +3,8 @@
 <Afflictions file="%ModDir%/XML/afflictions.xml" />
 <Afflictions file="%ModDir%/XML/sonarAfflictionsClient.xml" />
 <Afflictions file="%ModDir%/XML/sonarAfflictionsSever.xml" />
+<!-- Localization -->
+<Text file="%ModDir%/Localization/English/English.xml" />
+<Text file="%ModDir%/Localization/Portuguese/PT-BR.xml" />
+<Text file="%ModDir%/Localization/Russian/Russian.xml" />
 </contentpackage>

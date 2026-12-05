@@ -8,6 +8,9 @@
   <Item file="%ModDir%/XML/Thermometer.xml" />
   <Item file="%ModDir%/XML/SFX.xml" />
   <Item file="%ModDir%/XML/Suit.xml" />
+  <!-- Localization -->
   <Text file="%ModDir%/Localization/English/English.xml" />
+  <Text file="%ModDir%/Localization/Portuguese/PT-BR.xml" />
+  <Text file="%ModDir%/Localization/Polish/Polish.xml" />
   <Text file="%ModDir%/Localization/Russian/Russian.xml" />
 </contentpackage>

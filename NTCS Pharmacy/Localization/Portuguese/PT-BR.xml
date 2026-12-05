@@ -53,11 +53,11 @@
   <entityname.machinetoolbox>Contêiner de Máquinas</entityname.machinetoolbox>
   <entityname.bonetoolbox>Contêiner de Ossos</entityname.bonetoolbox>
   <entityname.biohazardtoolbox>Contêiner de Perigo-Biológico</entityname.biohazardtoolbox>
-  <entityname.bufftoolbox>Contêiner de Buffs</entityname.bufftoolbox>
+  <entityname.bufftoolbox>Contêiner de Aprimoramentos</entityname.bufftoolbox>
   <entityname.surgerycrate>Caixa de Cirurgia</entityname.surgerycrate>
   <entityname.antidotecrate>Caixa de Antídoto</entityname.antidotecrate>
   <entityname.machinecrate>Caixa de Máquinas</entityname.machinecrate>
   <entityname.bonecrate>Caixa de Ossos</entityname.bonecrate>
   <entityname.biohazardcrate>Caixa de Perigo-Biológico</entityname.biohazardcrate>
-  <entityname.buffcrate>Caixa de aprimoramentos</entityname.buffcrate>
+  <entityname.buffcrate>Caixa de Aprimoramentos</entityname.buffcrate>
 </infotexts>
