@@ -21,9 +21,6 @@
 
 NTCS_Nanite.EYESENABLED = NTCS.Info.isAddonRegistered("Eyes")
 
-print("yoo")
-print(tostring(NTCS_Nanite.EYESENABLED))
-
 NTCS_Nanite.IRENABLED = false
 NTCS_Nanite.RSENABLE = false
 for mod in ContentPackageManager.EnabledPackages.All do
@@ -217,7 +214,6 @@ affLoader:Register(
             C:AddAffliction("heartdamage", 0.05 * -1 * dT)
             C:AddAffliction("lungdamage", 0.05 * -1 * dT)
             C:AddAffliction("kidneydamage", 0.05 * -1 * dT)
-            C:AddAffliction("liverdamage", 0.05 * -1 * dT)
 
             if NTCS_Nanite.RSENABLE then
                 C:AddAffliction("rupturedlung", 1 * -1 * dT)
@@ -424,14 +420,13 @@ affLoader:Register(
 
         local str = C:GetAfflictionStrength(ID)
 
-        -- Tier 1
         if C:HasAffliction("huskinfection") then
-            if str >= 1.5 then
-                if C:GetAfflictionStrength("huskinfection") > 80 then
-                    C:SetAffliction("huskinfection", 79)
-                end
-            else
-                C:AffAffliction("huskinfection", 5 * -1 * dT)
+            if str >= 3.5 then
+                -- Tier 2: cures husk
+                C:AddAffliction("huskinfection", 5 * -1 * dT)
+            elseif C:GetAfflictionStrength("huskinfection") > 80 then
+                -- Tier 1: husk stops at 80%
+                C:SetAffliction("huskinfection", 79)
             end
         end
 

@@ -250,7 +250,7 @@
       <RequiredSkill identifier="medical" level="60" />
       <RequiredItem identifier="nanitebase" />
       <RequiredItem identifier="calyxanide" />
-      <RequiredItem identifier="antibiotics" ammout="2" />
+      <RequiredItem identifier="antibiotics" amount="2" />
     </Fabricate>
     <Deconstruct time="15">
       <RequiredItem identifier="nanitebase" />

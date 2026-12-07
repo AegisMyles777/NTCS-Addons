@@ -5,7 +5,7 @@ Hook.Add("NTNanApplyNanite", function(effect, deltaTime, item, targets, worldPos
     if id=="UNKNOWN" then
         local msg = "Error when giving nanites, items.xml is not configured properly !"
         print(msg)
-        Game.ChatBox.AddMessage(ChatMessage.Create("", msg, ChatMessageType.Server, nil))
+        Game.SendMessage(msg, ChatMessageType.Server)
         return
     end
 

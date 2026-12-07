@@ -7,6 +7,9 @@ itemLoader:Register("nanitebatteryimplant", function (d)
     local targetCharacter = d.target
     local targetLimb = d.targetLimb
 
+    -- No limb when used from the prosthetic menu
+    if not targetLimb then return end
+
     -- Not usable in stasis
     if targetCharacter:GetBoolStat("stasis", false) then return end
 
@@ -38,6 +41,9 @@ itemLoader:Register("fulguriumbatterycell", function (d)
     local targetCharacter = d.target
     local targetLimb = d.targetLimb
 
+    -- No limb when used from the prosthetic menu
+    if not targetLimb then return end
+
     -- Not usable in stasis
     if targetCharacter:GetBoolStat("stasis", false) then return end
 
@@ -55,7 +61,8 @@ itemLoader:Register("fulguriumbatterycell", function (d)
 
     item.Condition = affCondition
 
-    targetCharacter:SetAffliction("nanitebattery", condition)
+    -- Keep at least 1, at 0 the affliction (and so the implant) would be removed
+    targetCharacter:SetAffliction("nanitebattery", math.max(condition, 1))
 
 end)
 
@@ -66,14 +73,17 @@ itemLoader:Register("emergencyenergyinjection", function (d)
     local targetCharacter = d.target
     local targetLimb = d.targetLimb
 
+    -- No limb when used from the prosthetic menu
+    if not targetLimb then return end
+
     -- Not usable in stasis
     if targetCharacter:GetBoolStat("stasis", false) then return end
 
     -- TODO: make it customizable in the config
     if targetCharacter:HasAffliction("nanitebattery") then targetCharacter:AddAffliction("nanitebattery", NTCS.Config.Get("NTCS_Nanite_emergencyEnergyAmount", 20)) end
 
-    local mult = 1
-    if NTCS.HF.GetSkillRequirementMet(usingCharacter.Human, "Medical", 40) then mult = 1.5 end
+    local mult = 1.5
+    if NTCS.HF.GetSkillRequirementMet(usingCharacter.Human, "Medical", 40) then mult = 1 end
 
     targetCharacter:AddAffliction("heartdamage", 20 * mult)
     targetCharacter:AddAffliction("electricshock", 100)

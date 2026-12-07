@@ -4,7 +4,7 @@
   <Mechfix identifier="mechfixnanite" category="Material" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_metal_light" maxstacksize="8">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <Fabricate suitablefabricators="medicalfabricator" requiredtime="70">
-      <RequiredSkill identifier="electrical" level="60" />
+      <RequiredSkill identifier="medical" level="60" />
       <RequiredSkill identifier="electrical" level="60" />
       <RequiredSkill identifier="medical" level="20" />
       <RequiredItem identifier="nanitebase" />
