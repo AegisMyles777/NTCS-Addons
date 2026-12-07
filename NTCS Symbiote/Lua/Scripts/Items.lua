@@ -1,4 +1,4 @@
-local itemLoader = NTCS.ItemFunctionLoader("NTCS_Symbiote")
+local itemLoader = NTCS.ItemFunctionLoader(NTCS_Symbiote.Name)
 
 Timer.Wait(function()
 
@@ -8,7 +8,7 @@ Timer.Wait(function()
 
     -- Add Stabbing Parasites to the Scalpel's functionality
     NTCS_Symbiote.StabParasites = function(d, OriginalItemFunction)
-        itemLoader:CallOld(OriginalItemFunction, "Neurotrauma C#", d)
+        itemLoader:CallPrevious(OriginalItemFunction, d)
 
         local item = d.item
         local usingCharacter = d.user.Human
@@ -80,7 +80,7 @@ Timer.Wait(function()
 
     -- Add ripping parasites out of the patients chest cavity to the hemostats functionality
     NTCS_Symbiote.RemoveParasites = function(d, OriginalItemFunction) 
-        itemLoader:CallOld(OriginalItemFunction, "Neurotrauma C#", d)
+        itemLoader:CallPrevious(OriginalItemFunction, d)
 
         local item = d.item
         local usingCharacter = d.user.Human
@@ -127,7 +127,7 @@ Timer.Wait(function()
 
     -- Add sawing torso bones to the bonesaw
     NTCS_Symbiote.SawRibs = function(d, OriginalItemFunction) 
-        itemLoader:CallOld(OriginalItemFunction, "Neurotrauma C#", d)
+        itemLoader:CallPrevious(OriginalItemFunction, d)
 
         local item = d.item
         local usingCharacter = d.user.Human
@@ -270,7 +270,7 @@ Timer.Wait(function()
             end
 
         else
-            itemLoader:CallOld(OriginalItemFunction, "Neurotrauma C#", d)
+            itemLoader:CallPrevious(OriginalItemFunction, d)
         end
     end
 
