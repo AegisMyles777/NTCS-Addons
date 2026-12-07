@@ -219,6 +219,7 @@ affLoader:Register(
 				return false
 			end
         
+			
 		local affStr = C:GetAfflictionStrengthLimb(ID,Limb,0)
 		local wetStr = C:GetAfflictionStrengthLimb("wet",Limb,0)
 

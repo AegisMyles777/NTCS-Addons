@@ -151,18 +151,6 @@ NTCS_Thermal.handheld_thermometer = function (itemPackage)
                 local character = ConvertCharacter(usingCharacter,targetCharacter)
                 local LimbTemp = THERM.Round(NTCS.HF.GetAfflictionStrengthLimb(character, actuallimb, "ntt_temperature", NTCS.Config.Get("NormalBodyTemp", 38)) - 1, 1)
                 local CharacterClient = NTCS.HF.CharacterToClient(usingCharacter)
-                local Language = function ()
-                        if CharacterClient ~= nil then
-                                if Translation[tostring(CharacterClient.Language)] ~= nil then
-                                        return tostring(CharacterClient.Language)
-                                end
-                                return "English" -- Default to english since language is implemented.
-                        end
-                        if Translation[tostring(GameSettings.CurrentConfig.Language)] ~= nil then
-                                return tostring(GameSettings.CurrentConfig.Language)
-                        end
-                        return "English"
-                end
                 local BaseColor = "100,100,200"
                 local NameColor = "125,125,225"
                 -- Temp Colors
@@ -199,11 +187,30 @@ NTCS_Thermal.handheld_thermometer = function (itemPackage)
                 -- Determine if a patient has hypothermia or hyperthermia.
                 local function ThermiaValue(Temp)
                         if Temp < HypothermiaLevel then
-                                return Translation[Language()].Hypothermic
+                                return TextManager.Get("thermometer.hypothermic").ToString()
                         elseif Temp > HyperthermiaLevel then
-                                return Translation[Language()].Hyperthermic
+                                return TextManager.Get("thermometer.hyperthermic").ToString()
                         else
-                                return Translation[Language()].NormalTemp
+                                return TextManager.Get("thermometer.normal_temperature_range").ToString()
+                        end
+                end
+
+                -- TODO: Optimize this later
+                local function CheckedLimb(Limb)
+                        if Limb == LimbType.Head then 
+                                return TextManager.Get("thermometer.limbs_to_check.head").ToString()
+                        elseif Limb == LimbType.Torso then 
+                                return TextManager.Get("thermometer.limbs_to_check.torso").ToString()
+                        elseif Limb == LimbType.LeftArm then 
+                                return TextManager.Get("thermometer.limbs_to_check.leftarm").ToString()
+                        elseif Limb == LimbType.LeftArm then 
+                                return TextManager.Get("thermometer.limbs_to_check.leftarm").ToString()
+                        elseif Limb == LimbType.RightLeg then 
+                                return TextManager.Get("thermometer.limbs_to_check.rightleg").ToString()
+                        elseif Limb == LimbType.RightLeg then 
+                                return TextManager.Get("thermometer.limbs_to_check.rightleg").ToString()
+                        else 
+                                return TextManager.Get("thermometer.limbs_to_check.torso") .ToString()
                         end
                 end
 
@@ -217,7 +224,7 @@ NTCS_Thermal.handheld_thermometer = function (itemPackage)
                                         "‖color:" 
                                         .. BaseColor 
                                         .. "‖" 
-                                        .. Translation[Language()].Readout
+                                        .. TextManager.Get("thermometer.readout").ToString()
                                         .. "‖color:end‖"
                                         .. "‖color:" 
                                         .. NameColor 
@@ -231,7 +238,7 @@ NTCS_Thermal.handheld_thermometer = function (itemPackage)
                                         .. "‖color:" 
                                         .. NameColor 
                                         .. "‖" 
-                                        .. Translation[Language()].LimbsToCheck[actuallimb]
+                                        .. CheckedLimb(actuallimb)
                                         .. "‖color:end‖"
                                         .. ":\n"
                                         .. "‖color:" 
@@ -251,7 +258,7 @@ NTCS_Thermal.handheld_thermometer = function (itemPackage)
                                         .. "‖color:" 
                                         .. NameColor
                                         .. "‖" 
-                                        .. Translation[Language()].Body
+                                        .. TextManager.Get("thermometer.body").ToString()
                                         .. "‖color:end‖"
                                         .. ":\n"
                                         .. "‖color:" 

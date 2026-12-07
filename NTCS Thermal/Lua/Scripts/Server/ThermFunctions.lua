@@ -207,6 +207,9 @@ THERM.FreezingWaterAmount = function (target, limb)
         if target == nil or limb == nil then return 0 end
 
         local ActualLimb = target.AnimController.GetLimb(limb, true, false, false)
+
+        if ActualLimb == nil then return 0 end
+
         local LimbHull = ActualLimb.hull
         local ScalingAmount = 1.25
         if LimbHull == nil then return 1 end
