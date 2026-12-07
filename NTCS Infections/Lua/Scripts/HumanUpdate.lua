@@ -12,7 +12,7 @@ local limbtypes = {
 
 -- Affliction overrides
 -- InfectedCavity
-local InfectedCavityOverride = AfflictionBuilder:New("infectedcavity"):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
+local InfectedCavityOverride = AfflictionBuilder:New("infectedcavity"):SetPriority(NTCS.AfflictionsPriority.MEDIUM):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
 
     -- Run the original Neurotrauma C# update
     AfflictionLoader:CallOldUpdate("Neurotrauma C#", "infectedcavity", C, Identifier, Limb, DeltaT)
@@ -162,14 +162,17 @@ local SepsisOverride = AfflictionBuilder:New("sepsis"):SetUpdateAction(function(
     if str > 5 then
         C:SetSymptomTrue("fever", 2)
 
-        -- Gangrene
-        if NTCS.HF.Chance(0.04) then
-            for _, limb in ipairs(limbtypes) do
-                if NTCS.HF.LimbIsExtremity(limb) then
-                    C:AddAfflictionLimb("gangrene", limb,
-                        (0.5 + str / 150) * NTCS.Config.Get("NT_gangrenespeed", 1) * DeltaT)
-                end
+        -- Gangrene, rolled per limb
+        for _, limb in ipairs(limbtypes) do
+            if NTCS.HF.LimbIsExtremity(limb) and NTCS.HF.Chance(0.04) then
+                C:AddAfflictionLimb("gangrene", limb,
+                    (0.5 + str / 150) * NTCS.Config.Get("NT_gangrenespeed", 1) * DeltaT)
             end
+        end
+
+        -- Hyperventilation
+        if str > 15 then
+            C:SetSymptomTrue("hyperventilation", 2)
         end
 
         -- Confusion
@@ -187,12 +190,17 @@ local ForeignBodyOverride = AfflictionBuilder:New("foreignbody"):IsLimbSpecific(
     
     local strength = C:GetAfflictionStrengthLimb(Identifier, Limb)
 
+    if not (strength > 0) then return end
+
     if strength < 15 then
         C:AddAfflictionLimb(Identifier, Limb, (-0.05 * C:GetFloatStat("healingrate") * DeltaT))
     end
 
     -- check for arterial cut triggers and foreign body sepsis
-    local foreignbodycutchance = ((math.min(strength, 20) / 100) ^ 6) * 0.5
+    -- Only counts from 20 up (old Lua NT HF.Minimum, not math.min)
+    local foreignbodyabove20 = 0
+    if strength >= 20 then foreignbodyabove20 = strength end
+    local foreignbodycutchance = ((foreignbodyabove20 / 100) ^ 6) * 0.5
     
     if C:GetAfflictionStrengthLimb("bleeding", Limb) > 80 or NTCS.HF.Chance(foreignbodycutchance) then
         NTCS.HF.ArteryCutLimb(C.Human, Limb)
@@ -209,25 +217,40 @@ local ForeignBodyOverride = AfflictionBuilder:New("foreignbody"):IsLimbSpecific(
         g = 0
     end
 
-    local infchance = g / 400 + math.min(C:GetAfflictionStrengthLimb("infectedwound", Limb), 20) / 1000 + foreignbodycutchance
+    local iw = C:GetAfflictionStrengthLimb("infectedwound", Limb)
+    if iw < 20 then iw = 0 end
+
+    local infchance = g / 400 + iw / 1000 + foreignbodycutchance
 
     if (not NTCS_Infections.LimbIsInfected(C.Human, Limb) and NTCS.HF.Chance(infchance)) then
         NTCS_Infections.InfectCharacterRandom(C.Human, Limb)
+    end
+
+    -- Infected wounds and immunity loss, as in Neurotrauma CS. Does not progress in stasis
+    if C:GetBoolStat("stasis") then return end
+
+    local infectindex = strength / 40 * DeltaT
+    C:AddAfflictionLimb("infectedwound", Limb, infectindex / 5)
+    C:AddAffliction("immunity", -NTCS.HF.Clamp(infectindex / 3, 0, 10))
+
+    if C:GetAfflictionStrengthLimb("bandageddirty", Limb) > 10 then
+        C:AddAfflictionLimb("infectedwound", Limb, infectindex / 5)
+        C:AddAffliction("immunity", -NTCS.HF.Clamp(infectindex / 3, 0, 10))
     end
 
 end):Build()
 
 AfflictionLoader:Override(ForeignBodyOverride)
 
--- Override to how inflammation accumulates
-local InflammationOverride = AfflictionBuilder:New("inflammation"):IsLimbSpecific(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
+-- Override to how inflammation accumulates: infected limbs and foreign bodies keep it up.
+-- Constant so an infection can start it. It is an NTCS symptom, so the symptom timer sets its strength
+-- and removes it a couple of cycles after it stops being renewed here or by NTCS (infected wounds, foreign bodies).
+local InflammationOverride = AfflictionBuilder:New("inflammation"):IsConst(true):IsLimbSpecific(true):IsSymptom(true):SetStrengths(0,2,0):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
 
-    local InflammationChange = NTCS.HF.Round(NTCS.HF.BoolToNum(NTCS_Infections.LimbIsInfected(C.Human, Limb), 0.75) + (1.25 * (C:GetAfflictionStrengthLimb("infectionlevel", Limb, 0) / 100)), 1) + 0.01
-    
-    C:SetAfflictionLimb(Identifier, Limb, InflammationChange)
+    if C:GetBoolStat("stasis") then return end
 
-    if C:GetAfflictionStrengthLimb("foreignbody", Limb) > 15 then
-            C:SetAfflictionLimb(Identifier, Limb, 2)
+    if NTCS_Infections.LimbIsInfected(C.Human, Limb) or C:GetAfflictionStrengthLimb("foreignbody", Limb, 0) > 15 then
+        C:SetSymptomTrue(Identifier, 2, Limb)
     end
 
 end):Build()
@@ -305,7 +328,6 @@ local EuropanCough = AfflictionBuilder:New("europancough"):SetUpdateAction(funct
         NTCS_Infections.CheckSymptom(C.Human, "weakness", level, 50, 0.01)
         NTCS_Infections.CheckSymptom(C.Human, "shortnessofbreath", level, 60, 0.01)
         NTCS_Infections.CheckSymptom(C.Human, "nausea_nt", level, 70, 0.02)
-        NTCS_Infections.CheckSymptom(C.Human, "respiratoryarrest", strength, 90, 0.1)
 
         if C:GetAfflictionStrength("respiratoryarrest") <= 0 then
             NTCS_Infections.CheckSymptom(C.Human, "cough", level, 10, 0.2)
@@ -405,7 +427,7 @@ end):Build()
 AfflictionLoader:Register(SystemicResponse)
 
 -- Immune response for viral infections
-local ViralAntibodies = AfflictionBuilder:New("viralantibodies"):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
+local ViralAntibodies = AfflictionBuilder:New("viralantibodies"):IsConst(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
 
     -- Stasis check
     if C:GetBoolStat("stasis") then return end
@@ -561,7 +583,7 @@ end
 -- Symptoms
 local abscesscauses = {"limbstrep", "limbstaph", "limbpseudo", "limbprovo", "limbaero", "limbmrsa"}
 
-local Abscess = AfflictionBuilder:New("abscess"):IsLimbSpecific(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
+local Abscess = AfflictionBuilder:New("abscess"):IsConst(true):IsLimbSpecific(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
     local inflev = NTCS_Infections.LimbInfectionLevelList(C.Human, Limb, abscesscauses)
     local hasWound = NTCS_Infections.HasWound(C.Human, Limb)
 
@@ -588,7 +610,7 @@ AfflictionLoader:Register(Abscess)
 
 -- Pus (Green / Yellow)
 local function RegisterPus(id, causes)
-    local pus = AfflictionBuilder:New(id):IsLimbSpecific(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
+    local pus = AfflictionBuilder:New(id):IsConst(true):IsLimbSpecific(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
         local inflev = NTCS_Infections.LimbInfectionLevelList(C.Human, Limb, causes)
 
         if inflev > 25 and NTCS_Infections.HasWound(C.Human, Limb) then
@@ -607,7 +629,7 @@ RegisterPus("pusyellow", NTCS_Infections.pus_yellow_causes)
 RegisterPus("pusgreen", NTCS_Infections.pus_green_causes)
 
 -- Diseases
-local NecFasc = AfflictionBuilder:New("necfasc"):IsLimbSpecific(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
+local NecFasc = AfflictionBuilder:New("necfasc"):IsConst(true):IsLimbSpecific(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
 
     -- ADD INTENSEPAIN
     if not NTCS_Infections.NotHead(Limb, false) or NTCS_Infections.LimbAmputatedOrCybernetic(C.Human, Limb) then
@@ -663,7 +685,7 @@ local pneumoniacauses = {
     influenza = true,
 }
 
-local Pneumonia = AfflictionBuilder:New("pneumonia"):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
+local Pneumonia = AfflictionBuilder:New("pneumonia"):IsConst(true):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
 
     if C:HasAffliction("ntc_cyberlung") then
         C:SetAffliction(Identifier, 0)
@@ -708,7 +730,9 @@ local Pneumonia = AfflictionBuilder:New("pneumonia"):SetUpdateAction(function(C,
             NTCS_Infections.CheckSymptom(C.Human, "chestpain", strength, 40, 0.1)
         end
 
-        NTCS_Infections.CheckSymptom(C.Human, "respiratoryarrest", strength, 80, 0.1)
+        if strength >= 80 and NTCS.HF.Chance(0.1) then
+            C:AddAffliction("respiratoryarrest", 200)
+        end
 
         local info = nil
         local defense = 0

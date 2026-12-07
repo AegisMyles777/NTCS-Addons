@@ -30,9 +30,11 @@ if (Game.IsMultiplayer and SERVER) or not Game.IsMultiplayer then
 		end
 
 		-- Lua Content Scripts SP/MP:
+        dofile(NTCS_Infections.Path.."/Lua/Scripts/HelperFunctions.lua")
         dofile(NTCS_Infections.Path.."/Lua/Scripts/HumanUpdate.lua")
         dofile(NTCS_Infections.Path.."/Lua/Scripts/Items.lua")
-        dofile(NTCS_Infections.Path.."/Lua/Scripts/HelperFunctions.lua")
+        dofile(NTCS_Infections.Path.."/Lua/Scripts/Commands.lua")
+        
 
 	end, 1)
 end

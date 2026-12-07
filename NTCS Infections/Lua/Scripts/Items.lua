@@ -1,4 +1,4 @@
-local itemLoader = NTCS.ItemFunctionLoader("NTCS_Cybernetics")
+local itemLoader = NTCS.ItemFunctionLoader(NTCS_Infections.Name)
 
 Timer.Wait(function()
     -- Additional Hematology Identifiers
@@ -33,14 +33,10 @@ Timer.Wait(function()
         local containedItem = item.OwnInventory.GetItemAt(0)
 
         if containedItem ~= nil then
-            local function postSpawnFunc(args)
-
-                -- TODO: Figure out why this is needed, honestly not a clue from me
-                if not args or not args.item or not args.item.Condition or not args.condition then
-                    return
-                end
-
-                args.item.Condition = args.condition
+            -- GiveItemPlusFunction calls this with (params, spawnedItem)
+            local function postSpawnFunc(params, spawnedItem)
+                if spawnedItem == nil or params == nil or params.condition == nil then return end
+                spawnedItem.Condition = params.condition
             end
 
             if containedItem.HasTag("viraltest") then
@@ -117,16 +113,17 @@ Timer.Wait(function()
 
                 local index = NTCS.HF.Round(NTCS.HF.GetAfflictionStrength(targetCharacter, "pneumoniabacteria", 0))
                 if index > 0 then
-                    info = NTCS_Infections.BacteriasIndex[index]
-                    local affliction = targetCharacter.CharacterHealth.GetAffliction(info.bloodname)
-                    string = string .. " " .. affliction.Prefab.Name.Value
+                    -- Read the name from the prefab: the blood infection may already be cured
+                    local info = NTCS_Infections.BacteriasIndex[index]
+                    local prefab = info and AfflictionPrefab.Prefabs[info.bloodname]
+                    if prefab ~= nil then string = string .. " " .. prefab.Name.Value end
                 end
 
                 index = NTCS.HF.Round(NTCS.HF.GetAfflictionStrength(targetCharacter, "pneumoniavirus", 0))
                 if index > 0 then
-                    info = NTCS_Infections.VirusesIndex[index]
-                    local affliction = targetCharacter.CharacterHealth.GetAffliction(info.name)
-                    string = string .. " " .. affliction.Prefab.Name.Value
+                    local info = NTCS_Infections.VirusesIndex[index]
+                    local prefab = info and AfflictionPrefab.Prefabs[info.name]
+                    if prefab ~= nil then string = string .. " " .. prefab.Name.Value end
                 end
             end
 
@@ -136,49 +133,42 @@ Timer.Wait(function()
         
     itemLoader:Register("cultureanalyzer", NTCS_Infections.CultureAnalyzer)
 
-    -- Override suture function and add it so that a necrotized targetLimb is not dropped during amputation
-    NTCS_Infections.SutureOverride = function(d)
-        local item = d.item
+    -- Override the surgical saw so that an infected or necrotized limb is not dropped as an item during amputation.
+    -- NTCS amputates on the saw use that finds sawedbones at 100; its own item drop only checks gangrene.
+    NTCS_Infections.SawOverride = function(d)
         local usingCharacter = d.user.Human
         local targetCharacter = d.target.Human
         local targetLimb = d.targetLimb
-        
-        if(NTCS.HF.GetSkillRequirementMet(usingCharacter,"medical",30)) then
-            -- Temp fix for amputations causing nil limbs            
-            if not targetLimb then return end
 
+        if targetLimb ~= nil then
             local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
 
-            if NTCS.HF.HasAfflictionLimb(targetCharacter,"bonecut",limbtype,1) then
-                local previtem = NTCS.HF.GetItemInHeadWear(targetCharacter)
-                if previtem ~= nil and limbtype == LimbType.Head then
-                    previtem.Drop(usingCharacter, true)
+            -- Same conditions as in NTCS
+            if limbtype ~= LimbType.Torso
+                and not NTCS.HF.HasAffliction(targetCharacter, "stasis", 0.1)
+                and NTCS.HF.CanPerformSurgeryOn(targetCharacter)
+                and NTCS.HF.HasAfflictionLimb(targetCharacter, "retractedskin", limbtype, 99)
+                and NTCS.HF.GetSurgerySkillRequirementMet(usingCharacter, 50)
+                and NTCS.HF.HasAfflictionLimb(targetCharacter, "sawedbones", limbtype, 100)
+                and not NTCS.HF.LimbIsAmputated(targetCharacter, limbtype)
+                and (NTCS.HF.HasAfflictionLimb(targetCharacter, "infectionlevel", limbtype, 20)
+                    or NTCS.HF.HasAfflictionLimb(targetCharacter, "necfasc", limbtype, 1))
+            then
+                if limbtype == LimbType.Head then
+                    local headwear = NTCS.HF.GetItemInHeadWear(targetCharacter)
+                    if headwear ~= nil then headwear.Drop(targetCharacter, true) end
                 end
-                local droplimb =
-                    not NTCS.HF.LimbIsAmputated(targetCharacter,limbtype)
-                    and not NTCS.HF.HasAfflictionLimb(targetCharacter,"gangrene",limbtype,15)
-                    and not NTCS.HF.HasAfflictionLimb(targetCharacter,"infectionlevel",limbtype,20)
-                    and not NTCS.HF.HasAfflictionLimb(targetCharacter,"necfasc",limbtype,1)
-                NTCS.HF.SurgicallyAmputateLimb(targetCharacter,limbtype)
-                if (droplimb) then
-                    local limbtoitem = {}
-                    limbtoitem[LimbType.RightLeg] = "rleg"
-                    limbtoitem[LimbType.LeftLeg] = "lleg"
-                    limbtoitem[LimbType.RightArm] = "rarm"
-                    limbtoitem[LimbType.LeftArm] = "larm"
-                    limbtoitem[LimbType.Head] = "headsa"
-                    if limbtoitem[limbtype] ~= nil then
-                        NTCS.HF.GiveItem(usingCharacter, limbtoitem[limbtype])
-                        NTCS.HF.GiveSurgerySkill(usingCharacter, 0.5)
-                    end
-                end
+
+                -- Amputate without generating the limb item
+                NTCS.HF.AmputateLimb(targetCharacter, limbtype, usingCharacter)
+                return
             end
         end
 
-        itemLoader:CallOld("suture", "Neurotrauma C#", d)
+        itemLoader:CallPrevious("surgerysaw", d)
     end
 
-    itemLoader:Override("suture", NTCS_Infections.SutureOverride)
+    itemLoader:Override("surgerysaw", NTCS_Infections.SawOverride)
 
     --override scalpel function and add it so that it can debride necrotic tissue
     NTCS_Infections.ScalpelOverride = function(d)
@@ -187,7 +177,7 @@ Timer.Wait(function()
         local targetCharacter = d.target.Human
         local targetLimb = d.targetLimb
 
-        itemLoader:CallOld("advscalpel", "Neurotrauma C#", d)
+        itemLoader:CallPrevious("advscalpel", d)
 
         local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
 
