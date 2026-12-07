@@ -11,7 +11,7 @@ itemLoader:Register("orbitoclast", function (d)
     if targetCharacter:GetBoolStat("stasis", false) then return end
 
     -- Only usable on the head
-    if targetLimb.type ~= LimbType.Head then return end
+    if not targetLimb or targetLimb.type ~= LimbType.Head then return end
 
     -- Not usable if already there
     if targetCharacter:HasAffliction("orbitoclastready") then return end
@@ -24,7 +24,7 @@ itemLoader:Register("orbitoclast", function (d)
 
         targetCharacter:AddAfflictionLimb("bleeding", targetLimb.type, math.random(1,20))
         
-        if NTCS.isAddonRegistered("Eyes") then NTCS_Lobotomy.DealEyeDamage(targetCharacter, math.random(1,20)) end
+        if NTCS.Info.isAddonRegistered("Eyes") then NTCS_Lobotomy.DealEyeDamage(targetCharacter, math.random(1,20)) end
     end
     
     
@@ -46,7 +46,7 @@ itemLoader:Register("surgicalhammer", function (d)
     if targetCharacter:GetBoolStat("stasis", false) then return end
 
     -- Only usable on the head
-    if targetLimb.type ~= LimbType.Head then return end
+    if not targetLimb or targetLimb.type ~= LimbType.Head then return end
 
     if not targetCharacter:HasAffliction("orbitoclastready") or targetCharacter:HasAffliction("orbitoclastspin") then return end
 
@@ -67,7 +67,7 @@ itemLoader:Register("surgicalhammer", function (d)
         
         targetCharacter:AddAfflictionLimb("failedlobotomy", targetLimb.type, 2)
         
-        if NTCS.isAddonRegistered("Eyes") then NTCS_Lobotomy.DealEyeDamage(targetCharacter, math.random(10,20)) end
+        if NTCS.Info.isAddonRegistered("Eyes") then NTCS_Lobotomy.DealEyeDamage(targetCharacter, math.random(10,20)) end
     end
 		
 
@@ -89,7 +89,7 @@ itemLoader:Override("advretractors", function (d)
     if targetCharacter:GetBoolStat("stasis", false) then goto jmp end
 
     -- Only usable on the head
-    if targetLimb.type ~= LimbType.Head then goto jmp end
+    if not targetLimb or targetLimb.type ~= LimbType.Head then goto jmp end
 
     if not targetCharacter:HasAffliction("orbitoclastready") or targetCharacter:HasAffliction("orbitoclastspin") then goto jmp end
 
@@ -113,9 +113,9 @@ itemLoader:Register("ethanol", function (d)
     if targetCharacter:GetBoolStat("stasis", false) then return end
 
     -- Only usable on the head
-    if targetLimb.type ~= LimbType.Head then return end
+    if not targetLimb or targetLimb.type ~= LimbType.Head then return end
 
-    if not targetCharacter:HasAffliction("drilledbones") or targetCharacter:HasAffliction("ethanollobotomy") then return end
+    if not targetCharacter:HasAfflictionLimb("drilledbones", LimbType.Head) or targetCharacter:HasAffliction("ethanollobotomy") then return end
 
     if --skill check
         not NTCS.HF.GetSurgerySkillRequirementMet(usingCharacter.Human, 45)
@@ -142,9 +142,9 @@ itemLoader:Register("nervegenerators", function(d)
     if targetCharacter:GetBoolStat("stasis", false) then return end
 
     -- Only usable on the head
-    if targetLimb.type ~= LimbType.Head then return end
+    if not targetLimb or targetLimb.type ~= LimbType.Head then return end
 
-    if not targetCharacter:HasAffliction("drilledbones") then return end
+    if not targetCharacter:HasAfflictionLimb("drilledbones", LimbType.Head) then return end
 
     targetCharacter:AddAfflictionLimb("nervegeneration", LimbType.Head, 1)
     Entity.Spawner.AddItemToRemoveQueue(item)

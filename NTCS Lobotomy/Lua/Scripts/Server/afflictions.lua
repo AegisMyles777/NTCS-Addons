@@ -40,7 +40,7 @@ affLoader:Register(
     :SetStrengths(0,2,0)
     :IsLimbSpecific(true)
     :SetUpdateAction(function(C, ID, Limb, dT) -- Chance based affliction stay on HIGH priority to not skew the chances
-        if NTCS.HF.Chance(0.3) then
+        if NTCS.HF.Chance(0.025 * dT) then
             C:AddAffliction("respiratoryarrest", 100)
         end
     end)
