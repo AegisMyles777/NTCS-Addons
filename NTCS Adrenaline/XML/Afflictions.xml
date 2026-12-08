@@ -1,0 +1,199 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Afflictions>
+  <Override>
+    <Affliction identifier="adrenalinerush" type="adrenaline" isbuff="true" limbspecific="false" indicatorlimb="Torso" maxstrength="100">
+      <Description textidentifier="afflictiondescription.adrenalinerush.self" target="Self" />
+      <Description textidentifier="afflictiondescription.adrenalinerush" target="OtherCharacter " />
+      <Effect minstrength="0" maxstrength="25" strengthchange="-0.75" resistancefor="stun,pain" minresistance="0" maxresistance="0.5" minchromaticaberration="0.0" maxchromaticaberration="0.05" minradialdistort="0.0" maxradialdistort="0.05" minfacetint="205,0,0,00" maxfacetint="205,0,0,25" minspeedmultiplier="1.0" maxspeedmultiplier="1.25" minbodytint="205,0,0,0" maxbodytint="205,0,0,25">
+        <!-- Повышалки -->
+        <StatValue stattype="MeleeAttackMultiplier" minvalue="0" maxvalue="0.15" />
+        <StatValue stattype="MeleeAttackSpeed" minvalue="0" maxvalue="0.15" />
+        <StatValue stattype="RepairSpeed" minvalue="0" maxvalue="0.15" />
+        <StatValue stattype="ElectricalSkillBonus" minvalue="0" maxvalue="5" />
+        <StatValue stattype="MechanicalSkillBonus" minvalue="0" maxvalue="5" />
+        <StatValue stattype="MedicalSkillBonus" minvalue="0" maxvalue="5" />
+        <StatValue stattype="HelmSkillBonus" minvalue="0" maxvalue="5" />
+        <StatValue stattype="WeaponsSkillBonus" minvalue="0" maxvalue="5" />
+        <!-- Повышалки -->
+        <StatusEffect target="Character">
+          <ReduceAffliction type="pain" amount="5" />
+        </StatusEffect>
+        <StatusEffect target="Character">
+          <ReduceAffliction identifier="adrenalineSTOCK" amount="1.25" />
+        </StatusEffect>
+        <StatusEffect target="Character" interval="2">
+          <Conditional bloodpressure="lte 135" />
+          <Affliction identifier="bloodpressure" amount="0.25" />
+        </StatusEffect>
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Conditional heartdamage="gt 70" />
+          <ReduceAffliction identifier="adrenalinerush" amount="999" />
+          <Affliction identifier="adrenalineNO" amount="20" />
+          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+        </StatusEffect>
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Conditional adrenalineSTOCK="lt 5" />
+          <ReduceAffliction identifier="adrenalinerush" amount="999" />
+          <Affliction identifier="adrenalineNO" amount="20" />
+          <Affliction identifier="heartdamage" amount="5" probability="0.05" />
+          <Affliction identifier="heartdamage" amount="5" probability="0.05" />
+          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+        </StatusEffect>
+        <StatusEffect target="Character">
+          <TriggerAnimation Type="Walk" filename="VigorousWalk" priority="4" ExpectedSpecies="Human" />
+        </StatusEffect>
+        <AbilityFlag flagtype="AlwaysStayConscious" />
+      </Effect>
+      <Effect minstrength="25" maxstrength="50" strengthchange="-0.75" resistancefor="stun,pain" minresistance="0.5" maxresistance="1" minchromaticaberration="0.05" maxchromaticaberration="0.15" minradialdistort="0.05" maxradialdistort="0.15" minfacetint="205,0,0,25" maxfacetint="205,0,0,50" minspeedmultiplier="1.25" maxspeedmultiplier="1.5" minbodytint="205,0,0,25" maxbodytint="205,0,0,50">
+        <!-- Повышалки -->
+        <StatValue stattype="MeleeAttackMultiplier" minvalue="0.15" maxvalue="0.3" />
+        <StatValue stattype="MeleeAttackSpeed" minvalue="0.15" maxvalue="0.3" />
+        <StatValue stattype="RepairSpeed" minvalue="0.15" maxvalue="0.3" />
+        <StatValue stattype="ElectricalSkillBonus" minvalue="5" maxvalue="10" />
+        <StatValue stattype="MechanicalSkillBonus" minvalue="5" maxvalue="10" />
+        <StatValue stattype="MedicalSkillBonus" minvalue="5" maxvalue="10" />
+        <StatValue stattype="HelmSkillBonus" minvalue="5" maxvalue="10" />
+        <StatValue stattype="WeaponsSkillBonus" minvalue="5" maxvalue="10" />
+        <!-- Повышалки -->
+        <StatusEffect target="Character">
+          <ReduceAffliction identifier="adrenalineSTOCK" amount="1.4" />
+        </StatusEffect>
+        <StatusEffect target="Character" setvalue="true">
+          <ReduceAffliction type="pain" amount="300" />
+        </StatusEffect>
+        <StatusEffect target="Character" interval="2">
+          <Conditional bloodpressure="lte 135" />
+          <Affliction identifier="bloodpressure" amount="0.5" />
+        </StatusEffect>
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Conditional heartdamage="gt 70" />
+          <ReduceAffliction identifier="adrenalinerush" amount="999" />
+          <Affliction identifier="adrenalineNO" amount="20" />
+          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+        </StatusEffect>
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Conditional adrenalineSTOCK="lt 5" />
+          <ReduceAffliction identifier="adrenalinerush" amount="999" />
+          <Affliction identifier="adrenalineNO" amount="20" />
+          <Affliction identifier="heartdamage" amount="5" probability="0.25" />
+          <Affliction identifier="heartdamage" amount="5" probability="0.25" />
+          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+        </StatusEffect>
+        <StatusEffect target="Character">
+          <TriggerAnimation Type="Walk" filename="VigorousWalk" priority="4" ExpectedSpecies="Human" />
+        </StatusEffect>
+        <AbilityFlag flagtype="AlwaysStayConscious" />
+        <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      </Effect>
+      <Effect minstrength="50" maxstrength="75" strengthchange="-0.75" resistancefor="stun,pain" minresistance="1" maxresistance="1" minchromaticaberration="0.15" maxchromaticaberration="0.35" minradialdistort="0.15" maxradialdistort="0.35" minfacetint="205,0,0,50" maxfacetint="205,0,0,75" minspeedmultiplier="1.5" maxspeedmultiplier="1.75" minbodytint="205,0,0,50" maxbodytint="205,0,0,75">
+        <!-- Повышалки -->
+        <StatValue stattype="MeleeAttackMultiplier" minvalue="0.3" maxvalue="0.5" />
+        <StatValue stattype="MeleeAttackSpeed" minvalue="0.3" maxvalue="0.5" />
+        <StatValue stattype="RepairSpeed" minvalue="0.3" maxvalue="0.5" />
+        <StatValue stattype="ElectricalSkillBonus" minvalue="10" maxvalue="15" />
+        <StatValue stattype="MechanicalSkillBonus" minvalue="10" maxvalue="15" />
+        <StatValue stattype="MedicalSkillBonus" minvalue="10" maxvalue="15" />
+        <StatValue stattype="HelmSkillBonus" minvalue="10" maxvalue="15" />
+        <StatValue stattype="WeaponsSkillBonus" minvalue="10" maxvalue="15" />
+        <!-- Повышалки -->
+        <StatusEffect target="Character" setvalue="true">
+          <ReduceAffliction type="pain" amount="300" />
+        </StatusEffect>
+        <StatusEffect target="Character" interval="5">
+          <ReduceAffliction identifier="stun" amount="5" />
+        </StatusEffect>
+        <StatusEffect target="Character">
+          <ReduceAffliction identifier="adrenalineSTOCK" amount="1.8" />
+        </StatusEffect>
+        <StatusEffect target="Character" interval="2">
+          <Conditional bloodpressure="lte 135" />
+          <Affliction identifier="bloodpressure" amount="1" />
+        </StatusEffect>
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Conditional heartdamage="gt 70" />
+          <ReduceAffliction identifier="adrenalinerush" amount="999" />
+          <Affliction identifier="adrenalineNO" amount="20" />
+          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+        </StatusEffect>
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Conditional adrenalineSTOCK="lt 5" />
+          <ReduceAffliction identifier="adrenalinerush" amount="999" />
+          <Affliction identifier="adrenalineNO" amount="20" />
+          <Affliction identifier="heartdamage" amount="5" probability="0.5" />
+          <Affliction identifier="heartdamage" amount="5" probability="0.5" />
+          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+        </StatusEffect>
+        <StatusEffect target="Character">
+          <TriggerAnimation Type="Walk" filename="VigorousWalk" priority="4" ExpectedSpecies="Human" />
+        </StatusEffect>
+        <AbilityFlag flagtype="AlwaysStayConscious" />
+        <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      </Effect>
+      <Effect minstrength="75" maxstrength="100" strengthchange="-1" resistancefor="stun,pain,sym_unconsciousness" minresistance="1" maxresistance="1" minchromaticaberration="0.35" maxchromaticaberration="0.5" minradialdistort="0.35" maxradialdistort="0.5" minfacetint="205,0,0,75" maxfacetint="255,0,0,100" minspeedmultiplier="1.75" maxspeedmultiplier="2.0" minbodytint="205,0,0,75" maxbodytint="255,0,0,100">
+        <!-- Повышалки -->
+        <StatValue stattype="MeleeAttackMultiplier" minvalue="0.5" maxvalue="1" />
+        <StatValue stattype="MeleeAttackSpeed" minvalue="0.5" maxvalue="1" />
+        <StatValue stattype="RepairSpeed" minvalue="0.5" maxvalue="1" />
+        <StatValue stattype="ElectricalSkillBonus" minvalue="15" maxvalue="20" />
+        <StatValue stattype="MechanicalSkillBonus" minvalue="15" maxvalue="20" />
+        <StatValue stattype="MedicalSkillBonus" minvalue="15" maxvalue="20" />
+        <StatValue stattype="HelmSkillBonus" minvalue="15" maxvalue="20" />
+        <StatValue stattype="WeaponsSkillBonus" minvalue="15" maxvalue="20" />
+        <!-- Повышалки -->
+        <StatusEffect target="Character" setvalue="true">
+          <ReduceAffliction type="pain" amount="300" />
+        </StatusEffect>
+        <StatusEffect target="Character">
+          <ReduceAffliction identifier="adrenalineSTOCK" amount="2" />
+        </StatusEffect>
+        <StatusEffect target="Character" interval="5">
+          <ReduceAffliction identifier="stun" amount="5" />
+        </StatusEffect>
+        <StatusEffect target="Character" interval="2">
+          <Conditional bloodpressure="lte 150" />
+          <Affliction identifier="bloodpressure" amount="1" />
+        </StatusEffect>
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Conditional heartdamage="gt 70" />
+          <ReduceAffliction identifier="adrenalinerush" amount="999" />
+          <Affliction identifier="adrenalineNO" amount="20" />
+          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+        </StatusEffect>
+        <StatusEffect target="Character" disabledeltatime="true">
+          <Conditional adrenalineSTOCK="lt 5" />
+          <ReduceAffliction identifier="adrenalinerush" amount="999" />
+          <Affliction identifier="adrenalineNO" amount="20" />
+          <Affliction identifier="heartdamage" amount="8" probability="0.5" />
+          <Affliction identifier="heartdamage" amount="8" probability="0.5" />
+          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+        </StatusEffect>
+        <StatusEffect target="Character">
+          <TriggerAnimation Type="Walk" filename="VigorousWalk" priority="4" ExpectedSpecies="Human" />
+        </StatusEffect>
+        <AbilityFlag flagtype="CanNotDieToAfflictions" />
+        <AbilityFlag flagtype="AlwaysStayConscious" />
+        <AbilityFlag flagtype="MoveNormallyWhileDragging" />
+      </Effect>
+      <PeriodicEffect minstrength="75" maxstrength="100" mininterval="1" maxinterval="30">
+        <StatusEffect target="Character">
+          <Affliction identifier="heartdamage" amount="1.5" />
+          <sound file="%ModDir%/heartbeatloop.ogg" volume="100" loop="false" />
+        </StatusEffect>
+      </PeriodicEffect>
+      <Icon texture="Content/UI/TalentsIcons4.png" sourcerect="768,256,128,128" color="0,198,221,255" origin="0,0" />
+    </Affliction>
+  </Override>
+  <Affliction identifier="adrenalineSTOCK" name="Adrenaline reserve" limbspecific="false" indicatorlimb="Torso" activationthreshold="0" isbuff="true" showinhealthscannerthreshold="0" showiconthreshold="300" maxstrength="210">
+    <Effect minstrength="0" maxstrength="210" />
+  </Affliction>
+  <Affliction identifier="adrenalineNO" name="Exhaustion" description="Your body is overworked" limbspecific="false" indicatorlimb="Torso" activationthreshold="0" showinhealthscannerthreshold="0" showiconthreshold="0" maxstrength="15">
+    <Effect minstrength="0" maxstrength="15" strengthchange="-1" resistancefor="adrenalinerush" minresistance="1" maxresistance="1" minvitalitydecrease="0" maxvitalitydecrease="5" minscreendistort="0.0" maxscreendistort="5.0" minscreenblur="0.0" maxscreenblur="5.0" minchromaticaberration="0.0" maxchromaticaberration="5.0" minradialdistort="0.0" maxradialdistort="5.0">
+      <StatusEffect target="Character" setvalue="true">
+        <Affliction identifier="stun" amount="5" />
+      </StatusEffect>
+      <StatusEffect target="Character" setvalue="true" duration="15" delay="15">
+        <ReduceAffliction identifier="adrenalinerush" amount="100" />
+      </StatusEffect>
+    </Effect>
+  </Affliction>
+</Afflictions>

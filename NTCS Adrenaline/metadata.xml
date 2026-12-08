@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--  Metadata file for Barotrauma Modding Tool  -->
+<metadata>
+  <settings>
+  </settings>
+  <meta>
+    <author>BigEvilGreenBean</author>
+    <id>BigEvilGreenBean.NTCS_ADRENALINE</id>
+  </meta>
+  <dependencies>
+    <requiredAnyOrder name="Neurotrauma CS" steamID="3744761298" />
+    <conflict name="Deprecated Neurotrauma Lua" steamID="3190189044" message="Remove deprecated Neurotrauma Lua" level="error" />
+    <conflict name="Deprecated Neurotrauma" steamID="2776270649" message="Remove deprecated Neurotrauma" level="error" />
+  </dependencies>
+</metadata>
