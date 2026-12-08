@@ -379,38 +379,35 @@ end
 local BoneDamage = AfflictionBuilder:New("bonedamage"):SetUpdateAction(
     function(C, Identifier, Limb, DeltaT)
 
+        -- Does not progress in Stasis
         if C:GetBoolStat("stasis") then return end
 
-        local Sepsis = C:GetAfflictionStrength("sepsis")
-        local Hypoxemia = C:GetAfflictionStrength("hypoxemia")
-        local Radiation = C:GetAfflictionStrength("radiationsickness")
-        local Kidney = C:GetAfflictionStrength("kidneydamage")
+        local Strength = C:GetAfflictionStrength(Identifier)
 
-        local GainMultiplier = NTCS.NTC.GetMultiplier(C.Human, "bonedamagegain")
+        if Strength <= 0 then return end
 
-        local Strength = NTCS.HF.OrganDamageCalc(
-			C,
-			C:GetAfflictionStrength("bonedamage")
-				+ GainMultiplier
-					* (Sepsis / 500 + Hypoxemia / 1000 + math.max(Radiation - 25, 0) / 600)
-					* DeltaT,
-			DeltaT,
-			false
-		)
+        -- Passive Regeneration
+        Strength = NTCS.HF.OrganDamageCalc(C, Strength, DeltaT)
 
+        -- Bone Regeneration
         local BoneGrowthCount = C:GetFloatStat("bonegrowthCount")
 
         if Strength < 90 then
-            Strength = Strength - (BoneGrowthCount * 0.3) * DeltaT
+            Strength = Strength - BoneGrowthCount * 0.3 * DeltaT
         elseif BoneGrowthCount + CyberLimbsCount(C) >= 6 then
             Strength = Strength - 2 * DeltaT
         end
 
-        if Kidney > 70 then
-            Strength = Strength + (Kidney - 70) / 30 * 0.15 * DeltaT
-        end
+        C:SetAffliction(Identifier, math.max(0, Strength))
 
-        C:SetAffliction("bonedamage", math.max(0, Strength))
+        -- Fractures
+        if Strength <= 90 then return end
+
+        for _, limb in ipairs(NTCS.HF.LimbsToCheck) do
+            if NTCS.HF.Chance(0.01) then
+                NTCS.HF.BreakLimb(C.Human, limb)
+            end
+        end
 
     end):Build()
 
