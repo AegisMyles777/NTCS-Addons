@@ -1,7 +1,8 @@
 NTCS_Symbiote = {}
 NTCS_Symbiote.Name="Symbiote"
-NTCS_Symbiote.Version = "A1.0.0"
-NTCS_Symbiote.VersionNum = 01000000
+NTCS_Symbiote.Version = "1.0.2"
+-- if someone is wondering, the last digit is for hotfix version number like 1.0.2h1 would be 01000021
+NTCS_Symbiote.VersionNum = 01000020
 NTCS_Symbiote.Path = table.pack(...)[1]
 
 -- Initialise C# Classes needed
