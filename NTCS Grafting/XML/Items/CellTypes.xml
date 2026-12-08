@@ -122,8 +122,8 @@
         <Price baseprice="120" soldbydefault="false" />
 
         <Deconstruct time="120" requireddeconstructor="AlienIncubator">
-            <Item identifier="broodmotherLiverAegis" requiredotheritem="livertransplant" />
-            <Item identifier="broodmotherLiverAegis" requiredotheritem="livertransplant_q1" />
+            <Item identifier="Liver_Broodmother" requiredotheritem="livertransplant" />
+            <Item identifier="Liver_Broodmother" requiredotheritem="livertransplant_q1" />
         </Deconstruct>
 
         <InventoryIcon texture="%ModDir%/Images/Cells.png" sourcerect="794,388,209,183" origin="0.5,0.5" />
@@ -135,8 +135,8 @@
         <Price baseprice="100" soldbydefault="false" />
 
         <Deconstruct time="120" requireddeconstructor="AlienIncubator">
-            <Item identifier="huskHeartAegis" requiredotheritem="hearttransplant" />
-            <Item identifier="huskHeartAegis" requiredotheritem="hearttransplant_q1" />
+            <Item identifier="Heart_Husk" requiredotheritem="hearttransplant" />
+            <Item identifier="Heart_Husk" requiredotheritem="hearttransplant_q1" />
         </Deconstruct>
 
         <InventoryIcon texture="%ModDir%/Images/Cells.png" sourcerect="556,398,187,172" origin="0.5,0.5" />
@@ -148,8 +148,8 @@
         <Price baseprice="250" soldbydefault="false" />
 
         <Deconstruct time="120" requireddeconstructor="AlienIncubator">
-            <Item identifier="latcherHeartAegis" requiredotheritem="hearttransplant" />
-            <Item identifier="latcherHeartAegis" requiredotheritem="hearttransplant_q1" />
+            <Item identifier="Heart_Latcher" requiredotheritem="hearttransplant" />
+            <Item identifier="Heart_Latcher" requiredotheritem="hearttransplant_q1" />
         </Deconstruct>
 
         <InventoryIcon texture="%ModDir%/Images/Cells.png" sourcerect="545,579,204,239" origin="0.5,0.5" />
@@ -161,8 +161,8 @@
         <Price baseprice="100" soldbydefault="false" />
 
         <Deconstruct time="120" requireddeconstructor="AlienIncubator">
-            <Item identifier="mantisLiverAegis" requiredotheritem="livertransplant" />
-            <Item identifier="mantisLiverAegis" requiredotheritem="livertransplant_q1" />
+            <Item identifier="Liver_Mantis" requiredotheritem="livertransplant" />
+            <Item identifier="Liver_Mantis" requiredotheritem="livertransplant_q1" />
         </Deconstruct>
 
         <InventoryIcon texture="%ModDir%/Images/Cells.png" sourcerect="286,395,198,202" origin="0.5,0.5" />
@@ -174,8 +174,8 @@
         <Price baseprice="120" soldbydefault="false" />
 
         <Deconstruct time="120" requireddeconstructor="AlienIncubator">
-            <Item identifier="viperlingLiverAegis" requiredotheritem="livertransplant" />
-            <Item identifier="viperlingLiverAegis" requiredotheritem="livertransplant_q1" />
+            <Item identifier="Liver_Viperling" requiredotheritem="livertransplant" />
+            <Item identifier="Liver_Viperling" requiredotheritem="livertransplant_q1" />
         </Deconstruct>
 
         <InventoryIcon texture="%ModDir%/Images/Cells.png" sourcerect="42,416,191,168" origin="0.5,0.5" />

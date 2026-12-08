@@ -169,4 +169,25 @@
 
   <!-- HUI Buttons -->
   <nt_huibutton_enabled_eyescalpel>Swap or remove the eyes from the patient's head.</nt_huibutton_enabled_eyescalpel>
+
+  <!-- ================================================= Eyes Config Entries ================================================= -->
+  <!-- Default Light Level -->
+  <ntconfigname.lightBoost>Default Light Level</ntconfigname.lightBoost>
+  <ntconfigdescription.lightBoost>Modifies the amount of light (RGBA alpha value) each eye has.\n\n‖color:gui.orange‖'cl_reloadlua' is required to take effect.‖end‖</ntconfigdescription.lightBoost>
+
+  <!-- Eye Biological Damage Multiplier -->
+  <ntconfigname.eyeDamageMultiplier>Eye Biological Damage Multiplier</ntconfigname.eyeDamageMultiplier>
+  <ntconfigdescription.eyeDamageMultiplier>‖color:gui.green‖Disable biological eye damage by setting this value to 0.‖end‖\n\nMultiplies the biological eye damage amount by the number set.</ntconfigdescription.eyeDamageMultiplier>
+
+  <!-- Eye Pressure Damage Multiplier -->
+  <ntconfigname.pressureDamageMultiplier>Eye Pressure Damage Multiplier</ntconfigname.pressureDamageMultiplier>
+  <ntconfigdescription.pressureDamageMultiplier>‖color:gui.green‖Disable water pressure eye damage by setting this value to 0.‖end‖\n\nMultiplies the water pressure eye damage amount by the number set.</ntconfigdescription.pressureDamageMultiplier>
+
+  <!-- Cataract Chance Multiplier -->
+  <ntconfigname.cataractChanceMultiplier>Cataract Chance Multiplier</ntconfigname.cataractChanceMultiplier>
+  <ntconfigdescription.cataractChanceMultiplier>‖color:gui.green‖Disable cataracts by setting this value to 0.‖end‖\n\nMultiplies the cataract chance value (0.03) by the number set.</ntconfigdescription.cataractChanceMultiplier>
+
+  <!-- Disable Retinopathy -->
+  <ntconfigname.disableRetinopathy>Disable Retinopathy</ntconfigname.disableRetinopathy>
+  <ntconfigdescription.disableRetinopathy>Disables the retinopathy chance upon having a dead eye.</ntconfigdescription.disableRetinopathy>
 </infotexts>

@@ -114,18 +114,18 @@ end
 
 Timer.Wait(function()
     NTCS_Infections.Viruses = {
-        europancough = NTCS_Infections.VirusInfo(1, "NTI_europanChance", 0.4, 0.05, {afremdesivir = 1/10}, NTCS_Infections.med_viral, 0.6, 1, "europanviralunk", "afeuropanvac", "europancough"),
-        influenza = NTCS_Infections.VirusInfo(2, "NTI_influenzaChance", 0.35, 0.05, {afzincsupplement = 4/5}, NTCS_Infections.med_viral, 0.4, 0.9, "fluviralunk", "affluvac", "influenza"),
-        commoncold = NTCS_Infections.VirusInfo(3, "NTI_coldChance", 0.3, 0.05, {afzincsupplement = 3/4}, NTCS_Infections.med_viral, 0.2, 0.8, "coldviralunk", "NONE", "commoncold"),
+        europancough = NTCS_Infections.VirusInfo(1, "NTCS_Infections_europanChance ", 0.4, 0.05, {afremdesivir = 1/10}, NTCS_Infections.med_viral, 0.6, 1, "europanviralunk", "afeuropanvac", "europancough"),
+        influenza = NTCS_Infections.VirusInfo(2, "NTCS_Infections_influenzaChance", 0.35, 0.05, {afzincsupplement = 4/5}, NTCS_Infections.med_viral, 0.4, 0.9, "fluviralunk", "affluvac", "influenza"),
+        commoncold = NTCS_Infections.VirusInfo(3, "NTCS_Infections_coldChance", 0.3, 0.05, {afzincsupplement = 3/4}, NTCS_Infections.med_viral, 0.2, 0.8, "coldviralunk", "NONE", "commoncold"),
     }
 
     NTCS_Infections.Bacterias = {
-        limbstaph = NTCS_Infections.BacteriaInfo(1, "bloodstaph", "NTI_staphPrevalence", 0.5, 0.05, NTCS_Infections.anti_staph, "staphtubeunk", "afstaphvac", "limbmrsa"),
-        limbstrep = NTCS_Infections.BacteriaInfo(2, "bloodstrep", "NTI_strepPrevalence", 0.5, 0.05, NTCS_Infections.anti_strep, "streptubeunk", "afstrepvac", "NONE"),
-        limbprovo = NTCS_Infections.BacteriaInfo(3, "bloodprovo", "NTI_provoPrevalence", 0.5, 0.05, NTCS_Infections.anti_provo, "provotubeunk", "afprovovac", "NONE"),
-        limbpseudo = NTCS_Infections.BacteriaInfo(4, "bloodpseudo", "NTI_pseudoPrevalence", 0.5, 0.05, NTCS_Infections.anti_pseudo, "pseudotubeunk", "afpseudovac", "NONE"),
-        limbaero = NTCS_Infections.BacteriaInfo(5, "bloodaero", "NTI_aeroPrevalence", 0.5, 0.05, NTCS_Infections.anti_aero, "aerotubeunk", "afaerovac", "NONE"),
-        limbmrsa = NTCS_Infections.BacteriaInfo(6, "bloodmrsa", "NTI_mrsaPrevalence", 0.5, 0.05, NTCS_Infections.anti_mrsa, "mrsatubeunk", "afstaphvac", "NONE"),
+        limbstaph = NTCS_Infections.BacteriaInfo(1, "bloodstaph", "NTCS_Infections_staphPrevalence", 0.5, 0.05, NTCS_Infections.anti_staph, "staphtubeunk", "afstaphvac", "limbmrsa"),
+        limbstrep = NTCS_Infections.BacteriaInfo(2, "bloodstrep", "NTCS_Infections_strepPrevalence", 0.5, 0.05, NTCS_Infections.anti_strep, "streptubeunk", "afstrepvac", "NONE"),
+        limbprovo = NTCS_Infections.BacteriaInfo(3, "bloodprovo", "NTCS_Infections_provoPrevalence", 0.5, 0.05, NTCS_Infections.anti_provo, "provotubeunk", "afprovovac", "NONE"),
+        limbpseudo = NTCS_Infections.BacteriaInfo(4, "bloodpseudo", "NTCS_Infections_pseudoPrevalence", 0.5, 0.05, NTCS_Infections.anti_pseudo, "pseudotubeunk", "afpseudovac", "NONE"),
+        limbaero = NTCS_Infections.BacteriaInfo(5, "bloodaero", "NTCS_Infections_aeroPrevalence", 0.5, 0.05, NTCS_Infections.anti_aero, "aerotubeunk", "afaerovac", "NONE"),
+        limbmrsa = NTCS_Infections.BacteriaInfo(6, "bloodmrsa", "NTCS_Infections_mrsaPrevalence", 0.5, 0.05, NTCS_Infections.anti_mrsa, "mrsatubeunk", "afstaphvac", "NONE"),
     }
 
     NTCS_Infections.BacteriasIndex = {}
@@ -324,7 +324,7 @@ function NTCS_Infections.InfectCharacterBacteria(character, limb, bacteria, seve
     local truename = bacteria
 
     if mrrisk > 0 and mrname ~= "NONE" then
-        if NTCS.HF.Chance(NTCS.Config.Get("NTI_mrChance", 1) * (mrrisk / 100)) then
+        if NTCS.HF.Chance(NTCS.Config.Get("NTCS_Infections_mrChance", 1) * (mrrisk / 100)) then
             truename = mrname
         end
     end

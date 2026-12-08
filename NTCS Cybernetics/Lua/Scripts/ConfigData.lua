@@ -6,8 +6,8 @@ NTCS_Cybernetics.ConfigData = {
 		default = 1,
 		range = { 0, 5 },
 		type = "float",
-		difficultyCharacteristics = { multiplier = 0.5, max = 2 },
 		group = true,
+		resettable = true,
 	},
 
 	NTCS_Cybernetics_cyberpsychosisChance = {
@@ -16,8 +16,8 @@ NTCS_Cybernetics.ConfigData = {
 		default = 1,
 		range = { 0, 1 },
 		type = "float",
-		difficultyCharacteristics = { multiplier = 0.5, max = 2 },
 		group = true,
+		resettable = true,
 	},
 
 	NTCS_Cybernetics_cyberarmSpeed = {
@@ -26,8 +26,8 @@ NTCS_Cybernetics.ConfigData = {
 		default = 1,
 		range = { 0, 2 },
 		type = "float",
-		difficultyCharacteristics = { multiplier = 0.5, max = 2 },
 		group = true,
+		resettable = true,
 	},
 	
 	NTCS_Cybernetics_cyberlegSpeed = {
@@ -36,8 +36,8 @@ NTCS_Cybernetics.ConfigData = {
 		default = 1,
 		range = { 0, 2 },
 		type = "float",
-		difficultyCharacteristics = { multiplier = 0.5, max = 2 },
 		group = true,
+		resettable = true,
 	},
 }
 
