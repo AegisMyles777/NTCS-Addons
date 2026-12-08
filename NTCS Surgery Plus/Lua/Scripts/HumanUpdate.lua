@@ -69,10 +69,10 @@ function NTCS_SurgeryPlus.PreUpdateHuman(character)
 
 				-- inner wear sterile? +40
 				charSterility = charSterility
-					+ 40 * NTCS.HF.BoolToNum(HF.ItemHasTag(HF.GetItemInInnerWear(targetcharacter), "sterile"))
+					+ 40 * NTCS.HF.BoolToNum(NTCS.HF.ItemHasTag(NTCS.HF.GetItemInInnerWear(targetcharacter), "sterile"))
 				-- headwear sterile? +40
 				charSterility = charSterility
-					+ 40 * NTCS.HF.BoolToNum(HF.ItemHasTag(HF.GetItemInHeadWear(targetcharacter), "sterile"))
+					+ 40 * NTCS.HF.BoolToNum(NTCS.HF.ItemHasTag(NTCS.HF.GetItemInHeadWear(targetcharacter), "sterile"))
 				-- add sterility from Ultrasonic Cleaner perk
 				if NTCS.HF.HasTalent(character, "ntsp_ultrasoniccleaner") then
 					charSterility = charSterility + 30
