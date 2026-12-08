@@ -244,6 +244,16 @@ itemLoader:Override("screwdriver", function (d)
 	Screwdriver(d)
 end)
 
+itemLoader:Override("screwdriverhardened", function (d)
+	itemLoader:CallPrevious("screwdriverhardened", d)
+	Screwdriver(d)
+end)
+
+itemLoader:Override("screwdriverdementonite", function (d)
+	itemLoader:CallPrevious("screwdriverdementonite", d)
+	Screwdriver(d)
+end)
+
 -- TO DO
 -- ADD THE REPAIR PACKS SCREWDRIVER FUNCTIONALITY
 -- TO DO
