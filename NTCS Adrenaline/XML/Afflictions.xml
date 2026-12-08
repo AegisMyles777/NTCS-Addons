@@ -30,7 +30,7 @@
           <Conditional heartdamage="gt 70" />
           <ReduceAffliction identifier="adrenalinerush" amount="999" />
           <Affliction identifier="adrenalineNO" amount="20" />
-          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+          <sound file="%ModDir%/Sounds//heartbeat-in-ears.ogg" volume="100" loop="false" />
         </StatusEffect>
         <StatusEffect target="Character" disabledeltatime="true">
           <Conditional adrenalineSTOCK="lt 5" />
@@ -38,7 +38,7 @@
           <Affliction identifier="adrenalineNO" amount="20" />
           <Affliction identifier="heartdamage" amount="5" probability="0.05" />
           <Affliction identifier="heartdamage" amount="5" probability="0.05" />
-          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+          <sound file="%ModDir%/Sounds//heartbeat-in-ears.ogg" volume="100" loop="false" />
         </StatusEffect>
         <StatusEffect target="Character">
           <TriggerAnimation Type="Walk" filename="VigorousWalk" priority="4" ExpectedSpecies="Human" />
@@ -70,7 +70,7 @@
           <Conditional heartdamage="gt 70" />
           <ReduceAffliction identifier="adrenalinerush" amount="999" />
           <Affliction identifier="adrenalineNO" amount="20" />
-          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+          <sound file="%ModDir%/Sounds/heartbeat-in-ears.ogg" volume="100" loop="false" />
         </StatusEffect>
         <StatusEffect target="Character" disabledeltatime="true">
           <Conditional adrenalineSTOCK="lt 5" />
@@ -78,7 +78,7 @@
           <Affliction identifier="adrenalineNO" amount="20" />
           <Affliction identifier="heartdamage" amount="5" probability="0.25" />
           <Affliction identifier="heartdamage" amount="5" probability="0.25" />
-          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+          <sound file="%ModDir%/Sounds/heartbeat-in-ears.ogg" volume="100" loop="false" />
         </StatusEffect>
         <StatusEffect target="Character">
           <TriggerAnimation Type="Walk" filename="VigorousWalk" priority="4" ExpectedSpecies="Human" />
@@ -114,7 +114,7 @@
           <Conditional heartdamage="gt 70" />
           <ReduceAffliction identifier="adrenalinerush" amount="999" />
           <Affliction identifier="adrenalineNO" amount="20" />
-          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+          <sound file="%ModDir%/Sounds/heartbeat-in-ears.ogg" volume="100" loop="false" />
         </StatusEffect>
         <StatusEffect target="Character" disabledeltatime="true">
           <Conditional adrenalineSTOCK="lt 5" />
@@ -122,7 +122,7 @@
           <Affliction identifier="adrenalineNO" amount="20" />
           <Affliction identifier="heartdamage" amount="5" probability="0.5" />
           <Affliction identifier="heartdamage" amount="5" probability="0.5" />
-          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+          <sound file="%ModDir%/Sounds/heartbeat-in-ears.ogg" volume="100" loop="false" />
         </StatusEffect>
         <StatusEffect target="Character">
           <TriggerAnimation Type="Walk" filename="VigorousWalk" priority="4" ExpectedSpecies="Human" />
@@ -158,7 +158,7 @@
           <Conditional heartdamage="gt 70" />
           <ReduceAffliction identifier="adrenalinerush" amount="999" />
           <Affliction identifier="adrenalineNO" amount="20" />
-          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+          <sound file="%ModDir%/Sounds//heartbeat-in-ears.ogg" volume="100" loop="false" />
         </StatusEffect>
         <StatusEffect target="Character" disabledeltatime="true">
           <Conditional adrenalineSTOCK="lt 5" />
@@ -166,7 +166,7 @@
           <Affliction identifier="adrenalineNO" amount="20" />
           <Affliction identifier="heartdamage" amount="8" probability="0.5" />
           <Affliction identifier="heartdamage" amount="8" probability="0.5" />
-          <sound file="%ModDir%/heartbeat-in-ears.ogg" volume="100" loop="false" />
+          <sound file="%ModDir%/Sounds//heartbeat-in-ears.ogg" volume="100" loop="false" />
         </StatusEffect>
         <StatusEffect target="Character">
           <TriggerAnimation Type="Walk" filename="VigorousWalk" priority="4" ExpectedSpecies="Human" />
@@ -178,7 +178,7 @@
       <PeriodicEffect minstrength="75" maxstrength="100" mininterval="1" maxinterval="30">
         <StatusEffect target="Character">
           <Affliction identifier="heartdamage" amount="1.5" />
-          <sound file="%ModDir%/heartbeatloop.ogg" volume="100" loop="false" />
+          <sound file="%ModDir%/Sounds//heartbeatloop.ogg" volume="100" loop="false" />
         </StatusEffect>
       </PeriodicEffect>
       <Icon texture="Content/UI/TalentsIcons4.png" sourcerect="768,256,128,128" color="0,198,221,255" origin="0,0" />
