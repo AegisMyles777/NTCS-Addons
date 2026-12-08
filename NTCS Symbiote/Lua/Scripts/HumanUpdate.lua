@@ -22,7 +22,8 @@ Timer.Wait(function()
         if C:GetBoolStat("stasis") then return end
 
         local CurrentStrength = C:GetAfflictionStrength(Identifier)
-        local StrengthIncrease = NTCS.HF.Clamp(CurrentStrength - 0.5 * DeltaT, 0, 100)
+        -- moved the xml decay here
+        local StrengthIncrease = NTCS.HF.Clamp(CurrentStrength - 1 * DeltaT, 0, 100)
         local HuskHealth = C:GetAfflictionStrength("surgery_huskhealth")
 
         C:SetAffliction(Identifier, StrengthIncrease);
@@ -141,11 +142,8 @@ Timer.Wait(function()
     -- Make Symbiosis treat Neurotrauma afflictions
     local HuskSymbiosis = AfflictionBuilder:New("husksymbiosis"):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
 
-        -- Stasis check
-        if C:GetBoolStat("stasis") then 
-            C:SetAffliction(Identifier, 0)
-            return 
-        end
+        -- Does not progress in stasis
+        if C:GetBoolStat("stasis") then return end
 
         -- Symbiosis Check
         if C:GetAfflictionStrength(Identifier) < 1 then return end
@@ -198,11 +196,8 @@ Timer.Wait(function()
     -- Husk Stasis
     local HuskStasis = AfflictionBuilder:New("huskstasis"):SetUpdateAction(function(C, Identifier, Limb, DeltaT)
 
-        -- Stasis check
-        if C:GetBoolStat("stasis") then 
-            C:SetAffliction(Identifier, 0)
-            return 
-        end
+        -- Does not progress in stasis
+        if C:GetBoolStat("stasis") then return end
 
         -- HuskStasis Check
         if C:GetAfflictionStrength(Identifier) < 1 then return end

@@ -8,8 +8,8 @@ NTCS_Symbiote.Path = table.pack(...)[1]
 dofile(NTCS_Symbiote.Path.."/Lua/Library/NeurotraumaLib.lua")
 NTCS.Info.RegisterAddon(NTCS_Symbiote)
 
-local NTLuaEnabledMsg = "Error loading NTCS Cybernetics: Lua Neurotrauma is enabled!"
-local NTCSNotEnabledMsg = "Error loading NTCS Cybernetics: It appears Neurotrauma CS isn't loaded!"
+local NTLuaEnabledMsg = "Error loading NTCS Symbiote: Lua Neurotrauma is enabled!"
+local NTCSNotEnabledMsg = "Error loading NTCS Symbiote: It appears Neurotrauma CS isn't loaded!"
 
 -- Serverside + Singleplayer code
 if (Game.IsMultiplayer and SERVER) or not Game.IsMultiplayer then

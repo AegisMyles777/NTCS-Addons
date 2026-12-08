@@ -15,6 +15,8 @@ Timer.Wait(function()
         local targetCharacter = d.target.Human
         local targetLimb = d.targetLimb
 
+        if not targetLimb then return end
+
         local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
 
         -- If not on the torso, tap out
@@ -53,14 +55,7 @@ Timer.Wait(function()
                         hitLimb = LimbType.LeftArm 
                     end
 
-                    NTCS.HF.AddAfflictionLimb(usingCharacter, "bleeding", hitLimb, 5)
-                    NTCS.HF.AddAfflictionLimb(usingCharacter, "bitewounds", hitLimb, 10)
-                    NTCS.HF.AddAffliction(usingCharacter, "stun", 0.2)
-
-                    -- 20% chance of getting the unfortunate soul holding the scalpel infected
-                    if NTCS.HF.Chance(0.2) then
-                        NTCS.HF.AddAffliction(usingCharacter, "huskinfection", 1)
-                    end
+                    NTCS_Symbiote.HF.ParasiteBite(usingCharacter, hitLimb)
                     
                     NTCS.HF.GiveItem(targetCharacter, "ntsfx_huskhurt")
                 else
@@ -86,6 +81,9 @@ Timer.Wait(function()
         local usingCharacter = d.user.Human
         local targetCharacter = d.target.Human
         local targetLimb = d.targetLimb
+
+        -- No limb when used from the prosthetic menu
+        if not targetLimb then return end
 
         local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
 
@@ -134,6 +132,9 @@ Timer.Wait(function()
         local targetCharacter = d.target.Human
         local targetLimb = d.targetLimb
 
+        -- No limb when used from the prosthetic menu
+        if not targetLimb then return end
+
         local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
 
         -- If not on the torso, tap out
@@ -173,10 +174,19 @@ Timer.Wait(function()
         local targetCharacter = d.target.Human
         local targetLimb = d.targetLimb
 
+        -- No limb when used from the prosthetic menu: use the normal defibrillator
+        if not targetLimb then
+            itemLoader:CallPrevious(OriginalItemFunction, d)
+            return
+        end
+
         local limbtype = NTCS.HF.NormalizeLimbType(targetLimb.type)
 
-        -- If not on the torso, tap out
-        if limbtype ~= LimbType.Torso then return end
+        -- If not on the torso, use the normal defibrillator
+        if limbtype ~= LimbType.Torso then
+            itemLoader:CallPrevious(OriginalItemFunction, d)
+            return
+        end
     
         local HuskHealth = NTCS.HF.GetAfflictionStrength(targetCharacter,"surgery_huskhealth")
 
@@ -187,6 +197,10 @@ Timer.Wait(function()
                 return 
             end
 
+            if item.Condition <= 0 then return end
+            item.Condition = 0
+            Timer.Wait(function() item.Condition = 100 end, 5000)
+
             local CalyxanideStrength = NTCS.HF.GetAfflictionStrength(targetCharacter,"af_calyxanide")
 
             if CalyxanideStrength < 0.1 and HuskHealth > 20 then
@@ -195,37 +209,22 @@ Timer.Wait(function()
                 if NTCS.HF.Chance(0.3) then
                     -- we're doing the funny double traumatic amputation now
                     if not NTCS.HF.LimbIsAmputated(usingCharacter, LimbType.RightArm) then
-                        NTCS.HF.TraumamputateLimb(usingCharacter, LimbType.RightArm) 
+                        NTCS.HF.AmputateLimbAndGenerateItem(usingCharacter, LimbType.RightArm, usingCharacter, true)
                     end
 
                     if not NTCS.HF.LimbIsAmputated(usingCharacter, LimbType.LeftArm) then
-                        NTCS.HF.TraumamputateLimb(usingCharacter, LimbType.LeftArm) 
+                        NTCS.HF.AmputateLimbAndGenerateItem(usingCharacter, LimbType.LeftArm, usingCharacter, true)
                     end
                     
                     NTCS.HF.GiveItem(targetCharacter,"ntsfx_huskhurt") 
                 else
-                    -- determine what limb is being retaliated against
-                    local hitLimb = LimbType.RightArm
+                    -- bites a random arm
+                    local preferredArm = LimbType.RightArm
                     if NTCS.HF.Chance(0.5) then 
-                        hitLimb = LimbType.LeftArm 
+                        preferredArm = LimbType.LeftArm 
                     end
 
-                    if NTCS.HF.LimbIsAmputated(usingCharacter, LimbType.RightArm) then 
-                        hitLimb = LimbType.LeftArm 
-                    end
-
-                    if NTCS.HF.LimbIsAmputated(usingCharacter, LimbType.LeftArm) then 
-                        hitLimb = LimbType.RightArm 
-                    end
-
-                    NTCS.HF.AddAfflictionLimb(usingCharacter,"bleeding",hitLimb,5)
-                    NTCS.HF.AddAfflictionLimb(usingCharacter,"bitewounds",hitLimb,10)
-                    NTCS.HF.AddAffliction(usingCharacter,"stun",0.2)
-
-                    -- 20% chance of getting the unfortunate soul holding the defib infected
-                    if NTCS.HF.Chance(0.2) then
-                        NTCS.HF.AddAffliction(usingCharacter, "huskinfection", 1)
-                    end
+                    NTCS_Symbiote.HF.ParasiteBite(usingCharacter, preferredArm)
                 end
 
                 NTCS.HF.GiveItem(targetCharacter,"ntsfx_huskhurt")

@@ -17,7 +17,7 @@
       showiconthreshold="999"
       maxstrength="100">
 
-      <Effect minstrength="0" maxstrength="600" strengthchange="-0.5" resistancefor="huskinfection" minresistance="0.99" maxresistance="0.99" />
+      <Effect minstrength="0" maxstrength="600" resistancefor="huskinfection" minresistance="0.99" maxresistance="0.99" />
 
       <icon texture="Content/UI/MainIconsAtlas.png" sourcerect="384,896,128,128" color="10,193,114,255" origin="0,0" />
     </Affliction>
