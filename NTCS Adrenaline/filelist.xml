@@ -1,12 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="NTCS Adrenaline" modversion="1.0.0h0" corepackage="False" steamworkshopid="3462275186" gameversion="1.8.6.2">
-  
+<contentpackage name="NTCS Adrenaline" modversion="1.0.0h0" corepackage="False" steamworkshopid="3852775218" gameversion="1.15.34.1" AccentColor="{R:255 G:255 B:255 A:255}">
   <Character file="%ModDir%/XML/Human.xml" />
   <Afflictions file="%ModDir%/XML/Afflictions.xml" />
   <Item file="%ModDir%/XML/ItemOverrides.xml" />
-
-  <!-- Localizations -->
   <Text file="%ModDir%/Localization/English/English.xml" />
   <Text file="%ModDir%/Localization/Russian/Russian.xml" />
-  
 </contentpackage>

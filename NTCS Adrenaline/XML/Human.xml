@@ -40,7 +40,7 @@
     
     <names path="Content/Characters/Human/names.xml" />
 	<!-- Leaving this to default will cause issues. Be explicit -->
-    <ragdolls folder="%ModDir%/XML/Ragdolls" />
+    <ragdolls folder="%ModDir:3744761298%/Characters/Human/Ragdolls" />
     <animations folder="Content/Characters/Human/Animations" />
 
     <!-- Adrenaline Tweaks -->
