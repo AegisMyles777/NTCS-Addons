@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Override>
+
   <Item name="" identifier="adrenaline" category="Medical,Material" maxstacksize="32" maxstacksizecharacterinventory="8" cargocontaineridentifier="mediccrate" Tags="smallitem,chem,medical,syringe" useinhealthinterface="true" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="medfabcab" secondary="medcontainer" />
@@ -30,7 +31,7 @@
         <Affliction identifier="adrenalineSTOCK" amount="1.5" />
       </StatusEffect>
       <StatusEffect statuseffecttags="medical" type="OnSuccess" delay="8" target="UseTarget" duration="10.0">
-        <Affliction identifier="nausea" amount="2.0" />
+        <Affliction identifier="nausea_nt" amount="2.0" />
         <Affliction identifier="organdamage" amount="1.0" />
       </StatusEffect>
       <!-- Remove the item when fully used -->
@@ -40,4 +41,5 @@
     </MeleeWeapon>
     <Projectile characterusable="false" launchimpulse="18.0" sticktocharacters="false" launchrotation="-90" inheritstatuseffectsfrom="MeleeWeapon" inheritrequiredskillsfrom="MeleeWeapon" />
   </Item>
+
 </Override>

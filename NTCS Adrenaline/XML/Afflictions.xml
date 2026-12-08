@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Afflictions>
   <Override>
+  
     <Affliction identifier="adrenalinerush" type="adrenaline" isbuff="true" limbspecific="false" indicatorlimb="Torso" maxstrength="100">
       <Description textidentifier="afflictiondescription.adrenalinerush.self" target="Self" />
       <Description textidentifier="afflictiondescription.adrenalinerush" target="OtherCharacter " />
@@ -129,7 +130,7 @@
         <AbilityFlag flagtype="AlwaysStayConscious" />
         <AbilityFlag flagtype="MoveNormallyWhileDragging" />
       </Effect>
-      <Effect minstrength="75" maxstrength="100" strengthchange="-1" resistancefor="stun,pain,sym_unconsciousness" minresistance="1" maxresistance="1" minchromaticaberration="0.35" maxchromaticaberration="0.5" minradialdistort="0.35" maxradialdistort="0.5" minfacetint="205,0,0,75" maxfacetint="255,0,0,100" minspeedmultiplier="1.75" maxspeedmultiplier="2.0" minbodytint="205,0,0,75" maxbodytint="255,0,0,100">
+      <Effect minstrength="75" maxstrength="100" strengthchange="-1" resistancefor="stun,pain,unconsciousness" minresistance="1" maxresistance="1" minchromaticaberration="0.35" maxchromaticaberration="0.5" minradialdistort="0.35" maxradialdistort="0.5" minfacetint="205,0,0,75" maxfacetint="255,0,0,100" minspeedmultiplier="1.75" maxspeedmultiplier="2.0" minbodytint="205,0,0,75" maxbodytint="255,0,0,100">
         <!-- Повышалки -->
         <StatValue stattype="MeleeAttackMultiplier" minvalue="0.5" maxvalue="1" />
         <StatValue stattype="MeleeAttackSpeed" minvalue="0.5" maxvalue="1" />
@@ -186,6 +187,7 @@
   <Affliction identifier="adrenalineSTOCK" name="Adrenaline reserve" limbspecific="false" indicatorlimb="Torso" activationthreshold="0" isbuff="true" showinhealthscannerthreshold="0" showiconthreshold="300" maxstrength="210">
     <Effect minstrength="0" maxstrength="210" />
   </Affliction>
+
   <Affliction identifier="adrenalineNO" name="Exhaustion" description="Your body is overworked" limbspecific="false" indicatorlimb="Torso" activationthreshold="0" showinhealthscannerthreshold="0" showiconthreshold="0" maxstrength="15">
     <Effect minstrength="0" maxstrength="15" strengthchange="-1" resistancefor="adrenalinerush" minresistance="1" maxresistance="1" minvitalitydecrease="0" maxvitalitydecrease="5" minscreendistort="0.0" maxscreendistort="5.0" minscreenblur="0.0" maxscreenblur="5.0" minchromaticaberration="0.0" maxchromaticaberration="5.0" minradialdistort="0.0" maxradialdistort="5.0">
       <StatusEffect target="Character" setvalue="true">
@@ -196,4 +198,5 @@
       </StatusEffect>
     </Effect>
   </Affliction>
+
 </Afflictions>
