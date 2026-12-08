@@ -116,7 +116,7 @@ local function CauseCataracts(C, Identifier, Limb)
 		)
 	then
 		--get cataractChance from config
-		local cataractChance = 0.03 * NTCS.Config.Get("NTEYE_cataractChanceMultiplier", 1) -- 0.03% chance to cause cataracts on default
+		local cataractChance = 0.03 * NTCS.Config.Get("NTCS_Eyes_cataractChanceMultiplier", 1) -- 0.03% chance to cause cataracts on default
 		if NTCS.HF.Chance(cataractChance) then
 			if NTCS_Eyes.HasEyes(character) then
 				NTCS.HF.AddAfflictionLimb(character, "mc_cataract", Limb, 1)
@@ -131,7 +131,7 @@ local function CauseCataracts(C, Identifier, Limb)
 		)
 	then
 		--get cataractChance from config
-		local cataractChance = 0.06 * NTCS.Config.Get("NTEYE_cataractChanceMultiplier", 1)
+		local cataractChance = 0.06 * NTCS.Config.Get("NTCS_Eyes_cataractChanceMultiplier", 1)
 		if NTCS.HF.Chance(cataractChance) then
 			if NTCS_Eyes.HasEyes(character) then
 				NTCS.HF.AddAfflictionLimb(character, "mc_cataract", Limb, 1)
@@ -311,7 +311,7 @@ local DeadEye = AfflictionBuilder:New("mc_deadeye"):SetUpdateAction(function(C, 
 	if C:GetBoolStat("stasis") then return end
 
 	--give retinopathy if it is enabled and there is a dead eye
-	if C:GetAfflictionStrength(Identifier) > 0 and not NTCS.Config.Get("NTEYE_disableRetinopathy", false) then
+	if C:GetAfflictionStrength(Identifier) > 0 and not NTCS.Config.Get("NTCS_Eyes_disableRetinopathy", false) then
 		if NTCS.HF.Chance(0.007) then -- 0.7% chance to cause retinopathy
 			NTCS.HF.AddAfflictionLimb(character, "mc_retinopathy", LimbType.Head, 1)
 		end
@@ -403,13 +403,13 @@ local DmHuman = AfflictionBuilder:New("dm_human"):SetUpdateAction(function(C, Id
 	local sepsisResistance = 0.4
 	local retinopathyResistance = 10
 	--set by; lower value, less damage
-	local pressureDamage = 3 * NTCS.Config.Get("NTEYE_pressureDamageMultiplier", 1)
+	local pressureDamage = 3 * NTCS.Config.Get("NTCS_Eyes_pressureDamageMultiplier", 1)
 
 	local regenRate = -0.1 --inverse for passive healing
 	--set if the eye is biological or not
 	local biological = true
 	--set the config multiplier
-	local configMultiplier = NTCS.Config.Get("NTEYE_eyeDamageMultiplier", 1)
+	local configMultiplier = NTCS.Config.Get("NTCS_Eyes_eyeDamageMultiplier", 1)
 
 	--sets biological damage gain for eyes (can be negative or positive)
 	local gain = (
@@ -469,12 +469,12 @@ local DmEnhanced = AfflictionBuilder:New("dm_enhanced"):SetUpdateAction(function
 	local strokeResistance = 0.08
 	local sepsisResistance = 0.3
 	--set by; lower value, less damage
-	local pressureDamage = 2.5 * NTCS.Config.Get("NTEYE_pressureDamageMultiplier", 1)
+	local pressureDamage = 2.5 * NTCS.Config.Get("NTCS_Eyes_pressureDamageMultiplier", 1)
 	local regenRate = -0.1 --inverse for passive healing
 	--set if the eye is biological or not
 	local biological = true
 	--set the config multiplier
-	local configMultiplier = NTCS.Config.Get("NTEYE_eyeDamageMultiplier", 1)
+	local configMultiplier = NTCS.Config.Get("NTCS_Eyes_eyeDamageMultiplier", 1)
 	--sets biological damage gain for eyes (can be negative or positive)
 	local gain = (
 		regenRate * C:GetFloatStat("healingrate") -- passive regen
@@ -534,7 +534,7 @@ local DmCrawler = AfflictionBuilder:New("dm_crawler"):SetUpdateAction(function(C
 	--set if the eye is biological or not
 	local biological = true
 	--set the config multiplier
-	local configMultiplier = NTCS.Config.Get("NTEYE_eyeDamageMultiplier", 1)
+	local configMultiplier = NTCS.Config.Get("NTCS_Eyes_eyeDamageMultiplier", 1)
 	--sets biological damage gain for eyes (can be negative or positive)
 	local gain = (
 		regenRate * C:GetFloatStat("healingrate") -- passive regen
@@ -575,7 +575,7 @@ local DmMudraptor = AfflictionBuilder:New("dm_mudraptor"):SetUpdateAction(functi
 	--set if the eye is biological or not
 	local biological = true
 	--set the config multiplier
-	local configMultiplier = NTCS.Config.Get("NTEYE_eyeDamageMultiplier", 1)
+	local configMultiplier = NTCS.Config.Get("NTCS_Eyes_eyeDamageMultiplier", 1)
 	--sets biological damage gain for eyes (can be negative or positive)
 	local gain = (
 		regenRate * C:GetFloatStat("healingrate") -- passive regen
@@ -616,7 +616,7 @@ local DmHammerhead = AfflictionBuilder:New("dm_hammerhead"):SetUpdateAction(func
 	--set if the eye is biological or not
 	local biological = true
 	--set the config multiplier
-	local configMultiplier = NTCS.Config.Get("NTEYE_eyeDamageMultiplier", 1)
+	local configMultiplier = NTCS.Config.Get("NTCS_Eyes_eyeDamageMultiplier", 1)
 	--sets biological damage gain for eyes (can be negative or positive)
 	local gain = (
 		regenRate * C:GetFloatStat("healingrate") -- passive regen
@@ -657,7 +657,7 @@ local DmWatcher = AfflictionBuilder:New("dm_watcher"):SetUpdateAction(function(C
 	--set if the eye is biological or not
 	local biological = true
 	--set the config multiplier
-	local configMultiplier = NTCS.Config.Get("NTEYE_eyeDamageMultiplier", 1)
+	local configMultiplier = NTCS.Config.Get("NTCS_Eyes_eyeDamageMultiplier", 1)
 	--sets biological damage gain for eyes (can be negative or positive)
 	local gain = (
 		regenRate * C:GetFloatStat("healingrate") -- passive regen
@@ -698,7 +698,7 @@ local DmHusk = AfflictionBuilder:New("dm_husk"):SetUpdateAction(function(C, Iden
 	--set if the eye is biological or not
 	local biological = true
 	--set the config multiplier
-	local configMultiplier = NTCS.Config.Get("NTEYE_eyeDamageMultiplier", 1)
+	local configMultiplier = NTCS.Config.Get("NTCS_Eyes_eyeDamageMultiplier", 1)
 	--sets biological damage gain for eyes (can be negative or positive)
 	local gain = (
 		regenRate * C:GetFloatStat("healingrate") -- passive regen
@@ -739,7 +739,7 @@ local DmLatcher = AfflictionBuilder:New("dm_latcher"):SetUpdateAction(function(C
 	--set if the eye is biological or not
 	local biological = true
 	--set the config multiplier
-	local configMultiplier = NTCS.Config.Get("NTEYE_eyeDamageMultiplier", 1)
+	local configMultiplier = NTCS.Config.Get("NTCS_Eyes_eyeDamageMultiplier", 1)
 	--sets biological damage gain for eyes (can be negative or positive)
 	local gain = (
 		regenRate * C:GetFloatStat("healingrate") -- passive regen
@@ -770,7 +770,7 @@ local DmTerror = AfflictionBuilder:New("dm_terror"):SetUpdateAction(function(C, 
 	--set if the eye is biological or not
 	local biological = false --very cool lore reasons I promise
 	--set the config multiplier
-	local configMultiplier = NTCS.Config.Get("NTEYE_eyeDamageMultiplier", 1)
+	local configMultiplier = NTCS.Config.Get("NTCS_Eyes_eyeDamageMultiplier", 1)
 
 	--terror eyes do not receive biological damage and heal really fast
 	local gain = (

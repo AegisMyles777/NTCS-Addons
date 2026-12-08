@@ -121,7 +121,7 @@ end)
 local function getConfig()
 	--check if it is SP or not, if SP get the value, if MP ask for the value
 	if not Game.IsMultiplayer then
-		configValue = NTCS.Config.Get("NTEYE_lightBoost", 0)
+		configValue = NTCS.Config.Get("NTCS_Eyes_lightBoost", 0)
 	else
 		--send a message to the server
 		NTCS_Eyes.GetConfigValue(target)
