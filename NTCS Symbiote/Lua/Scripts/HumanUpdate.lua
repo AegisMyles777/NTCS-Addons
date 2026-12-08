@@ -36,14 +36,13 @@ Timer.Wait(function()
 
             -- Reduce Husk Infection
             local PreviousHuskInfection = C:GetAfflictionStrength("huskinfection")
-            local NewHuskInfection = PreviousHuskInfection - (1 * DeltaT)
 
             -- 0-10%    : fully treat
             -- 10-25%   : prevent increase
             -- 25%-99%  : lower to 25%
             -- >99%     : :skull:
             if (PreviousHuskInfection > 25 or PreviousHuskInfection < 10) and PreviousHuskInfection < 99 then
-                C:SetAffliction("huskinfection", NewHuskInfection) 
+                C:AddAffliction("huskinfection", -1 * DeltaT)
             end
         end
 

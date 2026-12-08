@@ -106,7 +106,10 @@ Timer.Wait(function()
                 -- ...but first, give the patient lung damage equivalent to the remaining husk health
                 NTCS.HF.AddAffliction(targetCharacter, "lungdamage", HuskHealth * 2 + NTCS.HF.Clamp(50 - NTCS.HF.GetSurgerySkill(usingCharacter),0,30))
                 NTCS.HF.SetAffliction(targetCharacter, "surgery_huskhealth", 0)
-                NTCS.HF.SetAffliction(targetCharacter, "huskinfection", 0)
+                
+                -- this ignores resistances
+                targetCharacter.CharacterHealth.ReduceAfflictionOnAllLimbs("huskinfection", 1000)
+
                 NTCS.HF.GiveItem(targetCharacter, "ntsfx_huskdeath")
                 NTCS.HF.GiveSkill(usingCharacter, "medical", 3)
             else
