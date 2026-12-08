@@ -360,4 +360,61 @@
   <!-- Weaponized MRSA -->
   <entityname.weaponmrsa>Weaponized MRSA</entityname.weaponmrsa>
   <entitydescription.weaponmrsa>A syringe filled with a strain of MRSA with the purpose of infecting a target.</entitydescription.weaponmrsa>
+
+  <!-- ================================================= Infections Config Entries ================================================= -->
+  <!-- Global Infection Difficulty -->
+  <ntconfigname.infectionDifficulty>Global Infection Difficulty</ntconfigname.infectionDifficulty>
+  <ntconfigdescription.infectionDifficulty>Difficulty multiplier for all infections by affecting infection speed. 1 is the default. Any value below 1 will make infections much easier, and anything above it will make infections too difficult.</ntconfigdescription.infectionDifficulty>
+
+  <!-- Necrotizing Fasciitis Difficulty -->
+  <ntconfigname.necFascSpeed>Necrotizing Fasciitis Difficulty</ntconfigname.necFascSpeed>
+  <ntconfigdescription.necFascSpeed>Difficulty multiplier for necrotizing fasciitis. 1 is the default. Any value below 1 will make it easier, and anything above it will make it too difficult.</ntconfigdescription.necFascSpeed>
+
+  <!-- Pneumonia Difficulty -->
+  <ntconfigname.pneumoniaSpeed>Pneumonia Difficulty</ntconfigname.pneumoniaSpeed>
+  <ntconfigdescription.pneumoniaSpeed>Difficulty multiplier for pneumonia. 1 is the default. Any value below 1 will make it easier, and anything above it will make it more difficult.</ntconfigdescription.pneumoniaSpeed>
+
+  <!-- Streptococcal Prevalence -->
+  <ntconfigname.strepPrevalence>Streptococcal Prevalence</ntconfigname.strepPrevalence>
+  <ntconfigdescription.strepPrevalence>‖color:gui.green‖Disable streptococcal infections by setting this value to 0.‖end‖\n\nThe 'number of names in the hat' for strep infections to be picked randomly. The higher the number, the more common it is. Should be an integer value.</ntconfigdescription.strepPrevalence>
+
+  <!-- Staphylococcal Prevalence -->
+  <ntconfigname.staphPrevalence>Staphylococcal Prevalence</ntconfigname.staphPrevalence>
+  <ntconfigdescription.staphPrevalence>‖color:gui.green‖Disable staphylococcal infections by setting this value to 0.‖end‖\n\nThe 'number of names in the hat' for staph infections to be picked randomly. The higher the number, the more common it is. Should be an integer value.</ntconfigdescription.staphPrevalence>
+
+  <!-- Pseudomonas Prevalence -->
+  <ntconfigname.pseudoPrevalence>Pseudomonas Prevalence</ntconfigname.pseudoPrevalence>
+  <ntconfigdescription.pseudoPrevalence>‖color:gui.green‖Disable pseudomonas infections by setting this value to 0.‖end‖\n\nThe 'number of names in the hat' for pseudomonas infections to be picked randomly. The higher the number, the more common it is. Should be an integer value.</ntconfigdescription.pseudoPrevalence>
+
+  <!-- Provobacter Prevalence -->
+  <ntconfigname.provoPrevalence>Provobacter Prevalence</ntconfigname.provoPrevalence>
+  <ntconfigdescription.provoPrevalence>‖color:gui.green‖Disable provobacter infections by setting this value to 0.‖end‖\n\nThe 'number of names in the hat' for provobacter infections to be picked randomly. The higher the number, the more common it is. Should be an integer value.</ntconfigdescription.provoPrevalence>
+
+  <!-- Aeroganella Prevalence -->
+  <ntconfigname.aeroPrevalence>Aeroganella Prevalence</ntconfigname.aeroPrevalence>
+  <ntconfigdescription.aeroPrevalence>‖color:gui.green‖Disable aeroganella infections by setting this value to 0.‖end‖\n\nThe 'number of names in the hat' for aeroganella infections to be picked randomly. The higher the number, the more common it is. Should be an integer value.</ntconfigdescription.aeroPrevalence>
+
+  <!-- MRSA Prevalence -->
+  <ntconfigname.mrsaPrevalence>MRSA Prevalence</ntconfigname.mrsaPrevalence>
+  <ntconfigdescription.mrsaPrevalence>‖color:gui.green‖Disable MRSA infections by setting this value to 0.‖end‖\n\nThe 'number of names in the hat' for MRSA infections to be picked randomly. The higher the number, the more common it is. Should be an integer value.</ntconfigdescription.mrsaPrevalence>
+
+  <!-- Base Methicillin-Resistance Chance -->
+  <ntconfigname.mrChance>Base Methicillin-Resistance Chance</ntconfigname.mrChance>
+  <ntconfigdescription.mrChance>‖color:gui.green‖Disable methicillin-resistance by setting this value to 0.‖end‖\n\nThe base percentage chance for an infection to become methicillin-resistant given antimicrobial resistance risk.</ntconfigdescription.mrChance>
+
+  <!-- Viral Spread Chance -->
+  <ntconfigname.viralSpreadChance>Viral Spread Chance</ntconfigname.viralSpreadChance>
+  <ntconfigdescription.viralSpreadChance>‖color:gui.green‖Disable viral spread by setting this value to 0.‖end‖\n\nThe chance every NT tick that an infection spread occurs. The higher the more likely viruses will spread. Also expect worse server performance.</ntconfigdescription.viralSpreadChance>
+
+  <!-- Europan Cough Chance Denominator -->
+  <ntconfigname.europanChance>Europan Cough Chance Denominator</ntconfigname.europanChance>
+  <ntconfigdescription.europanChance>The denominator for the chance a non-team member bot spawns with Europan cough, calculated as 1 / denominator. The bigger the number, the less likely it is.</ntconfigdescription.europanChance>
+
+  <!-- Influenza Chance Denominator -->
+  <ntconfigname.influenzaChance>Influenza Chance Denominator</ntconfigname.influenzaChance>
+  <ntconfigdescription.influenzaChance>The denominator for the chance a non-team member bot spawns with influenza, calculated as 1 / denominator. The bigger the number, the less likely it is.</ntconfigdescription.influenzaChance>
+
+  <!-- Common Cold Chance Denominator -->
+  <ntconfigname.coldChance>Common Cold Chance Denominator</ntconfigname.coldChance>
+  <ntconfigdescription.coldChance>The denominator for the chance a non-team member bot spawns with a cold, calculated as 1 / denominator. The bigger the number, the less likely it is.</ntconfigdescription.coldChance>
 </infotexts>
